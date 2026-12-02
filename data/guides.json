@@ -1,0 +1,172 @@
+{
+  "orientation": {
+    "slug": "orientasi",
+    "title": "Mulai di Sini: Orientasi",
+    "stage": 0,
+    "time": "5 menit",
+    "description": "Apa itu Claude, peran apa saja yang bisa dia ambil, dan kenapa Massindo memakainya.",
+    "status": "draft",
+    "icon": "compass",
+    "color": "blue"
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "title": "Mulai dari sini",
+      "level": "Pemula",
+      "focus": "Cara bicara yang baik dengan Claude"
+    },
+    {
+      "stage": 2,
+      "title": "Bekerja dengan file",
+      "level": "Pemula",
+      "focus": "Claude untuk dokumen dan data asli"
+    },
+    {
+      "stage": 3,
+      "title": "Project dan riset",
+      "level": "Menengah",
+      "focus": "Berhenti menjelaskan ulang konteks yang sama"
+    },
+    {
+      "stage": 4,
+      "title": "Artifact dan hasil kerja",
+      "level": "Menengah",
+      "focus": "Membuat sesuatu, bukan cuma jawaban"
+    },
+    {
+      "stage": 5,
+      "title": "Skill dan konektor",
+      "level": "Mahir",
+      "focus": "Membuat cara kerja yang bisa diulang"
+    },
+    {
+      "stage": 6,
+      "title": "Otomatis dan memperluas",
+      "level": "Mahir",
+      "focus": "Menyebarkan manfaatnya ke seluruh tim"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "menulis-prompt-terstruktur",
+      "title": "Menulis Prompt Terstruktur",
+      "stage": 1,
+      "time": "15 menit",
+      "description": "Susun permintaan ke Claude dengan peran, konteks, tujuan, dan format yang jelas.",
+      "status": "draft",
+      "icon": "chat",
+      "color": "blue"
+    },
+    {
+      "slug": "memeriksa-jawaban-claude",
+      "title": "Memeriksa Jawaban Claude",
+      "stage": 1,
+      "time": "15 menit",
+      "description": "Kebiasaan sederhana untuk cek dulu sebelum dipakai, biar makin yakin pakai Claude.",
+      "status": "draft",
+      "icon": "check",
+      "color": "pink"
+    },
+    {
+      "slug": "mengunggah-dan-menganalisis-file",
+      "title": "Mengunggah dan Menganalisis File",
+      "stage": 2,
+      "time": "20 menit",
+      "description": "Unggah file Excel, PDF, dan Word, lalu minta Claude meringkas atau membandingkan.",
+      "status": "draft",
+      "icon": "upload",
+      "color": "yellow"
+    },
+    {
+      "slug": "membersihkan-data",
+      "title": "Membersihkan Data",
+      "stage": 2,
+      "time": "20 menit",
+      "description": "Minta Claude merapikan data dan menemukan kesalahan di spreadsheet.",
+      "status": "draft",
+      "icon": "broom",
+      "color": "green"
+    },
+    {
+      "slug": "menggunakan-claude-sebagai-konsultan",
+      "title": "Menggunakan Claude sebagai Konsultan",
+      "stage": 2,
+      "time": "15 menit",
+      "description": "Minta Claude memberi pendapat jujur dan mempertanyakan rencana kerja, bukan hanya menjawab pertanyaan.",
+      "status": "draft",
+      "icon": "people",
+      "color": "pink"
+    },
+    {
+      "slug": "membuat-project",
+      "title": "Membuat Project",
+      "stage": 3,
+      "time": "20 menit",
+      "description": "Simpan instruksi dan file acuan di satu tempat untuk tugas yang berulang.",
+      "status": "draft",
+      "icon": "folder",
+      "color": "blue"
+    },
+    {
+      "slug": "memakai-web-search-dan-riset",
+      "title": "Memakai Web Search dan Riset",
+      "stage": 3,
+      "time": "15 menit",
+      "description": "Cara mencari jawaban dari luar dan memeriksa sumbernya.",
+      "status": "draft",
+      "icon": "globe",
+      "color": "pink"
+    },
+    {
+      "slug": "membuat-artifact",
+      "title": "Membuat Artifact",
+      "stage": 4,
+      "time": "20 menit",
+      "description": "Buat tabel, checklist, atau halaman sederhana yang bisa dipakai dan dibagikan.",
+      "status": "draft",
+      "icon": "window",
+      "color": "yellow"
+    },
+    {
+      "slug": "membuat-claude-skill",
+      "title": "Membuat Claude Skill",
+      "stage": 5,
+      "time": "30 menit",
+      "description": "Buat satu set instruksi yang bisa dipakai ulang untuk tugas yang caranya selalu sama.",
+      "status": "draft",
+      "icon": "puzzle",
+      "color": "green"
+    },
+    {
+      "slug": "memakai-konektor",
+      "title": "Memakai Konektor",
+      "stage": 5,
+      "time": "20 menit",
+      "description": "Hubungkan Claude ke Drive, Sheets, atau Notion agar bisa membaca dan memperbarui file langsung.",
+      "status": "draft",
+      "icon": "plug",
+      "color": "blue"
+    },
+    {
+      "slug": "memakai-claude-in-chrome",
+      "title": "Memakai Claude in Chrome",
+      "stage": 5,
+      "time": "20 menit",
+      "description": "Pakai Claude langsung di browser Chrome untuk membuka, membaca, dan mengisi halaman web.",
+      "status": "draft",
+      "icon": "browser",
+      "color": "blue"
+    },
+    {
+      "slug": "membuat-scheduled-task",
+      "title": "Membuat Scheduled Task",
+      "stage": 6,
+      "time": "20 menit",
+      "description": "Atur tugas yang berjalan otomatis secara berkala.",
+      "status": "draft",
+      "icon": "clock",
+      "color": "yellow"
+    }
+  ]
+}

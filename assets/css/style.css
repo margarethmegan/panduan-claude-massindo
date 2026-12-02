@@ -1,0 +1,1002 @@
+:root {
+  --navy: #344767;
+  --navy-deep: #1F2D45;
+  --navy-soft: #4B5C76;
+  --navy-tint: #E6EAF1;
+  --ink: #0F1419;
+  --ink-soft: #3A4456;
+  --bg: #FAFAF7;
+  --bg-soft: #F0EDE6;
+  --bg-deep: #E8E3D9;
+  --white: #FFFFFF;
+  --line: rgba(15,20,25,0.08);
+  --line-strong: rgba(15,20,25,0.16);
+
+  --tag-pemula: #E6EAF1;
+  --tag-pemula-ink: #344767;
+  --tag-menengah: #EFE6D4;
+  --tag-menengah-ink: #6B4E1F;
+  --tag-mahir: #344767;
+  --tag-mahir-ink: #FFFFFF;
+
+  /* Concept colors: pastel card/highlight system used to explain a
+     high-level idea before the step-by-step (see concept-grid, hl-*). */
+  --c-blue: #DCE4F7;
+  --c-blue-ink: #2A3B61;
+  --c-yellow: #F3EACB;
+  --c-yellow-ink: #6B5417;
+  --c-green: #DCEAD9;
+  --c-green-ink: #2C5433;
+  --c-pink: #F6DBD3;
+  --c-pink-ink: #7A3B2C;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: 18px;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (max-width: 640px) {
+  html { font-size: 16.5px; }
+}
+
+a { color: var(--navy); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.8rem;
+}
+
+/* ---------- Top nav ---------- */
+
+.nav-wrap {
+  position: sticky;
+  top: 16px;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  margin-bottom: 24px;
+}
+
+.nav-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: 0 4px 24px rgba(15,20,25,0.06);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.nav-logo-pill {
+  display: flex;
+  align-items: center;
+  padding: 2px 10px 2px 2px;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.nav-logo-pill img { height: 22px; display: block; }
+.nav-logo-pill span {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+}
+
+.nav-links a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-links a:hover { text-decoration: none; background: var(--navy-tint); }
+.nav-links a.active {
+  background: var(--navy-deep);
+  color: var(--white);
+}
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--navy);
+  color: var(--white) !important;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  margin-left: 4px;
+}
+.nav-cta:hover { text-decoration: none; background: var(--navy-deep); }
+
+/* ---------- Layout ---------- */
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--navy-soft);
+  margin-bottom: 10px;
+}
+.section-label .diamond {
+  width: 6px; height: 6px;
+  background: var(--navy);
+  transform: rotate(45deg);
+  display: inline-block;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  text-align: center;
+  padding: 56px 16px 40px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 300;
+  color: var(--ink);
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.hero .subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  max-width: 560px;
+  margin: 0 auto 28px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.btn-primary {
+  background: var(--navy);
+  color: var(--white) !important;
+}
+.btn-primary:hover { background: var(--navy-deep); text-decoration: none; }
+.btn-secondary {
+  background: var(--white);
+  color: var(--navy) !important;
+  border: 1px solid var(--line-strong);
+}
+.btn-secondary:hover { background: var(--navy-tint); text-decoration: none; }
+
+/* ---------- Stage sections ---------- */
+
+.stage-section {
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+}
+.stage-section:nth-child(even) {
+  background: var(--bg-soft);
+  margin: 0 -1000px;
+  padding: 36px 1000px;
+}
+
+.stage-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.stage-header h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+}
+.stage-header .stage-focus {
+  color: var(--navy-soft);
+  font-size: 0.95rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.card:hover {
+  box-shadow: 0 8px 28px rgba(15,20,25,0.08);
+  transform: translateY(-2px);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tag-pemula { background: var(--tag-pemula); color: var(--tag-pemula-ink); }
+.tag-menengah { background: var(--tag-menengah); color: var(--tag-menengah-ink); }
+.tag-mahir { background: var(--tag-mahir); color: var(--tag-mahir-ink); }
+.tag-orientasi { background: var(--c-blue); color: var(--c-blue-ink); }
+
+.card-time {
+  color: var(--navy-soft);
+  font-size: 0.82rem;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+.card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+
+.card-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.card.coming-soon {
+  opacity: 0.6;
+}
+.card.coming-soon .card-link {
+  color: var(--navy-soft);
+}
+
+/* ---------- Card icon tile ----------
+   A small colored glyph per card so the homepage gives a quick visual
+   hint of each module's idea before a real screenshot exists. */
+
+.icon-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+.icon-tile svg { width: 24px; height: 24px; }
+.icon-tile--blue   { background: var(--c-blue);   color: var(--c-blue-ink); }
+.icon-tile--yellow { background: var(--c-yellow); color: var(--c-yellow-ink); }
+.icon-tile--green  { background: var(--c-green);  color: var(--c-green-ink); }
+.icon-tile--pink   { background: var(--c-pink);   color: var(--c-pink-ink); }
+
+/* ---------- Orientation ribbon ----------
+   A single featured banner above the stage grid: Stage 0 is required
+   reading before Stage 1, not scored, so it is not just another card. */
+
+.ribbon-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--navy-deep);
+  color: var(--white);
+  border-radius: 20px;
+  padding: 24px clamp(20px, 4vw, 32px);
+  margin: 8px 0 32px;
+  overflow: hidden;
+}
+.ribbon-card:hover { text-decoration: none; }
+.ribbon-card .icon-tile { background: rgba(255,255,255,0.14); color: var(--white); flex: none; }
+.ribbon-card-body { flex: 1; min-width: 0; }
+.ribbon-card h3 { margin: 4px 0 6px; color: var(--white); font-size: 1.15rem; }
+.ribbon-card p { margin: 0 0 10px; color: rgba(255,255,255,0.78); font-size: 0.95rem; }
+.ribbon-card .card-link { color: var(--white); }
+.ribbon-eyebrow { color: rgba(255,255,255,0.65); display: block; }
+.ribbon-time { color: rgba(255,255,255,0.65); flex: none; }
+
+.ribbon-flag {
+  position: absolute;
+  top: 24px;
+  right: -40px;
+  background: var(--c-pink);
+  color: var(--c-pink-ink);
+  padding: 4px 44px;
+  transform: rotate(45deg);
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .ribbon-card { flex-direction: column; align-items: flex-start; padding: 20px; }
+  .ribbon-time { display: none; }
+  .ribbon-flag { display: none; }
+}
+
+/* ---------- Concept cards & highlights (inside a guide body) ----------
+   A small colored grid used to explain a multi-part idea at a glance,
+   before the step-by-step. Colors are decorative labels, not a legend
+   that must be memorized. */
+
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.concept-card {
+  border-radius: 14px;
+  padding: 18px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.concept-card .concept-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  opacity: 0.65;
+}
+.concept-card strong {
+  display: block;
+  font-size: 1.05rem;
+  margin: 6px 0 4px;
+}
+.concept-card span.desc {
+  font-size: 0.88rem;
+  opacity: 0.85;
+}
+.concept-card--blue   { background: var(--c-blue);   color: var(--c-blue-ink); }
+.concept-card--yellow { background: var(--c-yellow); color: var(--c-yellow-ink); }
+.concept-card--green  { background: var(--c-green);  color: var(--c-green-ink); }
+.concept-card--pink   { background: var(--c-pink);   color: var(--c-pink-ink); }
+
+/* Default for a grid of parallel items where color carries no meaning
+   (not a sequence, not a boleh/tidak-boleh style contrast). A white
+   card with a thin colored top edge reads as organized and a little
+   playful without claiming the color means anything — much lighter
+   than a solid gray fill repeated card after card. The accent cycles
+   through the same 4 hues so it still feels like one system. */
+.concept-card--neutral {
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy-tint);
+  box-shadow: 0 2px 10px rgba(15,20,25,0.04);
+}
+.concept-card--neutral:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,20,25,0.08); }
+.concept-card--neutral .concept-num { opacity: 0.5; }
+.concept-grid .concept-card--neutral:nth-child(4n+1) { border-top-color: var(--c-blue-ink); }
+.concept-grid .concept-card--neutral:nth-child(4n+2) { border-top-color: var(--c-yellow-ink); }
+.concept-grid .concept-card--neutral:nth-child(4n+3) { border-top-color: var(--c-green-ink); }
+.concept-grid .concept-card--neutral:nth-child(4n+4) { border-top-color: var(--c-pink-ink); }
+
+/* ---------- Flow diagram ----------
+   A small sequence of steps joined by arrows, for ideas that are
+   genuinely ordered (do this, then this, then this) rather than a
+   plain list of options. Arrow glyph swaps to pointing down when the
+   steps wrap onto their own lines (narrow screens). */
+
+.flow-grid {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.flow-step {
+  flex: 1 1 160px;
+  border-radius: 14px;
+  padding: 18px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 10px rgba(15,20,25,0.04);
+}
+.flow-step .flow-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(15,20,25,0.08);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.flow-step strong { display: block; font-size: 1.02rem; margin: 6px 0 4px; }
+.flow-step span.flow-desc { font-size: 0.88rem; opacity: 0.85; }
+.flow-step--blue   { background: var(--c-blue);   color: var(--c-blue-ink); }
+.flow-step--yellow { background: var(--c-yellow); color: var(--c-yellow-ink); }
+.flow-step--green  { background: var(--c-green);  color: var(--c-green-ink); }
+.flow-step--pink   { background: var(--c-pink);   color: var(--c-pink-ink); }
+
+.flow-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  color: var(--navy-soft);
+  font-size: 1.3rem;
+}
+.flow-arrow-v { display: none; }
+
+@media (max-width: 640px) {
+  .flow-grid { flex-direction: column; }
+  .flow-step { flex: 1 1 auto; }
+  .flow-arrow-h { display: none; }
+  .flow-arrow-v { display: flex; width: auto; height: 20px; }
+}
+
+.hl-blue   { background: var(--c-blue);   color: var(--c-blue-ink); }
+.hl-yellow { background: var(--c-yellow); color: var(--c-yellow-ink); }
+.hl-green  { background: var(--c-green);  color: var(--c-green-ink); }
+.hl-pink   { background: var(--c-pink);   color: var(--c-pink-ink); }
+.hl-blue, .hl-yellow, .hl-green, .hl-pink {
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+/* ---------- Before/after comparison ----------
+   Two-card "before vs. after" comparison, modeled on the "Bedanya" slide
+   in Claude untuk Tim Audit v2.pptx: a muted/negative card next to a
+   confident/positive card, × vs ✓ bullet markers, one-line italic
+   payoff caption underneath. Reuses the site's existing pink (=negative,
+   same convention as orientasi.md's TIDAK BOLEH) and green (=positive)
+   concept colors rather than introducing a new palette. */
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.compare-card {
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.compare-card--before { background: var(--c-pink);  color: var(--c-pink-ink); }
+.compare-card--after  { background: var(--c-green); color: var(--c-green-ink); }
+.compare-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.7;
+  display: block;
+  margin-bottom: 8px;
+}
+.compare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+.compare-list li { display: flex; gap: 8px; align-items: baseline; }
+.compare-x, .compare-check {
+  font-weight: 700;
+  flex: none;
+}
+.compare-caption {
+  text-align: center;
+  font-style: italic;
+  color: var(--navy-soft);
+  font-size: 0.92rem;
+  margin: 12px 0 0;
+}
+
+/* ---------- Theory box ----------
+   A short, friendly "why" explanation (e.g. why Claude sometimes gets
+   things wrong) — separate from concept-grid so it reads as a small
+   aside, not a core step. */
+
+.theory-box {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--c-yellow);
+  background: linear-gradient(135deg, var(--c-yellow) 0%, var(--bg-soft) 150%);
+  border-left: 4px solid var(--c-yellow-ink);
+  border-radius: 4px 14px 14px 4px;
+  padding: 18px 22px;
+  margin: 24px 0;
+}
+.theory-box .theory-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--c-yellow-ink);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  font-style: italic;
+  font-family: Georgia, serif;
+}
+.theory-box .theory-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--c-yellow-ink);
+  display: block;
+  margin-bottom: 4px;
+}
+.theory-box p { margin: 0; font-size: 0.95rem; color: var(--ink); }
+.theory-box p + p { margin-top: 8px; }
+
+/* ---------- Kesalahan umum: visual mistake cards ----------
+   Replaces a plain bullet list with scannable ×-marked cards, same
+   grid rhythm as concept-grid so a module reads as one visual system. */
+
+.mistake-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.mistake-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--c-pink);
+  color: var(--c-pink-ink);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.mistake-card .mistake-x {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(15,20,25,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.mistake-card p { margin: 0; font-size: 0.92rem; }
+
+/* ---------- Department use-case grid ----------
+   Bottom-of-module block: quick examples and ready prompts per
+   department, so a reader sees "oh, I could use this too" even if
+   their own department wasn't in the module's main example. */
+
+.usecase-section {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.usecase-section > .usecase-heading {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--navy-soft);
+  margin-bottom: 14px;
+}
+.usecase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+/* Modeled on claude.ai's own homepage cards: a colored "illustration"
+   strip on top (here, a small decorative floating card standing in
+   for a real screenshot/mockup — drawn with CSS only, no image
+   assets), then a plain white body below with the real text. This is
+   deliberately a different shape than every other card on the page
+   (concept/flow/mistake cards are flat single-zone cards), so this
+   section reads as its own distinct block, not more of the same. */
+
+.usecase-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.usecase-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,20,25,0.1); }
+
+.usecase-visual {
+  position: relative;
+  flex: none;
+  height: 84px;
+  background: var(--c-blue);
+}
+.usecase-grid .usecase-card:nth-child(6n+1) .usecase-visual { background: var(--c-blue); }
+.usecase-grid .usecase-card:nth-child(6n+2) .usecase-visual { background: var(--c-yellow); }
+.usecase-grid .usecase-card:nth-child(6n+3) .usecase-visual { background: var(--c-green); }
+.usecase-grid .usecase-card:nth-child(6n+4) .usecase-visual { background: var(--c-pink); }
+.usecase-grid .usecase-card:nth-child(6n+5) .usecase-visual { background: var(--navy-tint); }
+.usecase-grid .usecase-card:nth-child(6n+6) .usecase-visual { background: var(--c-blue); }
+
+/* The floating "mockup" rectangle: a small tilted white card with two
+   gray bars standing in for text lines, like a tiny chat/document
+   snippet peeking out of the colored strip. */
+.usecase-visual::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 30%;
+  top: 16px;
+  height: 46px;
+  background:
+    linear-gradient(var(--line-strong), var(--line-strong)) 14px 14px / 62% 6px no-repeat,
+    linear-gradient(var(--line), var(--line)) 14px 27px / 40% 6px no-repeat,
+    var(--white);
+  border-radius: 10px;
+  box-shadow: 0 10px 18px rgba(15,20,25,0.16);
+  transform: rotate(-4deg);
+}
+/* A second, smaller card peeking out behind the first, for depth. */
+.usecase-visual::after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  width: 34px;
+  height: 34px;
+  background: rgba(255,255,255,0.55);
+  border-radius: 8px;
+  transform: rotate(8deg);
+}
+
+.usecase-body {
+  padding: 14px 18px 16px;
+}
+.usecase-dept {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--navy-tint);
+  color: var(--navy);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.usecase-card p.usecase-scenario {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Guide figure ----------
+   A real screenshot or illustration inside a guide body, with an
+   optional one-line caption underneath. Plain border + radius so it
+   sits as "a picture of the product," not another card component. */
+
+.guide-figure {
+  margin: 20px 0;
+}
+.guide-figure img {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.guide-figure-caption {
+  margin: 8px 2px 0;
+  font-size: 0.85rem;
+  color: var(--navy-soft);
+}
+
+/* ---------- Video embed ----------
+   Optional responsive 16:9 embed for a highly-relevant Anthropic
+   YouTube video, declared via a guide's `video` frontmatter field. */
+
+.video-embed-wrap {
+  margin: 4px 0 24px;
+}
+.video-embed {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--navy-deep);
+}
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-caption {
+  margin: 8px 2px 0;
+  font-size: 0.85rem;
+  color: var(--navy-soft);
+}
+
+/* ---------- Guide prev/next nav ---------- */
+
+.guide-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+.pager-link {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.pager-link:hover { text-decoration: none; border-color: var(--line-strong); }
+.pager-link.pager-next { text-align: right; align-items: flex-end; }
+.pager-dir {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--navy-soft);
+}
+.pager-title {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.98rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .guide-pager { grid-template-columns: 1fr; }
+  .pager-link.pager-next { text-align: left; align-items: flex-start; }
+}
+
+/* ---------- Clinic ribbon ----------
+   Shown once at the bottom of every guide page: the one place that
+   mentions booking a clinic session, so it doesn't need repeating
+   inside each module's own text. */
+
+.clinic-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--navy-tint);
+  border-radius: 18px;
+  padding: 20px 24px;
+  margin-top: 24px;
+}
+.clinic-ribbon-text strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.02rem;
+  margin-bottom: 4px;
+}
+.clinic-ribbon-text span {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.chat-mockup {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 16px 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+/* Avatar + label row for a chat-mockup where Claude introduces itself
+   (e.g. Orientasi's opening) — same icon-tile glyph used everywhere
+   else, just round and inline instead of a square card icon. */
+.chat-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.chat-avatar-row .icon-tile {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-bottom: 0;
+}
+.chat-avatar-row .icon-tile svg { width: 18px; height: 18px; }
+.chat-avatar-row .chat-label {
+  margin-bottom: 0;
+}
+
+.chat-mockup .chat-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--navy-soft);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding: 28px 20px;
+  text-align: center;
+  color: var(--navy-soft);
+  font-size: 0.88rem;
+}
+
+/* ---------- Guide page ---------- */
+
+.guide-header {
+  padding: 32px 0 8px;
+}
+.guide-header h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 600;
+  margin: 8px 0 12px;
+  color: var(--ink);
+}
+.guide-meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.guide-body {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px clamp(20px, 5vw, 48px);
+  margin-top: 20px;
+}
+
+.guide-body h2 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 1.2rem;
+  color: var(--navy-deep);
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.guide-body h2::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.5em;
+  background: var(--navy);
+  transform: rotate(45deg);
+}
+.guide-body h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+
+.guide-body pre {
+  background: var(--navy-tint);
+  border-radius: 12px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+}
+.guide-body code {
+  font-family: "JetBrains Mono", monospace;
+  background: var(--navy-tint);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+.guide-body pre code { background: none; padding: 0; }
+
+.guide-body ul, .guide-body ol { padding-left: 1.3em; }
+.guide-body blockquote {
+  border-left: 3px solid var(--navy);
+  margin: 0;
+  padding: 4px 0 4px 16px;
+  color: var(--navy-soft);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: 0.92rem;
+  color: var(--navy-soft) !important;
+}
+
+@media (max-width: 640px) {
+  .stage-section:nth-child(even) { margin: 0 -20px; padding: 36px 20px; }
+  .hero { padding: 40px 12px 28px; }
+
+  .nav-pill { gap: 2px; padding: 4px; overflow-x: visible; }
+  .nav-logo-pill { padding: 2px 4px 2px 2px; }
+  .nav-logo-pill span { display: none; }
+  .nav-links a { padding: 8px 10px; font-size: 0.82rem; }
+  .nav-cta { padding: 8px 12px; font-size: 0.7rem; margin-left: 2px; }
+}
