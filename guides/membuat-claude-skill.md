@@ -1,9 +1,11 @@
 ---
 title: Membuat Claude Skill
 stage: 5
-version: 0.2 (draf â€” tunggu langkah dan tangkapan layar asli)
-tanggal: 2026-12-02
+version: 0.3 (hook pembuka, tag peran di kartu departemen)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">Ada tugas yang caranya selalu sama setiap bulan, tapi tetap harus dijelaskan ulang setiap kali: urutan pengecekannya, format laporannya, istilah yang dipakai. Kalau orang yang biasa mengerjakannya sedang cuti, yang lain terpaksa menebak caranya. Skill menyimpan cara kerja itu sebagai instruksi standar yang bisa dipakai siapa saja.</p>
 
 ## Apa itu Claude Skill
 
@@ -83,45 +85,45 @@ Claude langsung mengikuti urutan yang sama setiap kali diminta ringkasan retur â
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Accounting (MKP)</span>
         <p class="usecase-scenario">Skill untuk format rekonsiliasi cabang bulanan, supaya urutan pengecekannya selalu sama.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Raw Material</span>
         <p class="usecase-scenario">Skill untuk cek kelengkapan dokumen penerimaan bahan baku tiap kedatangan barang.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">IT (Plant Floor)</span>
         <p class="usecase-scenario">Skill untuk format laporan gangguan sistem harian, supaya formatnya konsisten antar shift.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Tax</span>
         <p class="usecase-scenario">Skill berupa checklist kelengkapan dokumen SPT bulanan, dipakai ulang tiap periode pelaporan.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">HR</span>
         <p class="usecase-scenario">Skill untuk format surat peringatan, supaya nada dan strukturnya konsisten tiap kasus.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Sales - Direct</span>
         <p class="usecase-scenario">Skill untuk format ringkasan kunjungan showroom mingguan, langsung siap dikirim ke atasan.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
       </div>
     </div>
   </div>

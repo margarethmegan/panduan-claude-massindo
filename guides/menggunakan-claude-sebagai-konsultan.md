@@ -1,9 +1,11 @@
 ---
 title: Menggunakan Claude sebagai Konsultan
 stage: 2
-version: 0.1 (draf — tunggu langkah dan tangkapan layar asli)
-tanggal: 2026-12-02
+version: 0.2 (hook pembuka, tag peran di kartu departemen)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">Rencana yang disusun sendiri biasanya terasa sudah matang, sampai atasan menemukan celahnya di tengah rapat. Rekan kerja pun kadang sungkan memberi kritik yang jujur. Claude bisa diminta menjadi peninjau luar yang tugasnya justru mencari kelemahan, sebelum rencana itu dipresentasikan.</p>
 
 ## Apa bedanya dari sekadar bertanya
 
@@ -72,45 +74,45 @@ Selama ini Claude biasanya dipakai untuk menjawab pertanyaan atau mengerjakan se
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Business Process</span>
         <p class="usecase-scenario">Sebelum mengusulkan proses baru ke pimpinan, minta Claude mencari celah di alurnya sebagai peninjau luar.</p>
+        <span class="role-tag role-tag--brainstorming">Teman brainstorming</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Quality Control</span>
         <p class="usecase-scenario">Minta Claude menilai draf SOP inspeksi secara kritis, bukan hanya merapikan bahasanya.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Sales - Direct</span>
         <p class="usecase-scenario">Sebelum presentasi ke pimpinan, minta Claude memeriksa rencana promosi showroom dan menunjukkan asumsi yang lemah.</p>
+        <span class="role-tag role-tag--brainstorming">Teman brainstorming</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">R&D</span>
         <p class="usecase-scenario">Minta Claude mempertanyakan rencana pengembangan produk baru dari sisi biaya dan risiko produksi.</p>
+        <span class="role-tag role-tag--brainstorming">Teman brainstorming</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Purchasing</span>
         <p class="usecase-scenario">Sebelum negosiasi dengan supplier, minta Claude menilai draf kontrak dan menandai klausul yang berisiko.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Finance MI</span>
         <p class="usecase-scenario">Minta Claude meninjau asumsi di balik proyeksi arus kas sebelum dibawa ke rapat direksi.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
   </div>

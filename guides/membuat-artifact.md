@@ -1,9 +1,11 @@
 ---
 title: Membuat Artifact
 stage: 4
-version: 0.2 (draf — tunggu langkah dan tangkapan layar asli)
-tanggal: 2026-12-01
+version: 0.3 (hook pembuka, tag peran di kartu departemen)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">Jawaban Claude yang bagus sering tenggelam di antara puluhan pesan chat, lalu harus disalin manual ke dokumen lain. Untuk checklist, tabel, atau tracker yang dipakai setiap hari, cara itu cepat merepotkan. Artifact menyimpan hasil kerja di panel tersendiri yang rapi dan gampang dipakai ulang.</p>
 
 ## Apa itu Artifact
 
@@ -95,45 +97,45 @@ Checklist langsung tersedia di panel terpisah, siap dibagikan ke staf baru atau 
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Sales - Direct</span>
         <p class="usecase-scenario">Buat tracker follow-up calon mitra toko sebagai Artifact, supaya statusnya gampang diperbarui tiap hari.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Quality Control</span>
         <p class="usecase-scenario">Buat checklist inspeksi harian yang bisa dicentang ulang setiap shift, bukan ditulis ulang tiap kali.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">R&D</span>
         <p class="usecase-scenario">Susun tabel perbandingan beberapa kandidat bahan baku, lengkap dengan kolom catatan.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Business Process</span>
         <p class="usecase-scenario">Dokumentasikan satu SOP sederhana sebagai halaman Artifact yang bisa dibagikan ke tim lain.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Delivery</span>
         <p class="usecase-scenario">Buat tracker status pengiriman harian, diperbarui lewat follow-up singkat tanpa menulis ulang semuanya.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">ACS</span>
         <p class="usecase-scenario">Susun checklist verifikasi pembayaran sebelum barang dilepas, sebagai Artifact yang dipakai ulang tiap hari.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
       </div>
     </div>
   </div>

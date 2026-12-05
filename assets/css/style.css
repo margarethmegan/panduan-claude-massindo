@@ -659,89 +659,81 @@ a:hover { text-decoration: underline; }
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 14px;
 }
-/* Modeled on claude.ai's own homepage cards: a colored "illustration"
-   strip on top (here, a small decorative floating card standing in
-   for a real screenshot/mockup — drawn with CSS only, no image
-   assets), then a plain white body below with the real text. This is
-   deliberately a different shape than every other card on the page
-   (concept/flow/mistake cards are flat single-zone cards), so this
-   section reads as its own distinct block, not more of the same. */
+/* Minimal white cards with a simple line icon top-left in the
+   department's own color (set per card by site.js as --dept-color),
+   department name + scenario underneath, and a role tag at the bottom.
+   Modeled on a clean "services" card grid: plain white, thin line art,
+   no illustration strip. */
 
 .usecase-card {
+  --dept-color: var(--navy);
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 14px;
-  overflow: hidden;
+  padding: 18px 18px 16px;
   display: flex;
   flex-direction: column;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.usecase-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,20,25,0.1); }
+.usecase-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,20,25,0.08); }
 
-.usecase-visual {
-  position: relative;
-  flex: none;
-  height: 84px;
-  background: var(--c-blue);
+.usecase-icon {
+  width: 38px;
+  height: 38px;
+  color: var(--dept-color);
+  margin-bottom: 18px;
 }
-.usecase-grid .usecase-card:nth-child(6n+1) .usecase-visual { background: var(--c-blue); }
-.usecase-grid .usecase-card:nth-child(6n+2) .usecase-visual { background: var(--c-yellow); }
-.usecase-grid .usecase-card:nth-child(6n+3) .usecase-visual { background: var(--c-green); }
-.usecase-grid .usecase-card:nth-child(6n+4) .usecase-visual { background: var(--c-pink); }
-.usecase-grid .usecase-card:nth-child(6n+5) .usecase-visual { background: var(--navy-tint); }
-.usecase-grid .usecase-card:nth-child(6n+6) .usecase-visual { background: var(--c-blue); }
-
-/* The floating "mockup" rectangle: a small tilted white card with two
-   gray bars standing in for text lines, like a tiny chat/document
-   snippet peeking out of the colored strip. */
-.usecase-visual::before {
-  content: "";
-  position: absolute;
-  left: 16px;
-  right: 30%;
-  top: 16px;
-  height: 46px;
-  background:
-    linear-gradient(var(--line-strong), var(--line-strong)) 14px 14px / 62% 6px no-repeat,
-    linear-gradient(var(--line), var(--line)) 14px 27px / 40% 6px no-repeat,
-    var(--white);
-  border-radius: 10px;
-  box-shadow: 0 10px 18px rgba(15,20,25,0.16);
-  transform: rotate(-4deg);
-}
-/* A second, smaller card peeking out behind the first, for depth. */
-.usecase-visual::after {
-  content: "";
-  position: absolute;
-  right: 16px;
-  bottom: 12px;
-  width: 34px;
-  height: 34px;
-  background: rgba(255,255,255,0.55);
-  border-radius: 8px;
-  transform: rotate(8deg);
-}
+.usecase-icon svg { width: 100%; height: 100%; display: block; }
 
 .usecase-body {
-  padding: 14px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 .usecase-dept {
-  display: inline-block;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  background: var(--navy-tint);
-  color: var(--navy);
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--dept-color);
+  margin-bottom: 4px;
 }
 .usecase-card p.usecase-scenario {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--ink-soft);
 }
+/* A quoted, structured prompt inside a use-case card (used where a
+   guide's examples must show the exact prompt, e.g. the prompting guide). */
+.usecase-card p.usecase-scenario + p.usecase-scenario { margin-top: 8px; }
+.usecase-card .usecase-prompt-text {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.usecase-card .usecase-prompt-text span[class^="hl-"] { padding: 1px 4px; border-radius: 4px; }
+
+/* Role tags: which of the 4 Orientasi roles a use case shows. Colors
+   match the role icons in Orientasi (pen = blue, lightbulb = yellow,
+   chart = green, book = pink), so the color itself carries meaning. */
+.role-tag {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+}
+.usecase-body .role-tag { margin-top: 14px; }
+.usecase-body p.usecase-scenario { flex: 1; }
+.role-tag--penulis   { background: var(--c-blue);   color: var(--c-blue-ink); }
+.role-tag--brainstorming { background: var(--c-yellow); color: var(--c-yellow-ink); }
+.role-tag--analis    { background: var(--c-green);  color: var(--c-green-ink); }
+.role-tag--riset     { background: var(--c-pink);   color: var(--c-pink-ink); }
 
 /* ---------- Guide figure ----------
    A real screenshot or illustration inside a guide body, with an
@@ -999,4 +991,106 @@ footer {
   .nav-logo-pill span { display: none; }
   .nav-links a { padding: 8px 10px; font-size: 0.82rem; }
   .nav-cta { padding: 8px 12px; font-size: 0.7rem; margin-left: 2px; }
+}
+
+/* ---------- Module hook ----------
+   2-3 relatable sentences that open every guide, before the first
+   heading. Larger, softer lead text so it reads as an invitation,
+   not as part of the lesson. */
+.guide-hook {
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin: 0 0 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.guide-hook strong { color: var(--ink); }
+
+/* ---------- Tip box ----------
+   Practical "do this for better results" callout. Green left accent so
+   it reads as distinct from the yellow theory-box ("why it works"). */
+.tip-box {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: linear-gradient(135deg, var(--c-green) 0%, var(--bg-soft) 160%);
+  border-left: 4px solid var(--c-green-ink);
+  border-radius: 0 14px 14px 0;
+  padding: 16px 20px;
+  margin: 24px 0;
+}
+.tip-box .tip-icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c-green-ink);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.tip-box .tip-label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--c-green-ink);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.tip-box p { margin: 0; font-size: 0.95rem; color: var(--ink); }
+.tip-box p + p { margin-top: 8px; }
+
+/* ---------- Feature cards ----------
+   A product's main features: title, one-line description, short
+   checklist. Used in the Claude Cowork module. */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.feature-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.feature-card .icon-tile { margin-bottom: 12px; }
+.feature-card strong { display: block; font-size: 1rem; margin-bottom: 6px; color: var(--ink); }
+.feature-card p { margin: 0 0 10px; font-size: 0.9rem; color: var(--ink-soft); }
+.feature-card ul { list-style: none; margin: 0; padding: 0; }
+.feature-card li { position: relative; padding-left: 22px; font-size: 0.88rem; margin: 4px 0; color: var(--ink); }
+.feature-card li::before { content: "✓"; position: absolute; left: 0; color: var(--c-green-ink); font-weight: 700; }
+
+/* ---------- Comparison table ----------
+   Side-by-side differences between two options with no "better/worse"
+   meaning (e.g. claude.ai vs Claude Cowork). */
+.versus-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 20px 0;
+  font-size: 0.92rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.versus-table th, .versus-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.versus-table tr:last-child td { border-bottom: none; }
+.versus-table thead th { background: var(--bg-soft); font-weight: 600; }
+.versus-table td:first-child { font-weight: 600; color: var(--navy); width: 22%; }
+@media (max-width: 640px) {
+  .versus-table { font-size: 0.85rem; }
+  .versus-table th, .versus-table td { padding: 10px 10px; }
 }

@@ -1,9 +1,11 @@
 ---
 title: Mengunggah dan Menganalisis File
 stage: 2
-version: 0.3 (revisi nada, warna, cek hasil dihapus)
-tanggal: 2026-12-01
+version: 0.4 (hook pembuka, placeholder tangkapan layar dihapus, tag peran di kartu departemen, tautan ke modul Cowork)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">Laporan PDF 40 halaman yang harus dibaca sebelum rapat jam dua. Dua penawaran supplier yang perlu dibandingkan baris per baris. Daripada membaca semuanya sendiri dari awal, file itu bisa langsung diberikan ke Claude untuk dibaca, diringkas, dan dibandingkan.</p>
 
 ## Apa yang bisa dilakukan Claude dengan sebuah file
 
@@ -24,24 +26,26 @@ File **Excel, PDF, atau Word** bisa diunggah langsung ke chat. Claude membacanya
   </div>
 </div>
 
+Perlu mengolah banyak file sekaligus, atau satu folder penuh? Daripada mengunggah satu per satu, lihat modul berikutnya: [Memakai Claude Cowork](guide.html?g=memakai-claude-cowork).
+
 ## Contoh
 
 <div class="chat-mockup">
   <span class="chat-label">Prompt</span>
-  <span class="hl-blue">Ini laporan stok bulanan toko fiktif "Kasur Sentosa" (file Excel terlampir, data contoh).</span>
-  <span class="hl-yellow">Tolong ringkas: produk mana paling cepat habis, dan mana yang hampir tidak laku.</span>
-  <span class="hl-green">Jelaskan juga cara menghitungnya, langkah demi langkah.</span>
+  <span class="hl-yellow">Ini laporan stok bulanan toko fiktif "Kasur Sentosa" (file Excel terlampir, data contoh).</span>
+  <span class="hl-green">Tolong ringkas: produk mana paling cepat habis, dan mana yang hampir tidak laku.</span>
+  <span class="hl-pink">Jelaskan juga cara menghitungnya, langkah demi langkah.</span>
 </div>
 
 Minta Claude menjelaskan langkahnya supaya hasilnya bisa dicek sendiri, bukan langsung dipercaya begitu saja.
 
 ## Langkah-langkah
 
-1. Buka chat baru, lalu cari tombol untuk menambahkan file. [Tangkapan layar: tombol tambah file di kotak chat]
-2. Pilih file Excel, PDF, atau Word dari komputer. [Tangkapan layar: jendela pilih file dan file yang sudah terpilih]
-3. Tunggu file selesai terunggah, lalu tulis prompt — minta ringkasan, perbandingan, atau info tertentu. [Tangkapan layar: file terlampir di chat dan prompt sedang diketik]
-4. Baca jawaban Claude. Kalau langkah perhitungannya disebut, cek ulang dengan membuka file aslinya. [Tangkapan layar: jawaban Claude yang menyebutkan sumber angka dari file]
-5. Kurang lengkap? Minta bagian tertentu saja, misalnya "fokus ke 3 produk teratas". [Tangkapan layar: follow-up singkat dan jawaban yang sudah lebih fokus]
+1. Buka chat baru, lalu cari tombol untuk menambahkan file.
+2. Pilih file Excel, PDF, atau Word dari komputer.
+3. Tunggu file selesai terunggah, lalu tulis prompt — minta ringkasan, perbandingan, atau info tertentu.
+4. Baca jawaban Claude. Kalau langkah perhitungannya disebut, cek ulang dengan membuka file aslinya.
+5. Kurang lengkap? Minta bagian tertentu saja, misalnya "fokus ke 3 produk teratas".
 
 ## Kesalahan Umum
 
@@ -68,45 +72,45 @@ Minta Claude menjelaskan langkahnya supaya hasilnya bisa dicek sendiri, bukan la
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Purchasing</span>
         <p class="usecase-scenario">Unggah dua penawaran supplier (PDF), minta Claude membandingkan harga dan termin.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">HR</span>
         <p class="usecase-scenario">Unggah SOP lama, minta Claude menunjukkan bagian yang sudah tidak relevan.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Internal Audit</span>
         <p class="usecase-scenario">Unggah beberapa laporan cabang, minta Claude menandai angka yang jauh berbeda dari rata-rata.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Marketing / Kreatif</span>
         <p class="usecase-scenario">Unggah brief kampanye lama, minta Claude menarik poin-poin yang masih relevan dipakai ulang.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">R&D</span>
         <p class="usecase-scenario">Unggah dua spesifikasi bahan baku, minta Claude membandingkan selisih komposisinya.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Finance & Accounting</span>
         <p class="usecase-scenario">Unggah laporan AR/AP bulanan, minta Claude menandai tagihan yang sudah jatuh tempo.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
   </div>

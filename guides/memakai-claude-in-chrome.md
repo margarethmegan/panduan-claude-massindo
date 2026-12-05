@@ -1,9 +1,11 @@
 ---
 title: Memakai Claude in Chrome
 stage: 5
-version: 0.1 (draf — tunggu langkah dan tangkapan layar asli)
-tanggal: 2026-12-02
+version: 0.2 (hook pembuka, tag peran di kartu departemen)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">Membandingkan harga dari lima situs supplier berarti membuka lima tab, menyalin angka satu per satu ke Excel, lalu mengulanginya minggu depan. Pekerjaan klik, salin, tempel seperti ini membosankan dan rawan salah. Claude in Chrome bisa membuka halaman dan membacanya sendiri, langsung dari browser.</p>
 
 ## Apa itu Claude in Chrome
 
@@ -70,45 +72,45 @@ tanggal: 2026-12-02
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Purchasing</span>
         <p class="usecase-scenario">Buka beberapa halaman katalog supplier sekaligus, minta Claude membandingkan harga dan minimum order.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">R&D</span>
         <p class="usecase-scenario">Telusuri beberapa situs produsen bahan baku, minta Claude merangkum spesifikasi teknisnya.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Internal Audit</span>
         <p class="usecase-scenario">Buka portal regulasi pemerintah, minta Claude merangkum pembaruan aturan yang relevan.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">HR</span>
         <p class="usecase-scenario">Isi form internal berulang dengan data yang sudah disiapkan, tetap diperiksa sebelum dikirim.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Business Process</span>
         <p class="usecase-scenario">Telusuri beberapa halaman dokumentasi vendor sistem sekaligus untuk riset awal migrasi proses.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Tax</span>
         <p class="usecase-scenario">Buka situs pelaporan pajak resmi, minta Claude merangkum status dan tenggat yang masih berjalan.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
       </div>
     </div>
   </div>

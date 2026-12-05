@@ -1,40 +1,35 @@
 ---
 title: Menulis Prompt Terstruktur
 stage: 1
-version: 0.6 (revisi nada, diagram, cek hasil dihapus)
-tanggal: 2026-12-01
+version: 0.7 (hook pembuka; disusun ulang jadi resep inti Konteks-Tujuan-Format + bonus Peran, contoh hasil, batasan tegas; langkah-langkah dihapus; kartu departemen berisi contoh prompt)
+tanggal: 2026-12-05
 ---
 
-## Apa itu prompt?
+<p class="guide-hook">Pernah mencoba Claude, membaca hasilnya, lalu merasa "ternyata tidak sepintar itu"? Sering kali masalahnya ada di permintaannya, bukan di Claude. Bayangkan Claude sebagai anak buah baru yang pintar, tapi belum tahu apa-apa soal pekerjaan di sini: dia perlu diberi tahu situasinya, apa yang diminta, dan hasilnya mau seperti apa.</p>
 
-**Prompt** adalah pesan yang diketik ke Claude. Prompt yang jelas disusun dalam 4 bagian berurutan:
+## Resep inti: Konteks, Tujuan, Format
+
+**Prompt** adalah pesan yang diketik ke Claude. Prompt yang jelas berisi 3 bagian ini:
 
 <div class="flow-grid">
-  <div class="flow-step flow-step--blue">
-    <span class="flow-num">01</span>
-    <strong>Peran</strong>
-    <span class="flow-desc">Claude jadi siapa?</span>
-  </div>
-  <span class="flow-arrow flow-arrow-h" aria-hidden="true">→</span>
-  <span class="flow-arrow flow-arrow-v" aria-hidden="true">↓</span>
   <div class="flow-step flow-step--yellow">
-    <span class="flow-num">02</span>
+    <span class="flow-num">01</span>
     <strong>Konteks</strong>
-    <span class="flow-desc">Situasinya apa?</span>
+    <span class="flow-desc">Situasinya apa? Contoh: "Ini data penjualan Oktober toko fiktif Kasur Makmur."</span>
   </div>
   <span class="flow-arrow flow-arrow-h" aria-hidden="true">→</span>
   <span class="flow-arrow flow-arrow-v" aria-hidden="true">↓</span>
   <div class="flow-step flow-step--green">
-    <span class="flow-num">03</span>
+    <span class="flow-num">02</span>
     <strong>Tujuan</strong>
-    <span class="flow-desc">Maunya apa?</span>
+    <span class="flow-desc">Maunya apa? Contoh: "Tunjukkan 3 produk paling laku."</span>
   </div>
   <span class="flow-arrow flow-arrow-h" aria-hidden="true">→</span>
   <span class="flow-arrow flow-arrow-v" aria-hidden="true">↓</span>
   <div class="flow-step flow-step--pink">
-    <span class="flow-num">04</span>
+    <span class="flow-num">03</span>
     <strong>Format</strong>
-    <span class="flow-desc">Hasilnya seperti apa?</span>
+    <span class="flow-desc">Hasilnya seperti apa? Contoh: "Buat tabel singkat, maksimal 5 baris."</span>
   </div>
 </div>
 
@@ -42,25 +37,37 @@ tanggal: 2026-12-01
   <span class="theory-icon">i</span>
   <div>
     <span class="theory-label">Kenapa ini berpengaruh</span>
-    <p>Claude hanya mengetahui apa yang ada di percakapan. Dia tidak bisa menebak konteks yang belum disampaikan, atau membaca file yang belum diberikan. Makin lengkap 4 bagian di atas, makin kecil kemungkinan dia harus menebak.</p>
+    <p>Claude hanya mengetahui apa yang ada di percakapan. Dia tidak bisa menebak konteks yang belum disampaikan, atau membaca file yang belum diberikan. Makin lengkap 3 bagian di atas, makin kecil kemungkinan dia harus menebak.</p>
   </div>
 </div>
 
-## Contoh: dari catatan rapat berantakan, jadi daftar tugas rapi
+## Prompt kurang jelas vs lebih jelas
 
 <div class="chat-mockup">
-  <span class="chat-label">Prompt</span>
-  <span class="hl-blue">Kamu asisten notulen rapat yang teliti.</span>
-  <span class="hl-yellow">Ini catatan rapat tim Operasional kemarin, masih berantakan dan campur urutan: [tempel catatan mentah di sini]</span>
-  <span class="hl-green">Ubah jadi daftar tugas: siapa yang mengerjakan apa, dan kapan deadline-nya. Kalau deadline tidak disebut, tulis "belum ada deadline".</span>
-  <span class="hl-pink">Buat sebagai tabel: Tugas | Penanggung Jawab | Deadline.</span>
+  <span class="chat-label">Kurang jelas</span>
+  "Buatkan email ke toko soal pesanan telat."
+  <br><br>
+  <span class="chat-label">Lebih jelas</span>
+  <span class="hl-yellow">Toko fiktif "Kasur Sejahtera" komplain: pesanan kasur queen minggu lalu telat 3 hari karena ekspedisi. Barang sampai 2 hari lagi.</span>
+  <span class="hl-green">Buatkan balasan yang meminta maaf dan menjelaskan alasannya.</span>
+  <span class="hl-pink">Tulis sebagai email yang sopan, maksimal 120 kata.</span>
 </div>
 
-Satu tempel catatan rapat yang berantakan, langsung jadi tabel tugas yang siap dikirim ke grup tim. Warna di atas hanya penanda bagian — tidak perlu menulis kata "peran" atau "format" secara harfiah, cukup isi kalimatnya.
+<div class="chat-mockup">
+  <span class="chat-label">Kurang jelas</span>
+  "Analisa data ini."
+  <br><br>
+  <span class="chat-label">Lebih jelas</span>
+  <span class="hl-yellow">Terlampir data penjualan bulan lalu toko fiktif "Kasur Makmur" (data contoh).</span>
+  <span class="hl-green">Tunjukkan 3 produk paling laku dan 3 paling lambat.</span>
+  <span class="hl-pink">Buat tabel singkat: Produk | Unit Terjual | Keterangan.</span>
+</div>
+
+Warna di atas hanya penanda bagian. Tidak perlu menulis kata "konteks" atau "format" secara harfiah, cukup isi kalimatnya. Hasilnya belum pas? Balas singkat saja ("lebih singkat", "lebih formal"), tidak perlu mengulang dari awal.
 
 <div class="compare-grid">
   <div class="compare-card compare-card--before">
-    <span class="compare-label">Tanpa 4 bagian</span>
+    <span class="compare-label">Tanpa resep inti</span>
     <ul class="compare-list">
       <li><span class="compare-x">×</span> Claude menebak-nebak konteksnya</li>
       <li><span class="compare-x">×</span> Hasilnya sering meleset</li>
@@ -68,7 +75,7 @@ Satu tempel catatan rapat yang berantakan, langsung jadi tabel tugas yang siap d
     </ul>
   </div>
   <div class="compare-card compare-card--after">
-    <span class="compare-label">Dengan 4 bagian</span>
+    <span class="compare-label">Dengan resep inti</span>
     <ul class="compare-list">
       <li><span class="compare-check">✓</span> Claude langsung memahami maksudnya</li>
       <li><span class="compare-check">✓</span> Hasilnya lebih sesuai sejak awal</li>
@@ -78,36 +85,24 @@ Satu tempel catatan rapat yang berantakan, langsung jadi tabel tugas yang siap d
 </div>
 <p class="compare-caption">Satu menit menyusun prompt, menghemat banyak waktu di akhir.</p>
 
-## Prompt kurang jelas, vs yang lebih jelas
+## Bonus: supaya hasilnya lebih bagus lagi
 
-<div class="chat-mockup">
-  <span class="chat-label">Kurang jelas</span>
-  "Buatkan email ke toko soal pesanan telat."
-  <br><br>
-  <span class="chat-label">Lebih jelas</span>
-  <span class="hl-blue">Kamu staf admin penjualan Massindo.</span>
-  <span class="hl-yellow">Toko "Kasur Sejahtera" komplain, pesanan kasur queen minggu lalu telat 3 hari karena ekspedisi. Barang sampai 2 hari lagi.</span>
-  <span class="hl-green">Buatkan balasan minta maaf dan jelaskan alasannya.</span>
-  <span class="hl-pink">Tulis sebagai email, sopan, maksimal 120 kata.</span>
+Resep inti sudah cukup untuk sebagian besar tugas. Tiga tambahan ini membuat hasilnya lebih tajam:
+
+<div class="concept-grid">
+  <div class="concept-card concept-card--neutral">
+    <strong>Peran</strong>
+    <span class="desc">Tentukan Claude jadi siapa, misalnya "Kamu staf admin penjualan yang teliti." Istilah dan nada jawabannya ikut menyesuaikan.</span>
+  </div>
+  <div class="concept-card concept-card--neutral">
+    <strong>Beri contoh hasil yang diinginkan</strong>
+    <span class="desc">Unggah file contoh, atau tulis contohnya langsung di prompt. Claude meniru gaya dan strukturnya, bukan menebak.</span>
+  </div>
+  <div class="concept-card concept-card--neutral">
+    <strong>Tetapkan batasan yang tegas</strong>
+    <span class="desc">"Jawab hanya dari file yang saya berikan. Kalau ada data yang kurang atau tidak jelas, tanyakan dulu." Claude jadi lebih jarang mengarang.</span>
+  </div>
 </div>
-
-<div class="chat-mockup">
-  <span class="chat-label">Kurang jelas</span>
-  "Analisa data ini."
-  <br><br>
-  <span class="chat-label">Lebih jelas</span>
-  <span class="hl-blue">Kamu analis penjualan.</span>
-  <span class="hl-yellow">Ini data penjualan bulan lalu toko fiktif "Kasur Makmur" (terlampir, data contoh).</span>
-  <span class="hl-green">Tunjukkan 3 produk paling laku dan 3 paling lambat.</span>
-  <span class="hl-pink">Buat sebagai tabel singkat.</span>
-</div>
-
-## Langkah-langkah
-
-1. Buka Claude, mulai chat baru. [Tangkapan layar: chat baru, kosong, tempat mengetik di bawah]
-2. Ketik prompt, mengikuti pola yang sama seperti contoh di atas. [Tangkapan layar: prompt sedang diketik di kotak pesan]
-3. Kirim, lalu baca jawabannya. [Tangkapan layar: tombol kirim dan jawaban Claude]
-4. Belum sesuai? Balas singkat: "lebih singkat" atau "lebih formal". Tidak perlu mengulang dari awal. [Tangkapan layar: balasan follow-up dan jawaban yang sudah diperbaiki]
 
 ## Kesalahan Umum
 
@@ -134,46 +129,52 @@ Satu tempel catatan rapat yang berantakan, langsung jadi tabel tugas yang siap d
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
-    <div class="usecase-body">
+      <div class="usecase-body">
         <span class="usecase-dept">HR</span>
-        <p class="usecase-scenario">Susun pengumuman cuti bersama dengan nada ramah tapi tetap jelas.</p>
-    </div>
+        <p class="usecase-scenario">Pengumuman cuti bersama untuk semua karyawan.</p>
+        <span class="usecase-prompt-text">"<span class="hl-yellow">Kantor libur cuti bersama 24–26 Desember, layanan pelanggan tetap buka lewat WhatsApp.</span> <span class="hl-green">Buatkan pengumuman untuk semua karyawan dengan nada ramah tapi jelas.</span> <span class="hl-pink">Maksimal 100 kata, dibagi tiga paragraf pendek.</span>"</span>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
+      </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
-    <div class="usecase-body">
+      <div class="usecase-body">
         <span class="usecase-dept">Purchasing</span>
-        <p class="usecase-scenario">Minta perbandingan dua penawaran supplier dalam bentuk poin, bukan paragraf panjang.</p>
-    </div>
+        <p class="usecase-scenario">Membandingkan dua penawaran supplier busa.</p>
+        <span class="usecase-prompt-text">"<span class="hl-yellow">Terlampir dua penawaran busa dari supplier fiktif PT Busa Jaya dan CV Empuk Abadi.</span> <span class="hl-green">Bandingkan harga, termin pembayaran, dan waktu kirim, lalu sarankan mana yang lebih menguntungkan.</span> <span class="hl-pink">Buat tabel, ditutup satu kalimat rekomendasi.</span>"</span>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
+      </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
-    <div class="usecase-body">
+      <div class="usecase-body">
         <span class="usecase-dept">Marketing / Kreatif</span>
-        <p class="usecase-scenario">Minta beberapa versi judul promo sekaligus, bukan satu saja.</p>
-    </div>
+        <p class="usecase-scenario">Mencari judul promo akhir tahun.</p>
+        <span class="usecase-prompt-text">"<span class="hl-yellow">Promo akhir tahun di showroom fiktif Kasur Nyaman: diskon 20% kasur queen, target pasangan muda.</span> <span class="hl-green">Usulkan judul promo yang singkat dan mudah diingat.</span> <span class="hl-pink">Beri 5 pilihan, masing-masing maksimal 6 kata, plus satu alasan singkat.</span>"</span>
+        <span class="role-tag role-tag--brainstorming">Teman brainstorming</span>
+      </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
-    <div class="usecase-body">
+      <div class="usecase-body">
         <span class="usecase-dept">Internal Audit</span>
-        <p class="usecase-scenario">Susun ringkasan temuan dengan format yang sama setiap kali, supaya konsisten.</p>
-    </div>
+        <p class="usecase-scenario">Meringkas catatan temuan untuk atasan.</p>
+        <span class="usecase-prompt-text">"<span class="hl-yellow">Ini catatan temuan audit stok gudang cabang fiktif Bandung bulan Oktober.</span> <span class="hl-green">Ringkas temuan utama dan risikonya untuk atasan.</span> <span class="hl-pink">Buat tabel Temuan | Risiko | Saran Tindak Lanjut, maksimal 5 baris.</span>"</span>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
+      </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
-    <div class="usecase-body">
+      <div class="usecase-body">
         <span class="usecase-dept">Tax</span>
-        <p class="usecase-scenario">Minta penjelasan ringkas satu pasal peraturan pajak, dalam bahasa yang lebih mudah dipahami.</p>
-    </div>
+        <p class="usecase-scenario">Memastikan aturan pajak terbaru sebelum menulis panduan internal.</p>
+        <span class="usecase-prompt-text">"<span class="hl-yellow">Tim Tax sedang menyusun panduan internal soal PPN penjualan kasur ke toko.</span> <span class="hl-green">Cari aturan tarif PPN yang berlaku tahun ini dari situs resmi pemerintah.</span> <span class="hl-pink">Ringkas dalam 3 poin, cantumkan tautan sumber di setiap poin.</span>"</span>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
+      </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
-    <div class="usecase-body">
+      <div class="usecase-body">
         <span class="usecase-dept">Operasional / PPIC</span>
-        <p class="usecase-scenario">Minta draf instruksi kerja harian yang singkat, untuk ditempel di area produksi.</p>
-    </div>
+        <p class="usecase-scenario">Instruksi kerja singkat untuk ditempel di area produksi.</p>
+        <span class="usecase-prompt-text">"<span class="hl-yellow">Operator lini jahit cover kasur sering salah urutan saat ganti ukuran produk. Urutan yang benar ada di catatan SOP terlampir (data contoh).</span> <span class="hl-green">Buatkan instruksi kerja singkat untuk proses ganti ukuran.</span> <span class="hl-pink">Maksimal 6 langkah bernomor, kalimat pendek, muat di satu halaman A4.</span>"</span>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
+      </div>
     </div>
   </div>
 </div>

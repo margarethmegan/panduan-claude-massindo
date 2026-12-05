@@ -1,9 +1,11 @@
 ---
 title: Memakai Web Search dan Riset
 stage: 3
-version: 0.2 (draf isi, revisi gaya)
-tanggal: 2026-12-01
+version: 0.3 (hook pembuka, tag peran di kartu departemen)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">Harga pasaran kompetitor, aturan pajak yang baru keluar, tren desain kamar tidur tahun ini: info seperti ini cepat berubah. Mencarinya sendiri berarti membuka belasan tab dan membandingkannya satu per satu. Dengan web search, Claude bisa mencarikan dan merangkumnya, lengkap dengan sumber yang bisa dicek.</p>
 
 ## Kapan perlu web search
 
@@ -66,45 +68,45 @@ Claude akan mencari di internet, meringkas, lalu menampilkan tautan sumber.
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Marketing / Kreatif</span>
         <p class="usecase-scenario">Cari tren desain kamar tidur yang sedang naik tahun ini, untuk bahan konten promo.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">HR</span>
         <p class="usecase-scenario">Cek aturan ketenagakerjaan terbaru yang relevan, sebelum menulis kebijakan internal.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Purchasing</span>
         <p class="usecase-scenario">Cari kisaran harga pasaran bahan baku tertentu, sebagai pembanding saat negosiasi supplier.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Tax</span>
         <p class="usecase-scenario">Cek apakah ada perubahan tarif atau aturan pajak terbaru yang relevan dengan pekerjaan.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">R&D</span>
         <p class="usecase-scenario">Cari perkembangan teknologi bahan kasur terbaru dari kompetitor atau pasar luar.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Internal Audit</span>
         <p class="usecase-scenario">Cek standar atau regulasi audit terbaru yang relevan dengan temuan yang sedang ditulis.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
     </div>
     </div>
   </div>

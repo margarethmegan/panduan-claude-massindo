@@ -1,9 +1,11 @@
 ---
 title: Memakai Konektor
 stage: 5
-version: 0.2 (draf — tunggu langkah dan tangkapan layar asli)
-tanggal: 2026-12-02
+version: 0.3 (hook pembuka, tag peran di kartu departemen)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">File kerja tim sudah tersimpan rapi di Google Drive atau Sheets, tapi untuk minta bantuan Claude, file itu harus diunduh lalu diunggah lagi, dan hasilnya disalin balik secara manual. Langkah bolak-balik ini terasa sepele, sampai harus diulang setiap hari. Konektor menghubungkan Claude langsung ke tempat file itu berada.</p>
 
 ## Apa itu Konektor
 
@@ -89,45 +91,45 @@ Barisnya langsung bertambah di spreadsheet asli — tidak perlu mengunduh, menge
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Corporate Finance</span>
         <p class="usecase-scenario">Hubungkan ke Sheets rekap piutang, minta Claude menandai akun yang jatuh tempo minggu ini langsung di sheet-nya.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Operations (plant/regional)</span>
         <p class="usecase-scenario">Hubungkan ke folder Drive laporan produksi tiap area, minta Claude merangkum laporan terbaru.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Marketing / Kreatif</span>
         <p class="usecase-scenario">Hubungkan ke board Notion rencana konten, minta Claude memperbarui status tugas yang sudah selesai.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">PPIC</span>
         <p class="usecase-scenario">Hubungkan ke Sheets rencana produksi, minta Claude menandai jadwal yang bentrok dengan kapasitas.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Purchasing</span>
         <p class="usecase-scenario">Hubungkan ke folder Drive penawaran supplier, minta Claude merangkum penawaran terbaru yang masuk.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Internal Audit</span>
         <p class="usecase-scenario">Hubungkan ke database Notion temuan audit, minta Claude menambahkan status tindak lanjut terbaru.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
       </div>
     </div>
   </div>

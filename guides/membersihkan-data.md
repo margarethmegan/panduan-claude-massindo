@@ -1,9 +1,11 @@
 ---
 title: Membersihkan Data
 stage: 2
-version: 0.3 (revisi nada, diagram, cek hasil dihapus)
-tanggal: 2026-12-01
+version: 0.4 (hook pembuka, tag peran di kartu departemen)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">File Excel kiriman cabang jarang datang dalam keadaan rapi: format tanggal campur aduk, ada baris dobel, ada angka yang jelas salah ketik. Merapikannya satu per satu bisa makan setengah hari, padahal analisisnya sendiri belum dimulai. Bagian yang membosankan ini bisa diserahkan ke Claude, asalkan hasilnya tetap dicek.</p>
 
 ## Apa bedanya dengan menulis prompt biasa
 
@@ -73,45 +75,45 @@ Di sini yang diunggah adalah **data asli** (spreadsheet kerjaan), bukan sekadar 
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Accounting</span>
         <p class="usecase-scenario">Minta Claude mencari baris yang angkanya tidak sesuai format, misalnya minus yang seharusnya tidak ada.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">PPIC</span>
         <p class="usecase-scenario">Rapikan data stok dari beberapa gudang yang formatnya berbeda-beda menjadi satu format.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Sales - Direct</span>
         <p class="usecase-scenario">Gabungkan data penjualan harian dari beberapa showroom menjadi satu rekap mingguan.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Internal Audit</span>
         <p class="usecase-scenario">Cari baris yang datanya kosong atau tidak lengkap di laporan cabang sebelum direview.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">HR</span>
         <p class="usecase-scenario">Rapikan data absensi yang formatnya berbeda antar cabang menjadi satu tabel.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Raw Material</span>
         <p class="usecase-scenario">Tandai baris stok bahan baku yang angkanya janggal dibanding bulan sebelumnya.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
   </div>

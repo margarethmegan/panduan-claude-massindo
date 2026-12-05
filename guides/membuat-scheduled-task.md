@@ -1,9 +1,11 @@
 ---
 title: Membuat Scheduled Task
 stage: 6
-version: 0.2 (draf — tunggu langkah dan tangkapan layar asli)
-tanggal: 2026-12-02
+version: 0.3 (hook pembuka, tag peran di kartu departemen)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">Rekap piutang setiap Senin, ringkasan inspeksi setiap sore, pengecekan pembayaran setiap akhir pekan. Tugasnya sama, promptnya sama, tapi tetap harus diingat dan dijalankan sendiri, dan gampang terlewat saat sedang sibuk. Scheduled Task membuat Claude mengerjakannya otomatis sesuai jadwal.</p>
 
 ## Apa itu Scheduled Task
 
@@ -89,45 +91,45 @@ Ringkasan yang sama langsung tersedia tiap Senin pagi, tanpa perlu diminta ulang
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Finance MI</span>
         <p class="usecase-scenario">Jadwalkan rekap piutang jatuh tempo tiap Senin pagi, siap sebelum rapat mingguan.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Finance MKP</span>
         <p class="usecase-scenario">Jadwalkan pengecekan status pembayaran ke supplier tiap akhir pekan.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Quality Control</span>
         <p class="usecase-scenario">Jadwalkan ringkasan hasil inspeksi harian tiap sore, sebelum laporan ke atasan.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">R&D</span>
         <p class="usecase-scenario">Jadwalkan pengingat mingguan untuk meninjau progres pengujian bahan baku baru.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Delivery</span>
         <p class="usecase-scenario">Jadwalkan ringkasan status pengiriman yang telat, terkirim otomatis tiap pagi.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
       <div class="usecase-body">
         <span class="usecase-dept">Business Process</span>
         <p class="usecase-scenario">Jadwalkan pengingat bulanan untuk meninjau SOP yang sudah lama tidak diperbarui.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
       </div>
     </div>
   </div>

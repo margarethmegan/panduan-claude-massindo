@@ -1,9 +1,11 @@
 ---
 title: Memeriksa Jawaban Claude
 stage: 1
-version: 0.5 (revisi nada, diagram, cek hasil dihapus)
-tanggal: 2026-12-01
+version: 0.6 (hook pembuka, kotak tips akurasi, placeholder tangkapan layar dihapus, tag peran di kartu departemen)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">Claude menulis dengan sangat meyakinkan, dan justru di situ risikonya: satu angka yang keliru bisa ikut terkirim ke atasan tanpa ada yang sadar. Tidak perlu curiga pada setiap jawaban. Cukup tahu bagian mana yang perlu dicek, dan cara mengeceknya dengan cepat.</p>
 
 ## Ini bukan alasan untuk ragu memakai Claude
 
@@ -45,16 +47,22 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
   Dari jawaban tadi, tunjukkan: 1) mana yang berasal dari file saya, 2) mana yang dari web (sebutkan sumbernya), 3) mana yang merupakan kesimpulanmu sendiri. Tandai bagian yang kurang yakin.
 </div>
 
+<div class="tip-box">
+  <span class="tip-icon">✓</span>
+  <div>
+    <span class="tip-label">Tips: supaya jawaban lebih akurat sejak awal</span>
+    <p><strong>Tetapkan batasan yang tegas.</strong> Tulis di prompt: "Jawab hanya berdasarkan file/teks yang saya berikan. Kalau ada data yang kurang atau tidak jelas, tanyakan dulu ke saya." Claude jadi lebih jarang mengarang.</p>
+    <p><strong>Berikan file sumbernya.</strong> Untuk angka dan data internal, unggah filenya, jangan mengandalkan ingatan Claude.</p>
+    <p><strong>Minta asal setiap angka.</strong> Misalnya: "sebutkan dari sheet dan baris mana setiap angka diambil", supaya pengecekan lebih cepat.</p>
+  </div>
+</div>
+
 ## Langkah-langkah
 
 1. Perhatikan bagian yang memuat angka, tanggal, nama, atau kutipan.
-   [Tangkapan layar: jawaban Claude dengan angka/data yang perlu dicek]
 2. Tanyakan "ini diambil dari mana?" (pakai contoh prompt di atas). Masih ragu setelah dijawab? Tanyakan ulang dengan kalimat lain — kalau jawabannya berbeda, itu tanda perlu cek manual.
-   [Tangkapan layar: Claude menjawab sumbernya]
 3. Kalau sumbernya file sendiri, buka filenya dan cocokkan.
-   [Tangkapan layar: file asli dan jawaban Claude berdampingan]
 4. Kalau sumbernya web, buka tautannya dan periksa isinya benar-benar sama.
-   [Tangkapan layar: daftar sumber di bawah jawaban Claude]
 
 ## Kesalahan Umum
 
@@ -81,45 +89,45 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Finance & Accounting</span>
         <p class="usecase-scenario">Sebelum rekap dikirim ke atasan, minta Claude menunjukkan dari mana setiap angka didapat.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Internal Audit</span>
         <p class="usecase-scenario">Minta Claude menandai bagian temuan yang kurang yakin, sebelum masuk laporan resmi.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Tax</span>
         <p class="usecase-scenario">Minta Claude mengutip pasal atau sumber resmi yang dipakai, bukan hanya kesimpulan.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Purchasing</span>
         <p class="usecase-scenario">Cocokkan harga yang disebut Claude dengan penawaran supplier asli sebelum dipakai untuk negosiasi.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">HR</span>
         <p class="usecase-scenario">Periksa ulang tanggal dan nama yang disebut Claude dalam draf surat resmi, sebelum dikirim.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">PPIC</span>
         <p class="usecase-scenario">Cocokkan angka stok hasil ringkasan Claude dengan data sistem, bukan diterima begitu saja.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
   </div>

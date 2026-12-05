@@ -1,9 +1,11 @@
 ---
 title: Membuat Project
 stage: 3
-version: 0.3 (revisi nada, warna, cek hasil dihapus)
-tanggal: 2026-12-01
+version: 0.4 (hook pembuka, tag peran di kartu departemen)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">Setiap kali chat baru dibuka, konteks yang sama harus dijelaskan lagi: formatnya begini, istilahnya begitu, SOP-nya yang ini. Rasanya seperti menjelaskan ulang pekerjaan ke orang yang sama setiap pagi. Project menyimpan semua itu sekali, supaya Claude langsung siap bekerja.</p>
 
 ## Kenapa memakai Project
 
@@ -68,45 +70,45 @@ Claude langsung memakai SOP dan gaya bahasa dari Project — SOP-nya tidak perlu
   <span class="usecase-heading">Contoh penggunaan per departemen</span>
   <div class="usecase-grid">
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Internal Audit</span>
         <p class="usecase-scenario">Simpan template laporan temuan sebagai instruksi project, supaya formatnya selalu sama.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Sales</span>
         <p class="usecase-scenario">Simpan daftar FAQ produk sebagai file referensi, supaya balasan ke calon mitra selalu konsisten.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">HR</span>
         <p class="usecase-scenario">Simpan kebijakan cuti dan tunjangan sebagai file referensi, supaya jawaban ke karyawan selalu konsisten.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Purchasing</span>
         <p class="usecase-scenario">Simpan daftar supplier dan harga acuan sebagai file referensi untuk tiap negosiasi baru.</p>
+        <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Marketing / Kreatif</span>
         <p class="usecase-scenario">Simpan panduan gaya merek (warna, nada bahasa) sebagai instruksi project untuk semua draf promo.</p>
+        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
     </div>
     </div>
     <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
         <span class="usecase-dept">Tax</span>
         <p class="usecase-scenario">Simpan rangkuman peraturan pajak terbaru sebagai file referensi untuk pertanyaan rutin tim.</p>
+        <span class="role-tag role-tag--riset">Asisten riset</span>
     </div>
     </div>
   </div>

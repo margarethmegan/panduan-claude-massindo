@@ -28,6 +28,7 @@ const ICONS = {
   flow: '<circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M7 7.5 12 16M17 7.5 12 16"/>',
   people: '<circle cx="8.5" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M3 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14 20c.2-2.2 1.8-3.8 4-3.8s3.8 1.6 4 3.8"/>',
   shield: '<path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  laptop: '<rect x="5" y="5" width="14" height="10" rx="1.2"/><path d="M3 19h18l-2-4H5l-2 4Z"/>',
   browser: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 8.5h18"/><circle cx="6" cy="6.25" r="0.6" fill="currentColor" stroke="none"/><circle cx="8.3" cy="6.25" r="0.6" fill="currentColor" stroke="none"/>',
 };
 
@@ -42,6 +43,51 @@ function iconTileHTML(icon, color) {
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>
     </div>
   `;
+}
+
+// Department icons/colors for the "Contoh penggunaan per departemen" cards.
+// Each card's department label (.usecase-dept text) is matched against
+// these patterns in order; the first match decides the line icon drawn at
+// the card's top-left and the department's accent color. Add a row here
+// when a new department label appears in a guide.
+const DEPARTMENTS = [
+  { match: /tax|pajak/i, color: "#1F7A6D", icon: '<path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21V3Z"/><path d="m9.5 14 5-5"/><circle cx="10" cy="9.5" r="0.9"/><circle cx="14" cy="13.5" r="0.9"/>' },
+  { match: /finance|accounting|keuangan/i, color: "#2F7D46", icon: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2"/><path d="M16 14v4"/>' },
+  { match: /\bhr\b|human|sdm/i, color: "#B5446E", icon: '<circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M3.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5M14.5 18.5c.3-2 1.7-3.4 3.7-3.4 1.8 0 3.2 1.3 3.3 3.4"/>' },
+  { match: /audit/i, color: "#3B4F8F", icon: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/><path d="m8 10.5 2 2 3.5-3.5"/>' },
+  { match: /marketing|kreatif/i, color: "#C8642A", icon: '<path d="M4 10v4h3l7 4V6L7 10H4Z"/><path d="M17.5 9a4 4 0 0 1 0 6M7 14l1.5 5h2.5l-1.3-4.3"/>' },
+  { match: /sales|penjualan/i, color: "#2C6BB5", icon: '<path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M14 7h4v4"/>' },
+  { match: /purchas|pengadaan/i, color: "#A87A12", icon: '<path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>' },
+  { match: /quality|\bqc\b/i, color: "#13808F", icon: '<path d="M12 3l2.3 1.7 2.8-.2.9 2.7 2.3 1.6-.9 2.7.9 2.7-2.3 1.6-.9 2.7-2.8-.2L12 21l-2.3-1.7-2.8.2-.9-2.7L3.7 15.2l.9-2.7-.9-2.7L6 8.2l.9-2.7 2.8.2L12 3Z" transform="translate(12 12) scale(0.9) translate(-12 -12)"/><path d="m9 12 2 2 4-4"/>' },
+  { match: /r&d|riset/i, color: "#7A4FB0", icon: '<path d="M9.5 3h5M10.5 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2l-5.5-10V3"/><path d="M7.5 15h9"/>' },
+  { match: /raw material|bahan baku/i, color: "#8A5A3C", icon: '<path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="M4 7l8 4 8-4M12 11v10"/>' },
+  { match: /delivery|pengiriman|logistik/i, color: "#2E86C1", icon: '<path d="M3 6h11v10H3V6ZM14 10h4l3 3v3h-7v-6Z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/>' },
+  { match: /business process/i, color: "#344767", icon: '<rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M9 6.5h6M6 9v3.5h6V15M18 9v3.5h-6"/>' },
+  { match: /\bit\b|teknologi/i, color: "#1E7FA8", icon: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><path d="m9 8-2 2 2 2M15 8l2 2-2 2"/>' },
+  { match: /acs|customer|after.?sales|layanan/i, color: "#C0475A", icon: '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2-4 2h-2"/>' },
+  { match: /operas|ppic|plant|produksi/i, color: "#5E6B7D", icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>' },
+];
+const DEFAULT_DEPARTMENT = { color: "#344767", icon: '<rect x="4" y="6" width="16" height="13" rx="1.5"/><path d="M9 6V4h6v2M4 11h16"/>' };
+
+function departmentFor(label) {
+  return DEPARTMENTS.find(d => d.match.test(label)) || DEFAULT_DEPARTMENT;
+}
+
+// Gives every department use-case card its department's line icon and
+// accent color. Runs after a guide's markdown is rendered, so guide files
+// only need the plain card markup (department label + scenario + role tag).
+function decorateUsecaseCards(root) {
+  root.querySelectorAll(".usecase-card").forEach(card => {
+    const label = card.querySelector(".usecase-dept");
+    if (!label || card.querySelector(".usecase-icon")) return;
+    const dept = departmentFor(label.textContent);
+    card.style.setProperty("--dept-color", dept.color);
+    card.insertAdjacentHTML("afterbegin", `
+      <div class="usecase-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${dept.icon}</svg>
+      </div>
+    `);
+  });
 }
 
 async function loadGuideData() {
@@ -59,7 +105,6 @@ function cardHTML(guide, levelLabel) {
       ${iconTileHTML(guide.icon, guide.color)}
       <div class="card-top">
         <span class="tag ${tagClass}">${levelLabel}</span>
-        <span class="card-time">${guide.time}</span>
       </div>
       <h3>${guide.title}</h3>
       <p>${guide.description}</p>
@@ -82,7 +127,6 @@ function orientationRibbonHTML(orientation) {
         <p>${orientation.description}</p>
         <span class="card-link">${linkLabel}</span>
       </div>
-      <span class="card-time ribbon-time">${orientation.time}</span>
     </a>
   `;
 }
@@ -232,7 +276,6 @@ async function renderGuidePage() {
     <div class="guide-header">
       <span class="tag ${LEVEL_TAG_CLASS[stage.level]}">${tagLabel}</span>
       <h1>${guide.title}</h1>
-      <div class="guide-meta"><span class="card-time">${guide.time}</span></div>
     </div>
     ${isDraft ? `<div class="guide-body" style="background:var(--navy-tint); border-style:dashed; margin-top:20px; padding:14px 20px;"><strong class="mono">Draf — belum final</strong></div>` : ""}
     <div class="guide-body">
@@ -242,6 +285,7 @@ async function renderGuidePage() {
     ${pagerHTML(data, guide.slug)}
     ${clinicRibbonHTML()}
   `;
+  decorateUsecaseCards(container);
 }
 
 renderHomepage();

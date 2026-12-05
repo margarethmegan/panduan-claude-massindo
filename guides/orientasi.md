@@ -1,9 +1,11 @@
 ---
 title: Mulai di Sini - Orientasi
 stage: 0
-version: 0.4 (pengantar "Hi, saya Claude", hapus kotak alasan dan peringatan)
-tanggal: 2026-12-02
+version: 0.5 (hook pembuka, bagian "Dua cara memakai Claude" (claude.ai vs Cowork), tag peran di kartu departemen, kartu Finance diganti rekonsiliasi bank)
+tanggal: 2026-12-05
 ---
+
+<p class="guide-hook">Rekap mingguan yang selalu diketik manual, email yang ditulis ulang dari nol, laporan panjang yang harus diringkas sebelum rapat. Pekerjaan seperti ini menghabiskan jam kerja setiap hari. Bagian yang berulang itu bisa diserahkan ke Claude.</p>
 
 <div class="chat-mockup">
   <div class="chat-avatar-row">
@@ -33,7 +35,22 @@ Dokumen kerja juga bisa diunggah langsung — Excel, PDF, Word, bahkan foto hasi
 
 Satu hal penting: Claude tidak otomatis mengetahui data atau proses internal Massindo. Dia menguasai pengetahuan umum, dan baru memahami pekerjaan tertentu setelah diberi tahu atau diunggahkan filenya langsung — makin jelas konteks yang diberikan, makin baik jawabannya.
 
-Semua panduan di situs ini dijalankan lewat **Claude Cowork**, aplikasi yang sudah terpasang di perangkat kerja Massindo. Cowork saat ini hanya tersedia di **versi desktop** (laptop/komputer), bukan di aplikasi ponsel. Tidak ada langkah instalasi tambahan — tinggal buka, lalu mulai chat seperti contoh di panduan Tahap 1.
+## Dua cara memakai Claude
+
+**Claude Cowork** adalah mode kerja di aplikasi Claude Desktop yang sudah terpasang di laptop kerja Massindo. Fitur utamanya, yaitu memberi Claude akses ke folder di laptop, hanya bisa dipakai lewat **aplikasi desktop** ini. Tidak ada langkah instalasi tambahan — tinggal buka, lalu mulai chat seperti contoh di panduan Tahap 1.
+
+Tidak semua laptop bisa menjalankan Cowork. Kalau begitu, Claude tetap bisa dipakai lewat browser di **claude.ai** (situs web Claude). Bedanya:
+
+<table class="versus-table">
+  <thead><tr><th></th><th>claude.ai (browser)</th><th>Claude Cowork (aplikasi desktop)</th></tr></thead>
+  <tbody>
+    <tr><td>Tempat dipakai</td><td>Browser apa saja, termasuk di ponsel</td><td>Paling lengkap di aplikasi desktop (laptop yang mendukung); akses folder hanya bisa dari sini</td></tr>
+    <tr><td>Cara file masuk</td><td>Diunggah satu per satu ke chat, ada batas unggahan</td><td>Claude diberi akses ke folder, lalu membaca dan mengedit file langsung</td></tr>
+    <tr><td>Cara kerja</td><td>Tanya-jawab; langkah berikutnya dikerjakan sendiri</td><td>Claude menyusun rencana dan menjalankan tugas bertahap sendiri</td></tr>
+  </tbody>
+</table>
+
+Sebagian besar panduan di situs ini bisa diikuti di keduanya. Untuk pekerjaan yang melibatkan banyak file, Cowork lebih disarankan — penjelasannya ada di modul [Memakai Claude Cowork](guide.html?g=memakai-claude-cowork).
 
 ## Peran apa saja yang bisa dia ambil
 
@@ -100,45 +117,45 @@ Beberapa peran yang bisa langsung didelegasikan ke Claude:
 
 <div class="usecase-grid">
   <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
       <span class="usecase-dept">Sales</span>
       <p class="usecase-scenario">Siapkan draf proposal dan daftar FAQ sebelum bertemu calon mitra toko.</p>
+      <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
     </div>
   </div>
   <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
       <span class="usecase-dept">Finance & Accounting</span>
-      <p class="usecase-scenario">Minta Claude menjelaskan satu rumus Excel yang rumit, dalam bahasa biasa.</p>
+      <p class="usecase-scenario">Rekonsiliasi bank: unggah rekening koran dan buku besar (data contoh), minta Claude mencocokkan dan menandai transaksi yang tidak cocok.</p>
+      <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
   </div>
   <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
       <span class="usecase-dept">HR</span>
       <p class="usecase-scenario">Siapkan draf pengumuman internal dalam beberapa nada berbeda untuk dipilih.</p>
+      <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
     </div>
   </div>
   <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
       <span class="usecase-dept">Marketing / Kreatif</span>
       <p class="usecase-scenario">Brainstorm 10 ide caption promo, lalu persempit ke 3 yang paling sesuai.</p>
+      <span class="role-tag role-tag--brainstorming">Teman brainstorming</span>
     </div>
   </div>
   <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
       <span class="usecase-dept">Internal Audit</span>
       <p class="usecase-scenario">Ringkas laporan panjang menjadi poin-poin temuan utama untuk atasan.</p>
+      <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
   </div>
   <div class="usecase-card">
-      <div class="usecase-visual"></div>
     <div class="usecase-body">
       <span class="usecase-dept">Operasional / PPIC</span>
       <p class="usecase-scenario">Bandingkan dua jadwal produksi, minta Claude menandai bagian yang berbeda.</p>
+      <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
   </div>
 </div>
