@@ -96,7 +96,7 @@ Resep inti sudah cukup untuk sebagian besar tugas. Tiga tambahan ini membuat has
   </div>
   <div class="concept-card concept-card--neutral">
     <strong>Beri contoh hasil yang diinginkan</strong>
-    <span class="desc">Unggah file contoh, atau tulis contohnya langsung di prompt. Claude meniru gaya dan strukturnya, bukan menebak.</span>
+    <span class="desc">Upload file contoh, atau tulis contohnya langsung di prompt. Claude meniru gaya dan strukturnya, bukan menebak.</span>
   </div>
   <div class="concept-card concept-card--neutral">
     <strong>Tetapkan batasan yang tegas</strong>
@@ -123,58 +123,21 @@ Resep inti sudah cukup untuk sebagian besar tugas. Tiga tambahan ini membuat has
 
 ## Bacaan Resmi
 
-[Prompt saya tidak memberikan jawaban yang membantu](https://support.claude.com/id/articles/7996857-prompt-saya-tidak-memberikan-jawaban-yang-membantu) — artikel Claude Help Center (Bahasa Indonesia).
+- [Prompt saya tidak memberikan jawaban yang membantu](https://support.claude.com/id/articles/7996857-prompt-saya-tidak-memberikan-jawaban-yang-membantu) — *artikel Claude Help Center (Bahasa Indonesia)*
 
-<div class="usecase-section">
-  <span class="usecase-heading">Contoh penggunaan per departemen</span>
-  <div class="usecase-grid">
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">HR</span>
-        <p class="usecase-scenario">Pengumuman cuti bersama untuk semua karyawan.</p>
-        <span class="usecase-prompt-text">"<span class="hl-yellow">Kantor libur cuti bersama 24–26 Desember, layanan pelanggan tetap buka lewat WhatsApp.</span> <span class="hl-green">Buatkan pengumuman untuk semua karyawan dengan nada ramah tapi jelas.</span> <span class="hl-pink">Maksimal 100 kata, dibagi tiga paragraf pendek.</span>"</span>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Purchasing</span>
-        <p class="usecase-scenario">Membandingkan dua penawaran supplier busa.</p>
-        <span class="usecase-prompt-text">"<span class="hl-yellow">Terlampir dua penawaran busa dari supplier fiktif PT Busa Jaya dan CV Empuk Abadi.</span> <span class="hl-green">Bandingkan harga, termin pembayaran, dan waktu kirim, lalu sarankan mana yang lebih menguntungkan.</span> <span class="hl-pink">Buat tabel, ditutup satu kalimat rekomendasi.</span>"</span>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Marketing / Kreatif</span>
-        <p class="usecase-scenario">Mencari judul promo akhir tahun.</p>
-        <span class="usecase-prompt-text">"<span class="hl-yellow">Promo akhir tahun di showroom fiktif Kasur Nyaman: diskon 20% kasur queen, target pasangan muda.</span> <span class="hl-green">Usulkan judul promo yang singkat dan mudah diingat.</span> <span class="hl-pink">Beri 5 pilihan, masing-masing maksimal 6 kata, plus satu alasan singkat.</span>"</span>
-        <span class="role-tag role-tag--brainstorming">Teman brainstorming</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Internal Audit</span>
-        <p class="usecase-scenario">Meringkas catatan temuan untuk atasan.</p>
-        <span class="usecase-prompt-text">"<span class="hl-yellow">Ini catatan temuan audit stok gudang cabang fiktif Bandung bulan Oktober.</span> <span class="hl-green">Ringkas temuan utama dan risikonya untuk atasan.</span> <span class="hl-pink">Buat tabel Temuan | Risiko | Saran Tindak Lanjut, maksimal 5 baris.</span>"</span>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Tax</span>
-        <p class="usecase-scenario">Memastikan aturan pajak terbaru sebelum menulis panduan internal.</p>
-        <span class="usecase-prompt-text">"<span class="hl-yellow">Tim Tax sedang menyusun panduan internal soal PPN penjualan kasur ke toko.</span> <span class="hl-green">Cari aturan tarif PPN yang berlaku tahun ini dari situs resmi pemerintah.</span> <span class="hl-pink">Ringkas dalam 3 poin, cantumkan tautan sumber di setiap poin.</span>"</span>
-        <span class="role-tag role-tag--riset">Asisten riset</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Operasional / PPIC</span>
-        <p class="usecase-scenario">Instruksi kerja singkat untuk ditempel di area produksi.</p>
-        <span class="usecase-prompt-text">"<span class="hl-yellow">Operator lini jahit cover kasur sering salah urutan saat ganti ukuran produk. Urutan yang benar ada di catatan SOP terlampir (data contoh).</span> <span class="hl-green">Buatkan instruksi kerja singkat untuk proses ganti ukuran.</span> <span class="hl-pink">Maksimal 6 langkah bernomor, kalimat pendek, muat di satu halaman A4.</span>"</span>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-      </div>
-    </div>
+<div class="tryout">
+  <span class="tryout-heading">Coba ini</span>
+  <div class="tryout-start">
+    <span class="tryout-label">Mulai dari sini</span>
+    <p>Balas satu email atau WhatsApp kerja dengan resep Konteks, Tujuan, Format. Ganti bagian dalam [kurung] dengan isi sebenarnya.</p>
+  </div>
+  <div class="prompt-list">
+    <div class="prompt-item"><strong>Balas email atau WhatsApp kerja</strong><p class="tryout-prompt">Ini pesan dari [siapa] soal [apa]: [tempel pesan]. Buatkan balasan yang [menyetujui/menolak/minta data]. Sopan, maksimal 80 kata.</p></div>
+    <div class="prompt-item"><strong>Rapikan catatan rapat</strong><p class="tryout-prompt">Ini catatan kasar rapat [topik]: [tempel]. Susun notulen. Format: keputusan, tindak lanjut (PIC, tenggat), hal yang belum diputuskan.</p></div>
+    <div class="prompt-item"><strong>Jelaskan istilah</strong><p class="tryout-prompt">Saya bekerja di bagian [X] dan belum paham [istilah]. Jelaskan dengan bahasa sehari-hari, beri 1 contoh.</p></div>
+    <div class="prompt-item"><strong>Ringkas teks panjang</strong><p class="tryout-prompt">Ini [dokumen] yang harus saya laporkan ke atasan: [tempel]. Ringkas jadi 5 poin: isi utama, risiko, dan yang perlu diputuskan.</p></div>
+    <div class="prompt-item"><strong>Ubah nada tulisan</strong><p class="tryout-prompt">Ini draf saya untuk [penerima]: [tempel]. Buat lebih formal dan singkat tanpa mengubah maksud.</p></div>
+    <div class="prompt-item"><strong>Susun prioritas kerja</strong><p class="tryout-prompt">Ini daftar tugas saya minggu ini beserta tenggatnya: [tempel]. Urutkan berdasarkan mendesak dan penting, dalam tabel.</p></div>
+    <div class="prompt-item"><strong>Siapkan rapat</strong><p class="tryout-prompt">Besok saya rapat dengan [siapa] soal [topik], tujuannya [...]. Buatkan agenda 30 menit dan 5 pertanyaan yang perlu saya ajukan.</p></div>
   </div>
 </div>

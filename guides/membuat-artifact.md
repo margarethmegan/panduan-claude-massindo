@@ -1,142 +1,137 @@
 ---
 title: Membuat Artifact
 stage: 4
-version: 0.3 (hook pembuka, tag peran di kartu departemen)
-tanggal: 2026-12-05
+version: 0.4 (langkah-langkah ditulis: data penjualan toko mentah jadi dashboard; galeri 7 contoh Artifact; bagian Coba ini per departemen)
+tanggal: 2026-12-06
 ---
 
-<p class="guide-hook">Jawaban Claude yang bagus sering tenggelam di antara puluhan pesan chat, lalu harus disalin manual ke dokumen lain. Untuk checklist, tabel, atau tracker yang dipakai setiap hari, cara itu cepat merepotkan. Artifact menyimpan hasil kerja di panel tersendiri yang rapi dan gampang dipakai ulang.</p>
+<p class="guide-hook">Jawaban Claude yang bagus sering tenggelam di antara puluhan pesan chat, lalu harus disalin manual ke dokumen lain. Untuk dashboard, kalkulator, atau tracker yang dipakai setiap hari, cara itu lama-lama merepotkan. Artifact menyimpan hasil kerja di panel tersendiri yang rapi, bisa diklik, dan bisa dibagikan ke tim.</p>
 
 ## Apa itu Artifact
 
-**Artifact** adalah hasil kerja yang dibuat Claude di panel terpisah, bukan di dalam balasan chat biasa. Dipakai untuk sesuatu yang ingin dipakai ulang, dibagikan, atau diedit lebih lanjut — bukan sekadar dibaca sekali lalu dilupakan.
+**Artifact** adalah hasil kerja yang dibuat Claude di panel terpisah, di samping chat. Bentuknya bisa dashboard dengan grafik, kalkulator, tabel interaktif, checklist, atau halaman sederhana. Artifact dipakai untuk sesuatu yang ingin dipakai ulang atau dibagikan, bukan sekadar dibaca sekali.
 
 <div class="concept-grid">
   <div class="concept-card concept-card--blue">
     <span class="concept-num">DI CHAT BIASA</span>
     <strong>Ikut tenggelam di percakapan</strong>
-    <span class="desc">Jawaban tercampur dengan pesan lain, susah dicari lagi begitu chat sudah panjang.</span>
+    <span class="desc">Jawaban bercampur dengan pesan lain, susah dicari lagi begitu chat sudah panjang.</span>
   </div>
   <div class="concept-card concept-card--green">
     <span class="concept-num">SEBAGAI ARTIFACT</span>
-    <strong>Berdiri sendiri, gampang dipakai ulang</strong>
-    <span class="desc">Muncul di panel terpisah, bisa direvisi lewat follow-up, gampang dibagikan atau disalin.</span>
+    <strong>Berdiri sendiri, bisa dipakai</strong>
+    <span class="desc">Muncul di panel terpisah, bisa diklik dan difilter, direvisi lewat chat, dan dibagikan sebagai link.</span>
   </div>
 </div>
 
-<div class="theory-box">
-  <span class="theory-icon">i</span>
-  <div>
-    <span class="theory-label">Kenapa ini beda dari jawaban biasa</span>
-    <p>Artifact disimpan sebagai satu berkas kerja, terpisah dari alur percakapan. Saat diminta revisi, Claude biasanya hanya mengubah bagian yang diminta di berkas itu — hasilnya tetap satu versi yang konsisten, bukan tercecer di beberapa pesan chat.</p>
-  </div>
-</div>
+## Contoh: data penjualan toko jadi dashboard
 
-Ada juga pilihan dokumen biasa (file Word, Excel, atau PDF) kalau hasilnya memang harus berupa file terpisah untuk diunggah ke sistem lain. Artifact dipakai kalau cukup dipakai langsung di Claude atau dibagikan sebagai tautan.
-
-## Bentuk Artifact yang bisa dibuat
-
-<div class="concept-grid">
-  <div class="concept-card concept-card--neutral">
-    <strong>Tabel</strong>
-    <span class="desc">Daftar data berkolom rapi, misalnya rekap atau tracker sederhana.</span>
-  </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Checklist</strong>
-    <span class="desc">Daftar tugas atau langkah yang bisa dicentang satu per satu.</span>
-  </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Halaman atau dokumen sederhana</strong>
-    <span class="desc">Ringkasan, panduan singkat, atau draf dokumen yang siap dibaca.</span>
-  </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Kalkulator atau tracker</strong>
-    <span class="desc">Alat hitung kecil atau pelacak status yang bisa diisi ulang setiap hari.</span>
-  </div>
-</div>
-
-## Contoh: checklist onboarding jadi Artifact
+Titik awal yang paling berguna adalah file yang sudah ada: misalnya ekspor penjualan dari beberapa toko, dengan banyak jenis informasi sekaligus (transaksi, target, stok, data pelanggan).
 
 <div class="chat-mockup">
-  <span class="chat-label">Prompt</span>
-  Buatkan checklist onboarding untuk staf baru di toko fiktif "Kasur Sejahtera", sebagai Artifact. Isinya tiga bagian: hari pertama, minggu pertama, bulan pertama. Setiap poin bisa dicentang satu per satu.
+  <span class="chat-label">Prompt (file penjualan_toko_2026.xlsx terlampir)</span>
+  <span class="hl-yellow">Terlampir data penjualan Januari–September dari 8 toko. Ada sheet transaksi, target per toko, stok, dan data pelanggan (data contoh).</span>
+  <span class="hl-green">Buatkan dashboard interaktif untuk memantau performa penjualan: omzet dan unit per bulan, pencapaian target tiap toko, dan produk terlaris.</span>
+  <span class="hl-pink">Sebagai Artifact. Kartu angka utama di atas, grafik di bawahnya, dan filter per toko dan per bulan.</span>
 </div>
 
-Checklist langsung tersedia di panel terpisah, siap dibagikan ke staf baru atau disalin ke dokumen lain — tidak perlu menyalin manual dari balasan chat.
+Hasilnya mirip contoh pertama di galeri di bawah: dashboard yang bisa diklik, langsung dari data mentah, tanpa rumus atau pivot table.
 
 ## Langkah-langkah
 
-*Bagian ini diisi setelah fitur dicoba langsung, supaya langkah dan tangkapan layarnya sesuai tampilan asli.*
+1. Buka chat baru di claude.ai, klik **+**, lalu upload file penjualan (Excel atau CSV).
+2. Tulis prompt seperti contoh di atas. Sebut dengan jelas bahwa hasilnya diminta **sebagai Artifact**, lalu jelaskan isi dan tampilan yang diinginkan.
+3. Artifact muncul di panel sebelah kanan chat. Coba klik filternya dan periksa angkanya terhadap file asli.
+4. Revisi lewat chat dengan kalimat pendek, misalnya: "tambahkan filter kategori produk" atau "tampilkan toko yang di bawah target dengan warna merah". Claude mengubah Artifact yang sama.
+5. Kalau sudah pas, klik **Share** (di chat tombolnya bernama **Share & copy link**), pilih **Anyone at [nama organisasi]**, lalu salin link-nya untuk dikirim ke tim.
+6. Semua Artifact tersimpan di menu **Artifacts** di sidebar (claude.ai/artifacts), jadi bisa dibuka lagi kapan saja.
 
-1. ... [Tangkapan layar: ...]
-2. ... [Tangkapan layar: ...]
-3. ... [Tangkapan layar: ...]
+**Cara lain:**
+- **Lewat template.** Klik tombol **Output** di kotak chat, lalu pilih jenis hasil (misalnya dokumen, slide, atau data). Cocok kalau belum tahu harus menulis prompt seperti apa.
+- **Minta file, bukan Artifact.** Kalau hasilnya harus berupa file Excel, PowerPoint, atau Word untuk dikirim atau di-upload ke sistem lain, minta Claude membuat file yang bisa di-download.
+- **Lewat Cowork.** Kalau datanya tersebar di banyak file dalam satu folder, Artifact juga bisa dibuat dari [Claude Cowork](guide.html?g=memakai-claude-cowork).
+
+Artifact membutuhkan fitur *Create and edit files* yang diaktifkan admin. Di akun Team biasanya sudah aktif. Kalau opsi Share ke organisasi atau link publik tidak bisa dipilih, pengaturannya ada di admin.
+
+## Contoh Artifact lain
+
+Geser untuk melihat apa saja yang bisa dibuat dari data kerja sehari-hari. Semua angka di bawah ini fiktif.
+
+<div class="slideshow">
+  <figure class="slide">
+    <a class="slide-img" href="assets/img/artifact/dashboard-penjualan.webp" target="_blank" rel="noopener"><img src="assets/img/artifact/dashboard-penjualan.webp" alt="Dashboard penjualan showroom: kartu omzet, unit, dan pencapaian target, grafik omzet per bulan vs target, dan omzet per showroom" loading="lazy"></a>
+    <figcaption><span class="slide-dept">Sales</span><strong>Dashboard KPI penjualan</strong><p>Omzet, unit, dan pencapaian target per showroom dalam satu layar, bisa difilter per toko.</p></figcaption>
+  </figure>
+  <figure class="slide">
+    <a class="slide-img" href="assets/img/artifact/anggaran-vs-realisasi.webp" target="_blank" rel="noopener"><img src="assets/img/artifact/anggaran-vs-realisasi.webp" alt="Anggaran vs realisasi marketing Q3: tabel per pos biaya dengan selisih dan status, serta grafik per bulan" loading="lazy"></a>
+    <figcaption><span class="slide-dept">Finance · Marketing</span><strong>Anggaran vs realisasi</strong><p>Pos biaya mana yang melewati anggaran, berapa selisihnya, dan bulan apa mulai membengkak.</p></figcaption>
+  </figure>
+  <figure class="slide">
+    <a class="slide-img" href="assets/img/artifact/kalkulator-komisi.webp" target="_blank" rel="noopener"><img src="assets/img/artifact/kalkulator-komisi.webp" alt="Kalkulator komisi sales: slider target dan omzet, total komisi, tabel tier, dan jarak ke tier berikutnya" loading="lazy"></a>
+    <figcaption><span class="slide-dept">Sales · HR</span><strong>Kalkulator komisi</strong><p>Geser angka omzet, langsung terlihat tier, total komisi, dan berapa lagi untuk naik tier.</p></figcaption>
+  </figure>
+  <figure class="slide">
+    <a class="slide-img" href="assets/img/artifact/proyeksi-omzet.webp" target="_blank" rel="noopener"><img src="assets/img/artifact/proyeksi-omzet.webp" alt="Proyeksi omzet Q4: grafik data aktual dan proyeksi dengan rentang, serta tabel asumsi" loading="lazy"></a>
+    <figcaption><span class="slide-dept">Corporate Finance · Sales</span><strong>Proyeksi omzet</strong><p>Proyeksi tiga bulan ke depan dari data aktual, lengkap dengan rentang dan asumsi yang bisa diubah.</p></figcaption>
+  </figure>
+  <figure class="slide">
+    <a class="slide-img" href="assets/img/artifact/whatif-harga.webp" target="_blank" rel="noopener"><img src="assets/img/artifact/whatif-harga.webp" alt="Model what-if harga promo: slider harga, diskon, dan kenaikan unit, dengan laba kotor dan titik impas" loading="lazy"></a>
+    <figcaption><span class="slide-dept">Marketing · Sales</span><strong>Model what-if harga</strong><p>Sebelum memutuskan promo: berapa unit harus naik supaya diskon tidak menggerus laba?</p></figcaption>
+  </figure>
+  <figure class="slide">
+    <a class="slide-img" href="assets/img/artifact/kualitas-data.webp" target="_blank" rel="noopener"><img src="assets/img/artifact/kualitas-data.webp" alt="Laporan kualitas data pelanggan: jumlah baris, kolom bermasalah, sel kosong, duplikat, dan rincian masalah per kolom" loading="lazy"></a>
+    <figcaption><span class="slide-dept">Sales · IT</span><strong>Kualitas data pelanggan</strong><p>Kolom mana yang paling bermasalah, berapa yang kosong atau dobel, sebelum datanya dipakai untuk program apa pun.</p></figcaption>
+  </figure>
+  <figure class="slide">
+    <a class="slide-img" href="assets/img/artifact/jadwal-posting.webp" target="_blank" rel="noopener"><img src="assets/img/artifact/jadwal-posting.webp" alt="Kalender jadwal posting konten Desember untuk Instagram, TikTok, dan Facebook" loading="lazy"></a>
+    <figcaption><span class="slide-dept">Marketing / Kreatif</span><strong>Jadwal posting konten</strong><p>Kalender konten sebulan per platform, bisa difilter dan diperbarui lewat chat.</p></figcaption>
+  </figure>
+</div>
 
 ## Kesalahan Umum
 
 <div class="mistake-grid">
   <div class="mistake-card">
     <span class="mistake-x">×</span>
-    <p>Meminta hasil panjang tetap di chat biasa, padahal harusnya dijadikan Artifact supaya gampang dipakai ulang.</p>
+    <p>Tidak menyebut "sebagai Artifact", jadi hasil panjang tetap muncul di chat biasa dan susah dipakai ulang.</p>
   </div>
   <div class="mistake-card">
     <span class="mistake-x">×</span>
-    <p>Meminta Claude menulis ulang semuanya dari awal untuk revisi kecil, padahal biasanya cukup minta ubah bagian tertentu saja.</p>
+    <p>Meminta Claude membuat ulang semuanya dari awal untuk revisi kecil, padahal cukup minta ubah bagian tertentu.</p>
   </div>
   <div class="mistake-card">
     <span class="mistake-x">×</span>
-    <p>Membagikan Artifact yang masih berisi data asli Massindo — tetap wajib pakai data fiktif, sesuai aturan data internal Massindo.</p>
+    <p>Membagikan dashboard tanpa mengecek beberapa angkanya terhadap file asli lebih dulu.</p>
   </div>
 </div>
 
 ## Bacaan Resmi
 
-[Apa itu artefak dan bagaimana cara menggunakannya?](https://support.claude.com/id/articles/17153992-apa-itu-artefak-dan-bagaimana-cara-menggunakannya) — artikel Claude Help Center (Bahasa Indonesia).
+- [Apa itu artefak dan bagaimana cara menggunakannya?](https://support.claude.com/id/articles/17153992-apa-itu-artefak-dan-bagaimana-cara-menggunakannya) — *artikel Claude Help Center (Bahasa Indonesia)*
+- [Bagikan artefak](https://support.claude.com/id/articles/9547008) — *artikel Claude Help Center (Bahasa Indonesia)*
 
-<div class="usecase-section">
-  <span class="usecase-heading">Contoh penggunaan per departemen</span>
-  <div class="usecase-grid">
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Sales - Direct</span>
-        <p class="usecase-scenario">Buat tracker follow-up calon mitra toko sebagai Artifact, supaya statusnya gampang diperbarui tiap hari.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Quality Control</span>
-        <p class="usecase-scenario">Buat checklist inspeksi harian yang bisa dicentang ulang setiap shift, bukan ditulis ulang tiap kali.</p>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">R&D</span>
-        <p class="usecase-scenario">Susun tabel perbandingan beberapa kandidat bahan baku, lengkap dengan kolom catatan.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Business Process</span>
-        <p class="usecase-scenario">Dokumentasikan satu SOP sederhana sebagai halaman Artifact yang bisa dibagikan ke tim lain.</p>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Delivery</span>
-        <p class="usecase-scenario">Buat tracker status pengiriman harian, diperbarui lewat follow-up singkat tanpa menulis ulang semuanya.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">ACS</span>
-        <p class="usecase-scenario">Susun checklist verifikasi pembayaran sebelum barang dilepas, sebagai Artifact yang dipakai ulang tiap hari.</p>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-      </div>
-    </div>
+<div class="tryout">
+  <span class="tryout-heading">Coba ini</span>
+  <div class="tryout-start">
+    <span class="tryout-label">Mulai dari sini</span>
+    <p>Ketik:</p>
+    <p class="tryout-prompt">Buatkan checklist interaktif untuk tugas rutin saya: [sebutkan tugas]. Tanya 3 hal dulu sebelum membuat.</p>
   </div>
+  <p class="tryout-sub">Ide lain sesuai departemen:</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> Kalender pembayaran jatuh tempo dengan status.</li>
+    <li><b>Corporate Finance</b> Kalkulator pembagian biaya antar perusahaan berdasarkan persentase omzet.</li>
+    <li><b>Accounting</b> Checklist closing bulanan dengan progres per orang.</li>
+    <li><b>Tax</b> Kalender tenggat pajak bulanan.</li>
+    <li><b>Internal Audit</b> Form skor kepatuhan cabang yang menghitung nilai otomatis.</li>
+    <li><b>Purchasing</b> Kalkulator total biaya per supplier (harga, ongkir, termin).</li>
+    <li><b>HR</b> Checklist onboarding karyawan baru.</li>
+    <li><b>Sales</b> Kalkulator cicilan dan diskon untuk dipakai saat melayani pembeli.</li>
+    <li><b>Marketing / Kreatif</b> Kalender konten bulanan.</li>
+    <li><b>R&amp;D</b> Matriks penilaian kandidat bahan baku dengan bobot.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> Kalkulator kebutuhan bahan dari rencana jumlah produksi.</li>
+    <li><b>Quality Control</b> Checklist inspeksi per shift.</li>
+    <li><b>Delivery &amp; ACS</b> Papan status pengiriman harian.</li>
+    <li><b>IT</b> Halaman panduan mandiri untuk masalah umum pengguna.</li>
+  </ul>
 </div>

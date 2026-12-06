@@ -26,14 +26,14 @@ Cara pakainya seperti chat biasa: tulis dalam bahasa sehari-hari, lalu lanjutkan
   <figcaption class="guide-figure-caption">Tampilan chat Claude saat pertama dibuka — tinggal ketik permintaan di kotak yang tersedia.</figcaption>
 </figure>
 
-Dokumen kerja juga bisa diunggah langsung — Excel, PDF, Word, bahkan foto hasil scan. Claude membacanya, bukan cuma menyimpannya sebagai lampiran kosong. Hasil kerjanya pun bisa berupa file baru: tabel, ringkasan, atau draf dokumen yang tinggal diunduh atau disalin.
+Dokumen kerja juga bisa di-upload langsung — Excel, PDF, Word, bahkan foto hasil scan. Claude membacanya, bukan cuma menyimpannya sebagai lampiran kosong. Hasil kerjanya pun bisa berupa file baru: tabel, ringkasan, atau draf dokumen yang tinggal di-download atau disalin.
 
 <figure class="guide-figure">
   <img src="assets/img/orientasi-file-masuk-keluar.png" alt="Diagram: file Excel, PDF, Word, dan gambar masuk ke Claude, lalu keluar sebagai tabel dan dokumen baru">
   <figcaption class="guide-figure-caption">Format yang bisa masuk (Excel, PDF, Word, gambar) dan jenis file yang bisa dihasilkan Claude.</figcaption>
 </figure>
 
-Satu hal penting: Claude tidak otomatis mengetahui data atau proses internal Massindo. Dia menguasai pengetahuan umum, dan baru memahami pekerjaan tertentu setelah diberi tahu atau diunggahkan filenya langsung — makin jelas konteks yang diberikan, makin baik jawabannya.
+Satu hal penting: Claude tidak otomatis mengetahui data atau proses internal Massindo. Dia menguasai pengetahuan umum, dan baru memahami pekerjaan tertentu setelah diberi tahu atau diberi filenya langsung — makin jelas konteks yang diberikan, makin baik jawabannya.
 
 ## Dua cara memakai Claude
 
@@ -45,7 +45,7 @@ Tidak semua laptop bisa menjalankan Cowork. Kalau begitu, Claude tetap bisa dipa
   <thead><tr><th></th><th>claude.ai (browser)</th><th>Claude Cowork (aplikasi desktop)</th></tr></thead>
   <tbody>
     <tr><td>Tempat dipakai</td><td>Browser apa saja, termasuk di ponsel</td><td>Paling lengkap di aplikasi desktop (laptop yang mendukung); akses folder hanya bisa dari sini</td></tr>
-    <tr><td>Cara file masuk</td><td>Diunggah satu per satu ke chat, ada batas unggahan</td><td>Claude diberi akses ke folder, lalu membaca dan mengedit file langsung</td></tr>
+    <tr><td>Cara file masuk</td><td>Di-upload satu per satu ke chat, ada upload limit</td><td>Claude diberi akses ke folder, lalu membaca dan mengedit file langsung</td></tr>
     <tr><td>Cara kerja</td><td>Tanya-jawab; langkah berikutnya dikerjakan sendiri</td><td>Claude menyusun rencana dan menjalankan tugas bertahap sendiri</td></tr>
   </tbody>
 </table>
@@ -62,7 +62,7 @@ Beberapa peran yang bisa langsung didelegasikan ke Claude:
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2 2 0 0 0 0-2.8l-1.2-1.2a2 2 0 0 0-2.8 0L4 16v4Z"/><path d="M13 6l3 3"/></svg>
     </div>
     <strong>Penulis draf pertama</strong>
-    <span class="desc">Email, pengumuman, balasan komplain — tinggal dibaca dan disunting.</span>
+    <span class="desc">Email, pengumuman, balasan komplain — tinggal dibaca dan diedit.</span>
   </div>
   <div class="concept-card concept-card--neutral">
     <div class="icon-tile icon-tile--yellow" aria-hidden="true">
@@ -126,7 +126,7 @@ Beberapa peran yang bisa langsung didelegasikan ke Claude:
   <div class="usecase-card">
     <div class="usecase-body">
       <span class="usecase-dept">Finance & Accounting</span>
-      <p class="usecase-scenario">Rekonsiliasi bank: unggah rekening koran dan buku besar (data contoh), minta Claude mencocokkan dan menandai transaksi yang tidak cocok.</p>
+      <p class="usecase-scenario">Rekonsiliasi bank: upload rekening koran dan buku besar (data contoh), minta Claude mencocokkan dan menandai transaksi yang tidak cocok.</p>
       <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
   </div>

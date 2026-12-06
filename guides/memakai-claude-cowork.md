@@ -5,7 +5,7 @@ version: 0.1 (modul baru)
 tanggal: 2026-12-05
 ---
 
-<p class="guide-hook">Rekap bulanan sering berarti membuka dua belas file Excel satu per satu, menyalin angkanya ke satu sheet, lalu menyimpan hasilnya hati-hati supaya tidak tertukar. Di chat biasa, setiap file itu masih harus diunggah satu per satu. Dengan Claude Cowork, Claude cukup diberi akses ke foldernya, lalu mengerjakan sebagian besar sisanya.</p>
+<p class="guide-hook">Rekap bulanan sering berarti membuka dua belas file Excel satu per satu, menyalin angkanya ke satu sheet, lalu menyimpan hasilnya hati-hati supaya tidak tertukar. Di chat biasa, setiap file itu masih harus di-upload satu per satu. Dengan Claude Cowork, Claude cukup diberi akses ke foldernya, lalu mengerjakan sebagian besar sisanya.</p>
 
 ## Apa bedanya dengan chat biasa
 
@@ -14,8 +14,8 @@ tanggal: 2026-12-05
 <div class="concept-grid">
   <div class="concept-card concept-card--blue">
     <span class="concept-num">CHAT DI BROWSER</span>
-    <strong>Unggah, tanya, salin</strong>
-    <span class="desc">File diunggah satu per satu. Hasilnya dibaca di chat, lalu langkah berikutnya dikerjakan sendiri.</span>
+    <strong>Upload, tanya, salin</strong>
+    <span class="desc">File di-upload satu per satu. Hasilnya dibaca di chat, lalu langkah berikutnya dikerjakan sendiri.</span>
   </div>
   <div class="concept-card concept-card--green">
     <span class="concept-num">CLAUDE COWORK</span>
@@ -24,9 +24,9 @@ tanggal: 2026-12-05
   </div>
 </div>
 
-Keuntungannya: file tidak perlu diunggah, jadi tidak terikat batas unggahan di chat. Hasil kerja langsung tersimpan di folder, tanpa unduh dan salin manual.
+Keuntungannya: file tidak perlu di-upload, jadi tidak terikat upload limit di chat. Hasil kerja langsung tersimpan di folder, tanpa download dan salin manual.
 
-Akses folder hanya bisa lewat **aplikasi desktop** (laptop/komputer), bukan dari ponsel. Kalau laptop tidak bisa menjalankan Cowork, Claude tetap bisa dipakai di claude.ai dengan cara unggah file seperti di modul [Mengunggah dan Menganalisis File](guide.html?g=mengunggah-dan-menganalisis-file).
+Akses folder hanya bisa lewat **aplikasi desktop** (laptop/komputer), bukan dari ponsel. Kalau laptop tidak bisa menjalankan Cowork, Claude tetap bisa dipakai di claude.ai dengan cara upload file seperti di modul [Upload, Rapikan, dan Analisis Data](guide.html?g=mengunggah-dan-menganalisis-file).
 
 <div class="theory-box">
   <span class="theory-icon">i</span>
@@ -46,7 +46,7 @@ Akses folder hanya bisa lewat **aplikasi desktop** (laptop/komputer), bukan dari
   </div>
   <div class="feature-card">
     <strong>Akses Langsung ke File di Komputer</strong>
-    <p>Bekerja langsung dengan file di komputer, tanpa unggah atau unduh manual. Membaca, menulis, mengganti nama, memindahkan, dan merapikan file dengan lancar.</p>
+    <p>Bekerja langsung dengan file di komputer, tanpa upload atau download manual. Membaca, menulis, mengganti nama, memindahkan, dan merapikan file dengan lancar.</p>
     <ul><li>Membaca berbagai format file</li><li>Membuat dan mengedit dokumen</li><li>Mengolah banyak file sekaligus</li><li>Merapikan folder</li></ul>
   </div>
   <div class="feature-card">
@@ -82,18 +82,18 @@ Promptnya tetap memakai resep Konteks, Tujuan, Format. Bedanya, hasilnya langsun
 
 ## Langkah-langkah
 
-1. Siapkan satu folder kerja khusus, isi dengan file yang mau diolah (pakai data contoh sesuai aturan data internal Massindo). [Tangkapan layar: folder kerja berisi beberapa file Excel]
-2. Buka Claude Cowork di laptop, lalu hubungkan folder itu. [Tangkapan layar: proses memilih folder yang dihubungkan ke Cowork]
-3. Tulis tugasnya dengan resep Konteks, Tujuan, Format, termasuk nama file hasil dan tempat menyimpannya. [Tangkapan layar: prompt tugas di kotak chat Cowork]
-4. Baca rencana kerja yang ditampilkan Claude, lalu biarkan berjalan. [Tangkapan layar: rencana langkah dari Claude dan progres pengerjaannya]
-5. Buka file hasilnya di folder, lalu periksa isinya sebelum dipakai. [Tangkapan layar: file hasil baru di dalam folder]
+1. Siapkan satu folder kerja khusus, isi dengan salinan file yang mau diolah.
+2. Buka Claude Cowork di laptop, lalu hubungkan folder itu.
+3. Tulis tugasnya dengan resep Konteks, Tujuan, Format, termasuk nama file hasil dan tempat menyimpannya.
+4. Baca rencana kerja yang ditampilkan Claude, lalu biarkan berjalan.
+5. Buka file hasilnya di folder, lalu periksa isinya sebelum dipakai.
 
 ## Kesalahan Umum
 
 <div class="mistake-grid">
   <div class="mistake-card">
     <span class="mistake-x">×</span>
-    <p>Memberi akses ke folder berisi data rahasia. Pakai folder kerja khusus, sesuai aturan data internal Massindo.</p>
+    <p>Memberi akses ke folder yang terlalu luas, misalnya seluruh folder Documents. Pakai satu folder kerja khusus berisi file yang memang mau diolah.</p>
   </div>
   <div class="mistake-card">
     <span class="mistake-x">×</span>
@@ -107,52 +107,30 @@ Promptnya tetap memakai resep Konteks, Tujuan, Format. Bedanya, hasilnya langsun
 
 ## Bacaan Resmi
 
-[Mulai dengan Claude Cowork](https://support.claude.com/id/articles/13345190-mulai-dengan-claude-cowork) — artikel Claude Help Center (Bahasa Indonesia).
+- [Mulai dengan Claude Cowork](https://support.claude.com/id/articles/13345190-mulai-dengan-claude-cowork) — *artikel Claude Help Center (Bahasa Indonesia)*
 
-<div class="usecase-section">
-  <span class="usecase-heading">Contoh penggunaan per departemen</span>
-  <div class="usecase-grid">
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Sales - Direct</span>
-        <p class="usecase-scenario">Gabungkan laporan harian 8 showroom dari satu folder menjadi rekap mingguan Excel, disimpan di folder yang sama.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Finance & Accounting</span>
-        <p class="usecase-scenario">Baca folder PDF faktur supplier bulan ini, lalu buat satu tabel Excel berisi nomor faktur, nilai, dan tanggal jatuh tempo.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">HR</span>
-        <p class="usecase-scenario">Dari template di folder, buat draf surat keterangan kerja untuk beberapa karyawan sekaligus, masing-masing satu file Word.</p>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Marketing / Kreatif</span>
-        <p class="usecase-scenario">Baca folder materi kampanye tahun lalu, lalu usulkan 5 tema kampanye baru dalam satu dokumen.</p>
-        <span class="role-tag role-tag--brainstorming">Teman brainstorming</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Quality Control</span>
-        <p class="usecase-scenario">Ubah folder laporan inspeksi harian selama sebulan menjadi satu presentasi PowerPoint untuk rapat bulanan.</p>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-      </div>
-    </div>
-    <div class="usecase-card">
-      <div class="usecase-body">
-        <span class="usecase-dept">Purchasing</span>
-        <p class="usecase-scenario">Bandingkan semua penawaran supplier di satu folder, lalu simpan tabel perbandingannya sebagai file Excel baru.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-      </div>
-    </div>
+<div class="tryout">
+  <span class="tryout-heading">Coba ini</span>
+  <div class="tryout-start">
+    <span class="tryout-label">Mulai dari sini</span>
+    <p>Buat satu folder berisi salinan 3-5 file, hubungkan, lalu ketik:</p>
+    <p class="tryout-prompt">Rapikan nama file di folder ini dan buat daftar isinya. Tunjukkan rencanamu dulu.</p>
   </div>
+  <p class="tryout-sub">Ide lain sesuai departemen:</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> Folder foto/PDF kode billing atau faktur jadi satu rekap bayar Excel per bank dan jatuh tempo.</li>
+    <li><b>Corporate Finance</b> Folder listing harga tanah pembanding jadi tabel median dan kuartil per lokasi.</li>
+    <li><b>Accounting</b> Folder rekap cabang jadi satu file gabungan untuk closing, selisih ditandai.</li>
+    <li><b>Tax</b> Folder dokumen pajak lama: ganti nama seragam, buat daftar dokumen yang belum lengkap.</li>
+    <li><b>Internal Audit</b> Folder data cabang jadi kertas kerja sebelum kunjungan audit.</li>
+    <li><b>Purchasing</b> Folder penawaran supplier jadi satu tabel perbandingan yang bisa diperbarui.</li>
+    <li><b>HR</b> Folder CV jadi tabel ringkasan sesuai kriteria lowongan.</li>
+    <li><b>Sales</b> Folder laporan showroom jadi rekap mingguan Excel.</li>
+    <li><b>Marketing / Kreatif</b> Folder foto produk: rapikan, ganti nama, buat daftar aset per brand.</li>
+    <li><b>R&amp;D</b> Folder brosur dan spesifikasi bahan jadi satu katalog perbandingan.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> Folder data stok per gudang jadi satu rekap dengan format sama.</li>
+    <li><b>Quality Control</b> Folder laporan inspeksi harian jadi presentasi rapat bulanan.</li>
+    <li><b>Delivery &amp; ACS</b> Folder rekap pengiriman jadi laporan keterlambatan per rute.</li>
+    <li><b>IT</b> Folder log gangguan jadi ringkasan masalah yang paling sering berulang.</li>
+  </ul>
 </div>

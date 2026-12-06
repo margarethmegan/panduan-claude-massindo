@@ -9,7 +9,7 @@ tanggal: 2026-12-05
 
 ## Kenapa memakai Project
 
-**Project** (ruang kerja) menyimpan instruksi dan file referensi, supaya konteks yang sama tidak perlu dijelaskan ulang tiap kali chat. Cocok untuk tugas yang diulang tiap minggu atau bulan.
+**Project** menyimpan instruksi dan file referensi, supaya konteks yang sama tidak perlu dijelaskan ulang tiap kali chat. Cocok untuk tugas yang diulang tiap minggu atau bulan.
 
 <div class="concept-grid">
   <div class="concept-card concept-card--neutral">
@@ -18,7 +18,7 @@ tanggal: 2026-12-05
   </div>
   <div class="concept-card concept-card--neutral">
     <strong>File referensi</strong>
-    <span class="desc">SOP, template, atau laporan lama yang jadi acuan — diunggah sekali, dipakai berkali-kali.</span>
+    <span class="desc">SOP, template, atau laporan lama yang jadi acuan — di-upload sekali, dipakai berkali-kali.</span>
   </div>
 </div>
 
@@ -29,28 +29,33 @@ Begitu dua hal ini ada, setiap chat baru di dalam Project otomatis sudah "menget
 <div class="chat-mockup">
   <span class="chat-label">Instruksi Project</span>
   <span class="hl-blue">Kamu membantu tim admin gudang toko fiktif "Kasur Sentosa". Selalu jawab dalam Bahasa Indonesia, singkat, dan dalam bentuk poin.</span>
-  <span class="chat-label">File diunggah</span>
+  <span class="chat-label">File yang di-upload</span>
   <span class="hl-yellow">SOP Retur Barang (contoh).pdf</span>
   <span class="chat-label">Prompt di chat baru</span>
-  <span class="hl-green">Ada retur kasur queen dari toko fiktif "Sumber Rejeki", alasannya cacat produksi. Buatkan draf balasan sesuai SOP yang sudah diunggah.</span>
+  <span class="hl-green">Ada retur kasur queen dari toko fiktif "Sumber Rejeki", alasannya cacat produksi. Buatkan draf balasan sesuai SOP yang sudah di-upload.</span>
 </div>
 
 Claude langsung memakai SOP dan gaya bahasa dari Project — SOP-nya tidak perlu ditempel ulang tiap kali bertanya.
 
 ## Langkah-langkah
 
-1. Buka menu Projects, lalu buat project baru dan beri nama yang jelas (misalnya nama tugas atau tim). [Tangkapan layar: menu Projects dan tombol buat project baru]
-2. Buka pengaturan instruksi project, tulis bagaimana Claude harus merespons untuk tugas ini. [Tangkapan layar: kotak isian instruksi project]
-3. Unggah file referensi ke project itu — SOP, template, atau contoh laporan (data fiktif, bukan data rahasia asli). [Tangkapan layar: area unggah file di dalam project]
-4. Mulai chat baru di dalam project itu, lalu beri tugas seperti contoh di atas. [Tangkapan layar: chat baru di dalam project dengan jawaban Claude]
-5. Simpan prompt yang hasilnya bagus sebagai template, supaya tinggal diubah sedikit tiap minggu/bulan. [Tangkapan layar: prompt tersimpan atau dicatat untuk dipakai ulang]
+1. Buka menu Projects, lalu buat project baru dan beri nama yang jelas (misalnya nama tugas atau tim).
+2. Buka pengaturan instruksi project, tulis bagaimana Claude harus merespons untuk tugas ini.
+3. Upload file referensi ke project itu: SOP, template, atau contoh laporan.
+4. Mulai chat baru di dalam project itu, lalu beri tugas seperti contoh di atas.
+5. Simpan prompt yang hasilnya bagus sebagai template, supaya tinggal diubah sedikit tiap minggu/bulan.
+
+<div class="try-callout">
+  <span class="try-badge">COBA</span>
+  <p><strong>Buat satu Project untuk setiap area kerja rutin.</strong> Daftar dulu pekerjaan yang berulang (misalnya penagihan, balasan komplain, laporan bulanan), lalu buatkan masing-masing satu Project dengan instruksi dan file acuannya sendiri.</p>
+</div>
 
 ## Kesalahan Umum
 
 <div class="mistake-grid">
   <div class="mistake-card">
     <span class="mistake-x">×</span>
-    <p>Mengunggah file berisi data rahasia asli ke project — ganti dulu dengan data contoh.</p>
+    <p>Lupa memperbarui file referensi saat SOP atau template berubah, jadi Claude tetap memakai versi lama.</p>
   </div>
   <div class="mistake-card">
     <span class="mistake-x">×</span>
@@ -64,52 +69,30 @@ Claude langsung memakai SOP dan gaya bahasa dari Project — SOP-nya tidak perlu
 
 ## Bacaan Resmi
 
-[Bagaimana cara membuat dan mengelola proyek?](https://support.claude.com/id/articles/9519177-bagaimana-cara-membuat-dan-mengelola-proyek) — artikel Claude Help Center (Bahasa Indonesia).
+- [Bagaimana cara membuat dan mengelola proyek?](https://support.claude.com/id/articles/9519177-bagaimana-cara-membuat-dan-mengelola-proyek) — *artikel Claude Help Center (Bahasa Indonesia)*
 
-<div class="usecase-section">
-  <span class="usecase-heading">Contoh penggunaan per departemen</span>
-  <div class="usecase-grid">
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Internal Audit</span>
-        <p class="usecase-scenario">Simpan template laporan temuan sebagai instruksi project, supaya formatnya selalu sama.</p>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Sales</span>
-        <p class="usecase-scenario">Simpan daftar FAQ produk sebagai file referensi, supaya balasan ke calon mitra selalu konsisten.</p>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">HR</span>
-        <p class="usecase-scenario">Simpan kebijakan cuti dan tunjangan sebagai file referensi, supaya jawaban ke karyawan selalu konsisten.</p>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Purchasing</span>
-        <p class="usecase-scenario">Simpan daftar supplier dan harga acuan sebagai file referensi untuk tiap negosiasi baru.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Marketing / Kreatif</span>
-        <p class="usecase-scenario">Simpan panduan gaya merek (warna, nada bahasa) sebagai instruksi project untuk semua draf promo.</p>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Tax</span>
-        <p class="usecase-scenario">Simpan rangkuman peraturan pajak terbaru sebagai file referensi untuk pertanyaan rutin tim.</p>
-        <span class="role-tag role-tag--riset">Asisten riset</span>
-    </div>
-    </div>
+<div class="tryout">
+  <span class="tryout-heading">Coba ini</span>
+  <div class="tryout-start">
+    <span class="tryout-label">Mulai dari sini</span>
+    <p>Pikirkan satu tugas mingguan. Buat Project, upload 1 SOP atau contoh hasil yang bagus, lalu tulis instruksi:</p>
+    <p class="tryout-prompt">Ikuti format file contoh. Tanya kalau data kurang.</p>
   </div>
+  <p class="tryout-sub">Ide lain sesuai departemen:</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> "Asisten AR/AP": aturan pembayaran, format rekap, contoh email penagihan.</li>
+    <li><b>Corporate Finance</b> "Dokumen antar perusahaan": template perjanjian, metode tarif, kalender tagihan.</li>
+    <li><b>Accounting</b> "Closing bulanan": checklist, jadwal, daftar akun.</li>
+    <li><b>Tax</b> "Tanya pajak": ringkasan aturan resmi dan SOP internal.</li>
+    <li><b>Internal Audit</b> "Laporan audit": template temuan, skala risiko, contoh laporan.</li>
+    <li><b>Purchasing</b> "Negosiasi supplier": spesifikasi bahan, syarat standar, riwayat penawaran.</li>
+    <li><b>HR</b> "Tanya HR": peraturan perusahaan, kebijakan cuti, template surat.</li>
+    <li><b>Sales</b> "Product knowledge": katalog, keunggulan tiap brand, jawaban atas keberatan umum.</li>
+    <li><b>Marketing / Kreatif</b> "Konten brand": panduan gaya per brand, contoh caption yang disetujui.</li>
+    <li><b>R&amp;D</b> "Pengembangan produk": riset bahan, hasil uji, catatan supplier.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> "Perencanaan produksi": aturan min-max, kapasitas, daftar produk terlaris.</li>
+    <li><b>Quality Control</b> "Standar mutu": SOP inspeksi, dokumen ISO, contoh laporan.</li>
+    <li><b>Delivery &amp; ACS</b> "Balasan pelanggan": alur komplain, template balasan, kebijakan garansi.</li>
+    <li><b>IT</b> "Helpdesk": solusi masalah yang sering muncul.</li>
+  </ul>
 </div>

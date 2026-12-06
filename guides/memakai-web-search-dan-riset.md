@@ -9,7 +9,7 @@ tanggal: 2026-12-05
 
 ## Kapan perlu web search
 
-Biasanya Claude menjawab dari pengetahuannya sendiri. Tapi untuk hal yang berubah-ubah atau baru terjadi, dia perlu membuka internet dulu — ini disebut **web search** (pencarian web).
+Biasanya Claude menjawab dari pengetahuannya sendiri. Tapi untuk hal yang berubah-ubah atau baru terjadi, dia perlu membuka internet dulu — ini disebut **web search**.
 
 <div class="concept-grid">
   <div class="concept-card concept-card--blue">
@@ -33,15 +33,23 @@ Biasanya Claude menjawab dari pengetahuannya sendiri. Tapi untuk hal yang beruba
   <span class="hl-green">Pakai web search, dan sebutkan sumbernya satu per satu.</span>
 </div>
 
-Claude akan mencari di internet, meringkas, lalu menampilkan tautan sumber.
+Claude akan mencari di internet, meringkas, lalu menampilkan link sumbernya.
 
 ## Langkah-langkah
 
-1. Pastikan web search aktif (biasanya ada tombol/opsi di kotak chat). [Tangkapan layar: opsi web search di kotak chat, posisi aktif/nonaktif]
-2. Tulis pertanyaan riset, sebutkan topiknya dan minta Claude mencari di web. [Tangkapan layar: prompt riset sedang diketik]
-3. Baca jawabannya — biasanya ada daftar sumber dengan tautan. [Tangkapan layar: jawaban Claude dengan tautan sumber yang terlihat]
-4. Buka minimal satu tautan sumber, cek apakah isinya memang cocok dengan yang dirangkum Claude. [Tangkapan layar: halaman sumber asli terbuka di tab/browser]
-5. Kalau ada yang meragukan atau sumbernya lemah, minta Claude cari ulang: "sumbernya kurang kuat, coba cari yang lebih resmi." [Tangkapan layar: follow-up minta sumber lain dan jawaban barunya]
+1. Pastikan web search aktif (biasanya ada tombol/opsi di kotak chat).
+2. Tulis pertanyaan riset, sebutkan topiknya dan minta Claude mencari di web.
+3. Baca jawabannya — biasanya ada daftar sumber dengan link.
+4. Buka minimal satu link sumber, cek apakah isinya memang cocok dengan yang dirangkum Claude.
+5. Kalau ada yang meragukan atau sumbernya lemah, minta Claude cari ulang: "sumbernya kurang kuat, coba cari yang lebih resmi."
+
+<div class="tip-box">
+  <span class="tip-icon">✓</span>
+  <div>
+    <span class="tip-label">Kalau web search mentok</span>
+    <p>Sebagian situs memblokir web search, atau isinya baru terlihat setelah login. Untuk situs seperti ini, pakai <strong>Claude in Chrome</strong>: ekstensi yang membuat Claude membuka dan membaca halaman langsung di browser Chrome, seperti orang yang sedang browsing. Caranya ada di modul <a href="guide.html?g=memakai-claude-in-chrome">Memakai Claude in Chrome</a>.</p>
+  </div>
+</div>
 
 ## Kesalahan Umum
 
@@ -62,52 +70,30 @@ Claude akan mencari di internet, meringkas, lalu menampilkan tautan sumber.
 
 ## Bacaan Resmi
 
-[Aktifkan dan gunakan pencarian web](https://support.claude.com/id/articles/10684626-mengaktifkan-dan-menggunakan-web-search) — artikel Claude Help Center (Bahasa Indonesia).
+- [Aktifkan dan gunakan pencarian web](https://support.claude.com/id/articles/10684626-mengaktifkan-dan-menggunakan-web-search) — *artikel Claude Help Center (Bahasa Indonesia)*
 
-<div class="usecase-section">
-  <span class="usecase-heading">Contoh penggunaan per departemen</span>
-  <div class="usecase-grid">
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Marketing / Kreatif</span>
-        <p class="usecase-scenario">Cari tren desain kamar tidur yang sedang naik tahun ini, untuk bahan konten promo.</p>
-        <span class="role-tag role-tag--riset">Asisten riset</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">HR</span>
-        <p class="usecase-scenario">Cek aturan ketenagakerjaan terbaru yang relevan, sebelum menulis kebijakan internal.</p>
-        <span class="role-tag role-tag--riset">Asisten riset</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Purchasing</span>
-        <p class="usecase-scenario">Cari kisaran harga pasaran bahan baku tertentu, sebagai pembanding saat negosiasi supplier.</p>
-        <span class="role-tag role-tag--riset">Asisten riset</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Tax</span>
-        <p class="usecase-scenario">Cek apakah ada perubahan tarif atau aturan pajak terbaru yang relevan dengan pekerjaan.</p>
-        <span class="role-tag role-tag--riset">Asisten riset</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">R&D</span>
-        <p class="usecase-scenario">Cari perkembangan teknologi bahan kasur terbaru dari kompetitor atau pasar luar.</p>
-        <span class="role-tag role-tag--riset">Asisten riset</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Internal Audit</span>
-        <p class="usecase-scenario">Cek standar atau regulasi audit terbaru yang relevan dengan temuan yang sedang ditulis.</p>
-        <span class="role-tag role-tag--riset">Asisten riset</span>
-    </div>
-    </div>
+<div class="tryout">
+  <span class="tryout-heading">Coba ini</span>
+  <div class="tryout-start">
+    <span class="tryout-label">Mulai dari sini</span>
+    <p>Ketik satu pertanyaan kerja yang biasanya dicari di Google, lalu tambahkan:</p>
+    <p class="tryout-prompt">Cari di web, utamakan sumber resmi, sertakan link dan tanggalnya.</p>
   </div>
+  <p class="tryout-sub">Ide lain sesuai departemen:</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> Bandingkan biaya dan syarat layanan pembayaran antar bank.</li>
+    <li><b>Corporate Finance</b> Cari kisaran harga sewa atau tanah di satu daerah, dengan link listing.</li>
+    <li><b>Accounting</b> Cari penjelasan standar akuntansi (PSAK) untuk satu kasus.</li>
+    <li><b>Tax</b> Cek perubahan aturan PPN atau PPh terbaru dari situs resmi.</li>
+    <li><b>Internal Audit</b> Cari praktik audit berbasis risiko untuk perusahaan banyak cabang.</li>
+    <li><b>Purchasing</b> Cari tren harga bahan baku dan kurs sebelum negosiasi.</li>
+    <li><b>HR</b> Cek aturan ketenagakerjaan atau BPJS terbaru.</li>
+    <li><b>Sales</b> Riset harga dan promo kompetitor untuk ukuran yang sama.</li>
+    <li><b>Marketing / Kreatif</b> Cari tren konten dan desain kamar tidur tahun ini.</li>
+    <li><b>R&amp;D</b> Riset teknologi busa, per, atau kain terbaru dan siapa pemasoknya.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> Cari kalender libur dan musim yang memengaruhi permintaan.</li>
+    <li><b>Quality Control</b> Cari standar uji mutu kasur (SNI atau internasional).</li>
+    <li><b>Delivery &amp; ACS</b> Cari praktik terbaik penjadwalan rute pengiriman.</li>
+    <li><b>IT</b> Cek peringatan keamanan terbaru untuk software yang dipakai.</li>
+  </ul>
 </div>

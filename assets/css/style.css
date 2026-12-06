@@ -1094,3 +1094,161 @@ footer {
   .versus-table { font-size: 0.85rem; }
   .versus-table th, .versus-table td { padding: 10px 10px; }
 }
+
+/* ---------- Bacaan Resmi (reading list) ----------
+   The list right after the "Bacaan Resmi" heading gets .reading-list
+   from site.js: bullet + underlined link + arrow, italic source note
+   after it, so it reads as a clickable reference, not plain text. */
+.guide-body ul.reading-list { list-style: none; padding-left: 0; margin: 10px 0 0; }
+.reading-list li { position: relative; padding-left: 22px; margin: 8px 0; }
+.reading-list li::before {
+  content: ""; position: absolute; left: 4px; top: 0.62em;
+  width: 7px; height: 7px; border-radius: 50%; background: var(--navy);
+}
+.reading-list a {
+  color: #1F5FB0; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px;
+}
+.reading-list a::after { content: " ↗"; font-weight: 400; }
+.reading-list a:hover { color: var(--navy-deep); }
+.reading-list em { color: var(--navy-soft); }
+
+/* ---------- "Coba ini" section ----------
+   Replaces the old 6-card department grid. One "Mulai dari sini"
+   starter prompt for everyone, then either a department picker (all
+   departments, one shown at a time) or a short list of generic prompts. */
+.tryout {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.tryout > .tryout-heading {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em;
+  color: var(--navy-soft); margin-bottom: 14px;
+}
+.tryout-start {
+  background: var(--navy-deep); color: var(--white);
+  border-radius: 16px; padding: 18px 20px;
+}
+.tryout-start .tryout-label {
+  display: inline-block; font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;
+  background: rgba(255,255,255,0.14); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px;
+}
+.tryout-start p { margin: 0 0 8px; color: rgba(255,255,255,0.88); font-size: 0.95rem; }
+.tryout-start .tryout-prompt { background: rgba(255,255,255,0.1); color: var(--white); border-color: rgba(255,255,255,0.18); }
+.tryout-start .tryout-prompt .ph { background: rgba(255,255,255,0.2); color: var(--white); }
+.tryout-start .copy-btn { background: var(--white); color: var(--navy-deep); }
+
+.tryout-prompt {
+  position: relative;
+  display: block;
+  margin: 8px 0 0;
+  padding: 12px 74px 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.tryout-prompt .ph { background: var(--c-yellow); color: var(--c-yellow-ink); padding: 0 4px; border-radius: 4px; }
+.copy-btn {
+  position: absolute; top: 9px; right: 9px;
+  border: none; cursor: pointer;
+  background: var(--navy); color: var(--white);
+  font-family: "JetBrains Mono", monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.03em;
+  padding: 5px 9px; border-radius: 7px;
+}
+.copy-btn:hover { opacity: 0.88; }
+
+.tryout-sub { margin: 22px 0 10px; font-weight: 600; color: var(--navy-deep); font-size: 0.95rem; }
+
+/* Department picker built by site.js from a plain <ul class="tryout-depts">. */
+.dept-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dept-chip {
+  --dept-color: var(--navy);
+  border: 1px solid var(--line-strong); background: var(--white); color: var(--ink-soft);
+  border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 0.82rem; cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.dept-chip:hover { border-color: var(--dept-color); color: var(--dept-color); }
+.dept-chip[aria-selected="true"] { background: var(--dept-color); border-color: var(--dept-color); color: var(--white); }
+.dept-panel {
+  --dept-color: var(--navy);
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-top: 12px; padding: 18px 20px;
+  background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--dept-color);
+  border-radius: 14px;
+}
+.dept-panel .usecase-icon { flex: none; margin: 0; width: 36px; height: 36px; color: var(--dept-color); }
+.dept-panel-name { display: block; font-weight: 600; color: var(--dept-color); margin-bottom: 4px; }
+.dept-panel p { margin: 0; color: var(--ink); font-size: 0.95rem; }
+/* No-JS fallback: the raw list stays readable. */
+.guide-body ul.tryout-depts { padding-left: 1.2em; }
+.tryout-depts li { margin: 4px 0; font-size: 0.92rem; }
+
+/* Generic prompt list (modules whose ideas are not per department). */
+.prompt-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 16px; }
+.prompt-item { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.prompt-item strong { display: block; color: var(--navy-deep); font-size: 0.95rem; }
+.prompt-item .tryout-prompt { font-size: 0.86rem; }
+
+/* "TRY" call-to-action inside a guide (e.g. Project: one Project per routine task). */
+.try-callout {
+  display: flex; gap: 14px; align-items: flex-start;
+  margin: 22px 0; padding: 16px 18px;
+  border: 2px solid var(--navy); border-radius: 14px; background: var(--navy-tint);
+}
+.try-callout .try-badge {
+  flex: none; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.05em; background: var(--navy); color: var(--white); padding: 4px 10px; border-radius: 999px;
+}
+.try-callout p { margin: 0; color: var(--navy-deep); }
+
+/* ---------- Slideshow ----------
+   Swipeable example gallery (scroll-snap). site.js adds the prev/next
+   buttons, dots and counter around a plain .slideshow > figure.slide list. */
+.slideshow { margin: 18px 0; }
+.slideshow-track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  gap: 16px; scrollbar-width: none;
+}
+.slideshow-track::-webkit-scrollbar { display: none; }
+.slide {
+  flex: 0 0 100%; scroll-snap-align: start; margin: 0;
+  border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--white);
+}
+.slide a.slide-img { display: block; background: #F8F8F6; border-bottom: 1px solid var(--line); }
+.slide img { display: block; width: 100%; max-height: 620px; object-fit: contain; object-position: top center; }
+.slide figcaption { padding: 14px 18px 16px; }
+.slide figcaption strong { display: block; font-size: 1.02rem; color: var(--navy-deep); }
+.slide figcaption .slide-dept {
+  display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.03em; color: var(--navy-soft); margin-bottom: 4px;
+}
+.slide figcaption p { margin: 6px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+.slideshow-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.slideshow-btn {
+  border: 1px solid var(--line-strong); background: var(--white); color: var(--navy-deep);
+  width: 40px; height: 40px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;
+}
+.slideshow-btn:hover { background: var(--navy-tint); }
+.slideshow-btn:disabled { opacity: 0.35; cursor: default; }
+.slideshow-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.slideshow-dot { width: 8px; height: 8px; border-radius: 50%; border: none; padding: 0; background: var(--line-strong); cursor: pointer; }
+.slideshow-dot[aria-current="true"] { background: var(--navy); width: 22px; border-radius: 4px; }
+.slideshow-count { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--navy-soft); text-align: center; margin-top: 6px; }
+
+/* ---------- Raw data sample ----------
+   A small "what the messy file looks like" table, with problem cells
+   highlighted so beginners can see what Claude will find. */
+.raw-table-wrap { overflow-x: auto; margin: 16px 0 6px; border: 1px solid var(--line); border-radius: 12px; }
+.raw-table { width: 100%; border-collapse: collapse; font-family: "JetBrains Mono", monospace; font-size: 0.76rem; white-space: nowrap; }
+.raw-table th { background: #E8EDE6; color: #2C5433; text-align: left; padding: 7px 10px; font-weight: 600; }
+.raw-table td { padding: 6px 10px; border-top: 1px solid var(--line); }
+.raw-table td.bad { background: var(--c-pink); color: var(--c-pink-ink); }
+.raw-table-note { font-size: 0.82rem; color: var(--navy-soft); margin: 0 0 16px; }
+.raw-table-note .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c-pink); margin-right: 4px; vertical-align: -1px; }

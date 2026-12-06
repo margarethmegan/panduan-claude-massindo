@@ -3,9 +3,9 @@
 // Guide pages read guides.json for metadata, then fetch guides/<slug>.md and render it.
 
 const LEVEL_TAG_CLASS = {
-  "Pemula": "tag-pemula",
-  "Menengah": "tag-menengah",
-  "Mahir": "tag-mahir",
+  "Beginner": "tag-pemula",
+  "Intermediate": "tag-menengah",
+  "Advanced": "tag-mahir",
   "Orientasi": "tag-orientasi",
 };
 
@@ -51,6 +51,10 @@ function iconTileHTML(icon, color) {
 // the card's top-left and the department's accent color. Add a row here
 // when a new department label appears in a guide.
 const DEPARTMENTS = [
+  { match: /ar\s*&\s*ap|piutang|hutang/i, color: "#2F7D46", icon: '<path d="M6 3h12v18l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 21V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/>' },
+  { match: /corporate finance/i, color: "#245E8C", icon: '<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6M8 11h.01M12 11h.01M16 11h.01"/>' },
+  { match: /^accounting/i, color: "#4E7D2F", icon: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h2"/><path d="M16 14v4"/>' },
+  { match: /ppic/i, color: "#5E6B7D", icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>' },
   { match: /tax|pajak/i, color: "#1F7A6D", icon: '<path d="M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21V3Z"/><path d="m9.5 14 5-5"/><circle cx="10" cy="9.5" r="0.9"/><circle cx="14" cy="13.5" r="0.9"/>' },
   { match: /finance|accounting|keuangan/i, color: "#2F7D46", icon: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2"/><path d="M16 14v4"/>' },
   { match: /\bhr\b|human|sdm/i, color: "#B5446E", icon: '<circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M3.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5M14.5 18.5c.3-2 1.7-3.4 3.7-3.4 1.8 0 3.2 1.3 3.3 3.4"/>' },
@@ -87,6 +91,129 @@ function decorateUsecaseCards(root) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${dept.icon}</svg>
       </div>
     `);
+  });
+}
+
+// The list right after a "Bacaan Resmi" heading becomes a styled
+// reference list (bullet, underlined link, opens in a new tab).
+function decorateReadingList(root) {
+  root.querySelectorAll(".guide-body h2").forEach(h => {
+    if (!/bacaan resmi/i.test(h.textContent)) return;
+    let el = h.nextElementSibling;
+    while (el && el.tagName !== "UL" && el.tagName !== "H2") el = el.nextElementSibling;
+    if (!el || el.tagName !== "UL") return;
+    el.classList.add("reading-list");
+    el.querySelectorAll("a").forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  });
+}
+
+// "Coba ini" department picker. Guide markdown holds a plain list:
+// <ul class="tryout-depts"><li><b>Dept</b> idea</li>...</ul>
+// This turns it into one row of department chips + one panel, so all
+// departments are available without showing 14 cards at once. The
+// reader's last choice is remembered across modules.
+const DEPT_STORE_KEY = "panduanClaude.dept";
+function buildDeptPickers(root) {
+  root.querySelectorAll("ul.tryout-depts").forEach(list => {
+    const items = [...list.querySelectorAll("li")].map(li => {
+      const b = li.querySelector("b");
+      const name = b ? b.textContent.trim() : "";
+      const text = li.innerHTML.replace(/<b>[\s\S]*?<\/b>/, "").trim();
+      return { name, text };
+    }).filter(i => i.name);
+    if (!items.length) return;
+    let saved = null;
+    try { saved = localStorage.getItem(DEPT_STORE_KEY); } catch (e) {}
+    let current = Math.max(0, items.findIndex(i => i.name === saved));
+
+    const wrap = document.createElement("div");
+    wrap.className = "dept-picker";
+    wrap.innerHTML = `
+      <div class="dept-chips" role="tablist" aria-label="Pilih departemen">
+        ${items.map((it, i) => `<button type="button" class="dept-chip" role="tab" data-i="${i}" style="--dept-color:${departmentFor(it.name).color}">${it.name}</button>`).join("")}
+      </div>
+      <div class="dept-panel" role="tabpanel" aria-live="polite"></div>
+    `;
+    const panel = wrap.querySelector(".dept-panel");
+    const chips = [...wrap.querySelectorAll(".dept-chip")];
+    const show = i => {
+      current = i;
+      const it = items[i], dept = departmentFor(it.name);
+      chips.forEach((c, j) => c.setAttribute("aria-selected", j === i ? "true" : "false"));
+      panel.style.setProperty("--dept-color", dept.color);
+      panel.innerHTML = `
+        <div class="usecase-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${dept.icon}</svg></div>
+        <div><span class="dept-panel-name">${it.name}</span><p>${it.text}</p></div>
+      `;
+    };
+    chips.forEach(c => c.addEventListener("click", () => {
+      const i = Number(c.dataset.i);
+      show(i);
+      try { localStorage.setItem(DEPT_STORE_KEY, items[i].name); } catch (e) {}
+    }));
+    show(current);
+    list.replaceWith(wrap);
+  });
+}
+
+// Highlights [placeholders] in prompts and adds a "Salin" (copy) button.
+function addCopyButtons(root) {
+  root.querySelectorAll(".tryout-prompt").forEach(el => {
+    if (el.querySelector(".copy-btn")) return;
+    const plain = el.textContent.trim().replace(/^"|"$/g, "");
+    el.innerHTML = el.innerHTML.replace(/\[([^\]<]+)\]/g, '<span class="ph">[$1]</span>');
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    btn.textContent = "Salin";
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(plain);
+        btn.textContent = "Tersalin ✓";
+      } catch (e) {
+        btn.textContent = "Gagal";
+      }
+      setTimeout(() => { btn.textContent = "Salin"; }, 1600);
+    });
+    el.appendChild(btn);
+  });
+}
+
+// Swipeable gallery: <div class="slideshow"><figure class="slide">...</figure>...</div>
+function buildSlideshows(root) {
+  root.querySelectorAll(".slideshow").forEach(show => {
+    if (show.querySelector(".slideshow-track")) return;
+    const slides = [...show.querySelectorAll(":scope > .slide")];
+    if (!slides.length) return;
+    const track = document.createElement("div");
+    track.className = "slideshow-track";
+    slides.forEach(s => track.appendChild(s));
+    show.appendChild(track);
+    show.insertAdjacentHTML("beforeend", `
+      <div class="slideshow-nav">
+        <button type="button" class="slideshow-btn" data-dir="-1" aria-label="Sebelumnya">←</button>
+        <div class="slideshow-dots">${slides.map((_, i) => `<button type="button" class="slideshow-dot" data-i="${i}" aria-label="Contoh ${i + 1}"></button>`).join("")}</div>
+        <button type="button" class="slideshow-btn" data-dir="1" aria-label="Berikutnya">→</button>
+      </div>
+      <div class="slideshow-count"></div>
+    `);
+    const dots = [...show.querySelectorAll(".slideshow-dot")];
+    const [prev, next] = show.querySelectorAll(".slideshow-btn");
+    const count = show.querySelector(".slideshow-count");
+    const idx = () => Math.round(track.scrollLeft / (track.clientWidth + 16));
+    const go = i => track.scrollTo({ left: i * (track.clientWidth + 16) });
+    const update = () => {
+      const i = Math.min(slides.length - 1, Math.max(0, idx()));
+      dots.forEach((d, j) => d.setAttribute("aria-current", j === i ? "true" : "false"));
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+      count.textContent = `${i + 1} / ${slides.length} · geser untuk melihat contoh lain`;
+    };
+    prev.addEventListener("click", () => go(idx() - 1));
+    next.addEventListener("click", () => go(idx() + 1));
+    dots.forEach(d => d.addEventListener("click", () => go(Number(d.dataset.i))));
+    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    update();
   });
 }
 
@@ -286,6 +413,10 @@ async function renderGuidePage() {
     ${clinicRibbonHTML()}
   `;
   decorateUsecaseCards(container);
+  decorateReadingList(container);
+  buildDeptPickers(container);
+  addCopyButtons(container);
+  buildSlideshows(container);
 }
 
 renderHomepage();

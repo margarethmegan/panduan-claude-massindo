@@ -12,38 +12,32 @@
     {
       "stage": 1,
       "title": "Mulai dari sini",
-      "level": "Pemula",
+      "level": "Beginner",
       "focus": "Cara bicara yang baik dengan Claude"
     },
     {
       "stage": 2,
       "title": "Bekerja dengan file",
-      "level": "Pemula",
-      "focus": "Claude untuk dokumen dan data asli"
+      "level": "Beginner",
+      "focus": "Claude untuk dokumen dan data mentah"
     },
     {
       "stage": 3,
       "title": "Project dan riset",
-      "level": "Menengah",
+      "level": "Intermediate",
       "focus": "Berhenti menjelaskan ulang konteks yang sama"
     },
     {
       "stage": 4,
       "title": "Artifact dan hasil kerja",
-      "level": "Menengah",
+      "level": "Intermediate",
       "focus": "Membuat sesuatu, bukan cuma jawaban"
     },
     {
       "stage": 5,
-      "title": "Skill dan konektor",
-      "level": "Mahir",
-      "focus": "Membuat cara kerja yang bisa diulang"
-    },
-    {
-      "stage": 6,
-      "title": "Otomatis dan memperluas",
-      "level": "Mahir",
-      "focus": "Menyebarkan manfaatnya ke seluruh tim"
+      "title": "Skill, konektor, dan otomatis",
+      "level": "Advanced",
+      "focus": "Membuat cara kerja yang bisa diulang dan berjalan sendiri"
     }
   ],
   "guides": [
@@ -67,9 +61,9 @@
     },
     {
       "slug": "mengunggah-dan-menganalisis-file",
-      "title": "Mengunggah dan Menganalisis File",
+      "title": "Upload, Rapikan, dan Analisis Data",
       "stage": 2,
-      "description": "Unggah file Excel, PDF, dan Word, lalu minta Claude meringkas atau membandingkan.",
+      "description": "Bawa file mentah ke Claude, lalu minta dirapikan, dianalisis, dan dijadikan grafik atau laporan.",
       "status": "draft",
       "icon": "upload",
       "color": "yellow"
@@ -84,19 +78,10 @@
       "color": "green"
     },
     {
-      "slug": "membersihkan-data",
-      "title": "Membersihkan Data",
-      "stage": 2,
-      "description": "Minta Claude merapikan data dan menemukan kesalahan di spreadsheet.",
-      "status": "draft",
-      "icon": "broom",
-      "color": "green"
-    },
-    {
       "slug": "menggunakan-claude-sebagai-konsultan",
       "title": "Menggunakan Claude sebagai Konsultan",
       "stage": 2,
-      "description": "Minta Claude memberi pendapat jujur dan mempertanyakan rencana kerja, bukan hanya menjawab pertanyaan.",
+      "description": "Punya target tapi bingung mulai dari mana? Jadikan Claude teman brainstorming dan pemberi saran.",
       "status": "draft",
       "icon": "people",
       "color": "pink"
@@ -123,7 +108,7 @@
       "slug": "membuat-artifact",
       "title": "Membuat Artifact",
       "stage": 4,
-      "description": "Buat tabel, checklist, atau halaman sederhana yang bisa dipakai dan dibagikan.",
+      "description": "Ubah data mentah jadi dashboard, kalkulator, atau tracker yang bisa dipakai dan dibagikan.",
       "status": "draft",
       "icon": "window",
       "color": "yellow"
@@ -132,7 +117,7 @@
       "slug": "membuat-claude-skill",
       "title": "Membuat Claude Skill",
       "stage": 5,
-      "description": "Buat satu set instruksi yang bisa dipakai ulang untuk tugas yang caranya selalu sama.",
+      "description": "Simpan cara kerja yang selalu sama sebagai Skill, lalu jadwalkan supaya berjalan otomatis.",
       "status": "draft",
       "icon": "puzzle",
       "color": "green"
@@ -141,7 +126,7 @@
       "slug": "memakai-konektor",
       "title": "Memakai Konektor",
       "stage": 5,
-      "description": "Hubungkan Claude ke Drive, Sheets, atau Notion agar bisa membaca dan memperbarui file langsung.",
+      "description": "Hubungkan Claude ke Google Drive, Gmail, atau Sheets supaya bisa membaca file langsung dari sumbernya.",
       "status": "draft",
       "icon": "plug",
       "color": "blue"
@@ -154,15 +139,6 @@
       "status": "draft",
       "icon": "browser",
       "color": "blue"
-    },
-    {
-      "slug": "membuat-scheduled-task",
-      "title": "Membuat Scheduled Task",
-      "stage": 6,
-      "description": "Atur tugas yang berjalan otomatis secara berkala.",
-      "status": "draft",
-      "icon": "clock",
-      "color": "yellow"
     }
   ]
 }

@@ -52,7 +52,7 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
   <div>
     <span class="tip-label">Tips: supaya jawaban lebih akurat sejak awal</span>
     <p><strong>Tetapkan batasan yang tegas.</strong> Tulis di prompt: "Jawab hanya berdasarkan file/teks yang saya berikan. Kalau ada data yang kurang atau tidak jelas, tanyakan dulu ke saya." Claude jadi lebih jarang mengarang.</p>
-    <p><strong>Berikan file sumbernya.</strong> Untuk angka dan data internal, unggah filenya, jangan mengandalkan ingatan Claude.</p>
+    <p><strong>Berikan file sumbernya.</strong> Untuk angka dan data internal, upload filenya, jangan mengandalkan ingatan Claude.</p>
     <p><strong>Minta asal setiap angka.</strong> Misalnya: "sebutkan dari sheet dan baris mana setiap angka diambil", supaya pengecekan lebih cepat.</p>
   </div>
 </div>
@@ -62,7 +62,7 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
 1. Perhatikan bagian yang memuat angka, tanggal, nama, atau kutipan.
 2. Tanyakan "ini diambil dari mana?" (pakai contoh prompt di atas). Masih ragu setelah dijawab? Tanyakan ulang dengan kalimat lain — kalau jawabannya berbeda, itu tanda perlu cek manual.
 3. Kalau sumbernya file sendiri, buka filenya dan cocokkan.
-4. Kalau sumbernya web, buka tautannya dan periksa isinya benar-benar sama.
+4. Kalau sumbernya web, buka link-nya dan periksa isinya benar-benar sama.
 
 ## Kesalahan Umum
 
@@ -83,52 +83,30 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
 
 ## Bacaan Resmi
 
-[Claude memberikan respons yang tidak akurat atau menyesatkan. Apa yang terjadi?](https://support.claude.com/id/articles/8525154-claude-memberikan-respons-yang-salah-atau-menyesatkan-apa-yang-terjadi)
+- [Claude memberikan respons yang tidak akurat atau menyesatkan. Apa yang terjadi?](https://support.claude.com/id/articles/8525154-claude-memberikan-respons-yang-salah-atau-menyesatkan-apa-yang-terjadi) — *artikel Claude Help Center (Bahasa Indonesia)*
 
-<div class="usecase-section">
-  <span class="usecase-heading">Contoh penggunaan per departemen</span>
-  <div class="usecase-grid">
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Finance & Accounting</span>
-        <p class="usecase-scenario">Sebelum rekap dikirim ke atasan, minta Claude menunjukkan dari mana setiap angka didapat.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Internal Audit</span>
-        <p class="usecase-scenario">Minta Claude menandai bagian temuan yang kurang yakin, sebelum masuk laporan resmi.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Tax</span>
-        <p class="usecase-scenario">Minta Claude mengutip pasal atau sumber resmi yang dipakai, bukan hanya kesimpulan.</p>
-        <span class="role-tag role-tag--riset">Asisten riset</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">Purchasing</span>
-        <p class="usecase-scenario">Cocokkan harga yang disebut Claude dengan penawaran supplier asli sebelum dipakai untuk negosiasi.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">HR</span>
-        <p class="usecase-scenario">Periksa ulang tanggal dan nama yang disebut Claude dalam draf surat resmi, sebelum dikirim.</p>
-        <span class="role-tag role-tag--penulis">Penulis draf pertama</span>
-    </div>
-    </div>
-    <div class="usecase-card">
-    <div class="usecase-body">
-        <span class="usecase-dept">PPIC</span>
-        <p class="usecase-scenario">Cocokkan angka stok hasil ringkasan Claude dengan data sistem, bukan diterima begitu saja.</p>
-        <span class="role-tag role-tag--analis">Analis cepat</span>
-    </div>
-    </div>
+<div class="tryout">
+  <span class="tryout-heading">Coba ini</span>
+  <div class="tryout-start">
+    <span class="tryout-label">Mulai dari sini</span>
+    <p>Ambil satu jawaban Claude yang berisi angka, lalu ketik:</p>
+    <p class="tryout-prompt">Tunjukkan asal setiap angka (file dan bagian mana). Tandai mana yang asumsimu sendiri.</p>
   </div>
+  <p class="tryout-sub">Ide lain sesuai departemen:</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> Cocokkan beberapa tagihan di rekap pembayaran dengan faktur asli.</li>
+    <li><b>Corporate Finance</b> Minta Claude menjelaskan dasar pembagian biaya antar perusahaan dengan bahasa biasa, lalu cocokkan dengan memo.</li>
+    <li><b>Accounting</b> Minta total debit dan kredit dicocokkan, lalu selisihnya dijelaskan.</li>
+    <li><b>Tax</b> Minta kutipan pasal dan link resmi, lalu buka dan baca sendiri.</li>
+    <li><b>Internal Audit</b> Minta setiap temuan dipisah: fakta dari data, atau dugaan.</li>
+    <li><b>Purchasing</b> Cocokkan harga dan termin di tabel perbandingan dengan penawaran asli.</li>
+    <li><b>HR</b> Cek ulang semua nama, tanggal, dan nomor di draf surat.</li>
+    <li><b>Sales</b> Cocokkan total penjualan di ringkasan dengan file sumber.</li>
+    <li><b>Marketing / Kreatif</b> Cek setiap klaim produk di draf iklan ke spesifikasi resmi.</li>
+    <li><b>R&amp;D</b> Minta Claude menandai angka spesifikasi yang tidak punya sumber.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> Hitung ulang 3 SKU dari usulan jumlah produksi atau pemesanan.</li>
+    <li><b>Quality Control</b> Cocokkan jumlah cacat per jenis dengan lembar inspeksi.</li>
+    <li><b>Delivery &amp; ACS</b> Cek alamat, nomor pesanan, dan tanggal janji kirim sebelum balasan dikirim.</li>
+    <li><b>IT</b> Uji script dari Claude di data contoh sebelum dipakai.</li>
+  </ul>
 </div>
