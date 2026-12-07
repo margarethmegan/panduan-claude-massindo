@@ -44,7 +44,7 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
   Admin meminta Claude meringkas "Laporan Stok Kasur November". Claude menulis: <strong>"total stok akhir 1.240 unit."</strong> Setelah dicek ke file asli, angka itu tidak ada di sana — Claude mengarangnya sendiri.
   <br><br>
   <span class="chat-label">Prompt untuk memeriksa sumbernya</span>
-  Dari jawaban tadi, tunjukkan: 1) mana yang berasal dari file saya, 2) mana yang dari web (sebutkan sumbernya), 3) mana yang merupakan kesimpulanmu sendiri. Tandai bagian yang kurang yakin.
+  Dari jawaban tadi, mana yang diambil dari file saya, mana yang dari web, dan mana yang kesimpulanmu sendiri? Tandai bagian yang kurang yakin.
 </div>
 
 <div class="tip-box">
@@ -55,6 +55,27 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
     <p><strong>Berikan file sumbernya.</strong> Untuk angka dan data internal, upload filenya, jangan mengandalkan ingatan Claude.</p>
     <p><strong>Minta asal setiap angka.</strong> Misalnya: "sebutkan dari sheet dan baris mana setiap angka diambil", supaya pengecekan lebih cepat.</p>
   </div>
+</div>
+
+<div class="dept-ideas">
+  <span class="dept-ideas-label">Ide lain sesuai departemen</span>
+  <p class="dept-ideas-sub">Pilih departemen untuk melihat contoh pemakaian yang lebih dekat dengan pekerjaan sehari-hari.</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> Cocokkan beberapa tagihan di rekap pembayaran dengan faktur asli.</li>
+    <li><b>Corporate Finance</b> Minta Claude menjelaskan dasar pembagian biaya antar perusahaan dengan bahasa biasa, lalu cocokkan dengan memo.</li>
+    <li><b>Accounting</b> Minta total debit dan kredit dicocokkan, lalu selisihnya dijelaskan.</li>
+    <li><b>Tax</b> Minta kutipan pasal dan link resmi, lalu buka dan baca sendiri.</li>
+    <li><b>Internal Audit</b> Minta setiap temuan dipisah: fakta dari data, atau dugaan.</li>
+    <li><b>Purchasing</b> Cocokkan harga dan termin di tabel perbandingan dengan penawaran asli.</li>
+    <li><b>HR</b> Cek ulang semua nama, tanggal, dan nomor di draf surat.</li>
+    <li><b>Sales</b> Cocokkan total penjualan di ringkasan dengan file sumber.</li>
+    <li><b>Marketing / Kreatif</b> Cek setiap klaim produk di draf iklan ke spesifikasi resmi.</li>
+    <li><b>R&amp;D</b> Minta Claude menandai angka spesifikasi yang tidak punya sumber.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> Hitung ulang 3 SKU dari usulan jumlah produksi atau pemesanan.</li>
+    <li><b>Quality Control</b> Cocokkan jumlah cacat per jenis dengan lembar inspeksi.</li>
+    <li><b>Delivery &amp; ACS</b> Cek alamat, nomor pesanan, dan tanggal janji kirim sebelum balasan dikirim.</li>
+    <li><b>IT</b> Uji script dari Claude di data contoh sebelum dipakai.</li>
+  </ul>
 </div>
 
 ## Langkah-langkah
@@ -92,21 +113,4 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
     <p>Ambil satu jawaban Claude yang berisi angka, lalu ketik:</p>
     <p class="tryout-prompt">Tunjukkan asal setiap angka (file dan bagian mana). Tandai mana yang asumsimu sendiri.</p>
   </div>
-  <p class="tryout-sub">Ide lain sesuai departemen:</p>
-  <ul class="tryout-depts">
-    <li><b>AR &amp; AP</b> Cocokkan beberapa tagihan di rekap pembayaran dengan faktur asli.</li>
-    <li><b>Corporate Finance</b> Minta Claude menjelaskan dasar pembagian biaya antar perusahaan dengan bahasa biasa, lalu cocokkan dengan memo.</li>
-    <li><b>Accounting</b> Minta total debit dan kredit dicocokkan, lalu selisihnya dijelaskan.</li>
-    <li><b>Tax</b> Minta kutipan pasal dan link resmi, lalu buka dan baca sendiri.</li>
-    <li><b>Internal Audit</b> Minta setiap temuan dipisah: fakta dari data, atau dugaan.</li>
-    <li><b>Purchasing</b> Cocokkan harga dan termin di tabel perbandingan dengan penawaran asli.</li>
-    <li><b>HR</b> Cek ulang semua nama, tanggal, dan nomor di draf surat.</li>
-    <li><b>Sales</b> Cocokkan total penjualan di ringkasan dengan file sumber.</li>
-    <li><b>Marketing / Kreatif</b> Cek setiap klaim produk di draf iklan ke spesifikasi resmi.</li>
-    <li><b>R&amp;D</b> Minta Claude menandai angka spesifikasi yang tidak punya sumber.</li>
-    <li><b>PPIC &amp; Bahan Baku</b> Hitung ulang 3 SKU dari usulan jumlah produksi atau pemesanan.</li>
-    <li><b>Quality Control</b> Cocokkan jumlah cacat per jenis dengan lembar inspeksi.</li>
-    <li><b>Delivery &amp; ACS</b> Cek alamat, nomor pesanan, dan tanggal janji kirim sebelum balasan dikirim.</li>
-    <li><b>IT</b> Uji script dari Claude di data contoh sebelum dipakai.</li>
-  </ul>
 </div>

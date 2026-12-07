@@ -1,15 +1,20 @@
 ---
 title: Menggunakan Claude sebagai Konsultan
 stage: 2
-version: 0.3 (diarahkan ke orang yang punya target tapi buntu; Claude sebagai teman brainstorming dan pemberi saran; tips memberi konteks; bagian Coba ini per departemen)
-tanggal: 2026-12-06
+version: 0.4 ("buntu" jadi "stuck"; ilustrasi; tips konteks dipertegas; contoh prompt disederhanakan)
+tanggal: 2026-12-07
 ---
 
-<p class="guide-hook">Target bulan ini sudah jelas, tapi cara mencapainya belum. Sudah mencoba beberapa hal, hasilnya belum bergerak, dan tidak tahu harus mulai dari mana lagi. Di titik buntu seperti ini, Claude bisa jadi teman brainstorming: diajak berpikir, ditanya pendapat, dan diminta saran yang jujur.</p>
+<p class="guide-hook">Target bulan ini sudah jelas, tapi cara mencapainya belum. Sudah mencoba beberapa hal, hasilnya belum bergerak, dan tidak tahu harus mulai dari mana lagi. Saat stuck seperti ini, Claude bisa jadi teman brainstorming: diajak berpikir, ditanya pendapat, dan diminta saran yang jujur.</p>
 
-## Saat punya target, tapi buntu
+## Saat punya target, tapi stuck
 
 Claude tidak hanya untuk mengerjakan tugas yang sudah jelas langkahnya. Saat belum tahu langkahnya, Claude bisa diajak berdiskusi seperti konsultan: membantu memetakan masalah, menawarkan beberapa pilihan strategi, dan menunjukkan risiko yang belum terpikir.
+
+<figure class="guide-figure guide-figure--illustration">
+  <img src="assets/img/konsultan/pertanyaan-yang-tepat.webp" alt="Ilustrasi: karyawan bertanya 'Persetujuan sering terlambat. Perlu rapat tambahan?' Claude menjawab 'Coba cek dulu. Berkasnya lama diperiksa, atau lama menunggu giliran?' sambil menunjuk tumpukan berkas." loading="lazy">
+  <figcaption class="guide-figure-caption">Seperti konsultan, Claude bisa membantu menemukan masalah yang sebenarnya sebelum ikut mengusulkan solusi.</figcaption>
+</figure>
 
 <div class="concept-grid">
   <div class="concept-card concept-card--neutral">
@@ -38,25 +43,47 @@ Claude tidak hanya untuk mengerjakan tugas yang sudah jelas langkahnya. Saat bel
 
 <div class="chat-mockup">
   <span class="chat-label">Prompt (file terlampir)</span>
-  <span class="hl-yellow">Saya kepala showroom fiktif "Kasur Nyaman" di Bandung. Target Desember Rp 900 juta, tiga bulan terakhir rata-rata Rp 720 juta. Terlampir data penjualan 12 bulan, foto area display, dan daftar promo yang sedang jalan (data contoh).</span>
-  <span class="hl-green">Anggap kamu konsultan retail yang independen. Analisis dulu datanya, lalu beri 3 strategi paling realistis untuk menutup selisihnya, plus risikonya masing-masing.</span>
-  <span class="hl-pink">Tulis sebagai tabel: Strategi | Perkiraan dampak | Biaya | Risiko. Tanya dulu kalau ada informasi yang kurang.</span>
+  <span class="hl-yellow">Saya kepala showroom fiktif di Bandung. Target Desember Rp 900 juta, tapi 3 bulan terakhir rata-rata baru Rp 720 juta. Terlampir data penjualan setahun terakhir (data contoh).</span>
+  Anggap kamu konsultan retail. <span class="hl-green">Apa 3 cara paling realistis untuk mengejar selisihnya?</span>
+  <span class="hl-pink">Jelaskan singkat, beserta risikonya.</span>
 </div>
+
+Promptnya tidak perlu panjang. Yang penting Claude tahu situasinya, perannya, dan apa yang ditanyakan. Sisanya bisa digali lewat diskusi.
 
 <div class="tip-box">
   <span class="tip-icon">✓</span>
   <div>
-    <span class="tip-label">Tips: makin lengkap konteksnya, makin berguna sarannya</span>
-    <p>Saran Claude hanya sebagus informasi yang diberikan. Misalnya untuk tim sales yang mengejar target, berikan dulu <strong>data histori penjualan</strong> untuk dianalisis, sebelum meminta saran.</p>
-    <p>Konteks juga tidak harus berupa angka. Boleh foto toko, foto display dan materi promosi, daftar program atau diskon yang sedang berjalan, sampai katalog dan daftar harga kompetitor.</p>
+    <span class="tip-label">Tips: makin banyak konteks, makin membantu sarannya</span>
+    <p>Claude hanya tahu apa yang diceritakan, jadi makin banyak konteks, makin tajam sarannya. Untuk tim sales, misalnya, berikan dulu <strong>data histori penjualan</strong>. Konteks juga bisa berupa foto display, daftar program yang berjalan, atau katalog kompetitor, dan boleh ditambah sambil berdiskusi.</p>
   </div>
+</div>
+
+<div class="dept-ideas">
+  <span class="dept-ideas-label">Ide lain sesuai departemen</span>
+  <p class="dept-ideas-sub">Pilih departemen untuk melihat contoh pemakaian yang lebih dekat dengan pekerjaan sehari-hari.</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> Uji urutan prioritas pembayaran saat dana terbatas: apa risikonya?</li>
+    <li><b>Corporate Finance</b> Minta Claude menyerang asumsi di proyeksi anggaran sebelum rapat direksi.</li>
+    <li><b>Accounting</b> Minta tinjauan jadwal closing: di mana hambatannya dan apa yang bisa dimajukan?</li>
+    <li><b>Tax</b> Anggap Claude pemeriksa pajak: dokumen apa yang akan dia tanyakan?</li>
+    <li><b>Internal Audit</b> Minta Claude menyusun cara memilih cabang yang diaudit berdasarkan risiko.</li>
+    <li><b>Purchasing</b> Latihan negosiasi: Claude jadi supplier yang menolak turun harga.</li>
+    <li><b>HR</b> Latihan percakapan evaluasi kinerja yang sulit.</li>
+    <li><b>Sales</b> Latihan menjawab keberatan pembeli soal harga kasur.</li>
+    <li><b>Marketing / Kreatif</b> Minta Claude menilai konsep kampanye dari sudut pembeli yang ragu.</li>
+    <li><b>R&amp;D</b> Minta Claude mencari risiko produksi dan biaya dari ide produk baru.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> Tanyakan apa yang terjadi pada rencana produksi kalau pesanan naik 30%.</li>
+    <li><b>Quality Control</b> Minta Claude mencari akar masalah satu cacat berulang dengan metode 5 Why.</li>
+    <li><b>Delivery &amp; ACS</b> Minta tinjauan alur komplain: di mana waktu paling banyak terbuang?</li>
+    <li><b>IT</b> Minta Claude meninjau rencana backup atau akses: apa titik lemahnya?</li>
+  </ul>
 </div>
 
 ## Langkah-langkah
 
 1. Tuliskan targetnya dengan jelas, beserta kondisi saat ini (angka sekarang, tenggat, apa yang sudah dicoba).
 2. Upload konteks pendukung: data histori, foto, daftar program, atau materi kompetitor.
-3. Beri Claude peran konsultan independen, lalu minta analisis dulu sebelum saran, seperti contoh di atas.
+3. Beri Claude peran konsultan, lalu tanyakan yang ingin diketahui, seperti contoh di atas.
 4. Tanggapi sarannya seperti berdiskusi dengan orang: setuju, bantah, atau minta dijelaskan. Misalnya: "strategi kedua butuh anggaran, ada versi tanpa biaya tambahan?"
 5. Kalau sudah ada rencana, balik perannya: minta Claude mencari 3 kelemahan terbesar rencana itu.
 6. Keputusan akhir tetap diambil sendiri. Saran Claude adalah bahan pertimbangan, bukan pengganti persetujuan atasan.
@@ -89,21 +116,4 @@ Claude tidak hanya untuk mengerjakan tugas yang sudah jelas langkahnya. Saat bel
     <p>Ambil satu rencana kerja, lalu ketik:</p>
     <p class="tryout-prompt">Anggap kamu konsultan independen. Cari 3 kelemahan terbesar. Tanya dulu kalau konteks kurang. Jangan basa-basi.</p>
   </div>
-  <p class="tryout-sub">Ide lain sesuai departemen:</p>
-  <ul class="tryout-depts">
-    <li><b>AR &amp; AP</b> Uji urutan prioritas pembayaran saat dana terbatas: apa risikonya?</li>
-    <li><b>Corporate Finance</b> Minta Claude menyerang asumsi di proyeksi anggaran sebelum rapat direksi.</li>
-    <li><b>Accounting</b> Minta tinjauan jadwal closing: di mana hambatannya dan apa yang bisa dimajukan?</li>
-    <li><b>Tax</b> Anggap Claude pemeriksa pajak: dokumen apa yang akan dia tanyakan?</li>
-    <li><b>Internal Audit</b> Minta Claude menyusun cara memilih cabang yang diaudit berdasarkan risiko.</li>
-    <li><b>Purchasing</b> Latihan negosiasi: Claude jadi supplier yang menolak turun harga.</li>
-    <li><b>HR</b> Latihan percakapan evaluasi kinerja yang sulit.</li>
-    <li><b>Sales</b> Latihan menjawab keberatan pembeli soal harga kasur.</li>
-    <li><b>Marketing / Kreatif</b> Minta Claude menilai konsep kampanye dari sudut pembeli yang ragu.</li>
-    <li><b>R&amp;D</b> Minta Claude mencari risiko produksi dan biaya dari ide produk baru.</li>
-    <li><b>PPIC &amp; Bahan Baku</b> Tanyakan apa yang terjadi pada rencana produksi kalau pesanan naik 30%.</li>
-    <li><b>Quality Control</b> Minta Claude mencari akar masalah satu cacat berulang dengan metode 5 Why.</li>
-    <li><b>Delivery &amp; ACS</b> Minta tinjauan alur komplain: di mana waktu paling banyak terbuang?</li>
-    <li><b>IT</b> Minta Claude meninjau rencana backup atau akses: apa titik lemahnya?</li>
-  </ul>
 </div>

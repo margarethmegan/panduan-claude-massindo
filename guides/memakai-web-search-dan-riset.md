@@ -35,6 +35,27 @@ Biasanya Claude menjawab dari pengetahuannya sendiri. Tapi untuk hal yang beruba
 
 Claude akan mencari di internet, meringkas, lalu menampilkan link sumbernya.
 
+<div class="dept-ideas">
+  <span class="dept-ideas-label">Ide lain sesuai departemen</span>
+  <p class="dept-ideas-sub">Pilih departemen untuk melihat contoh pemakaian yang lebih dekat dengan pekerjaan sehari-hari.</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> Bandingkan biaya dan syarat layanan pembayaran antar bank.</li>
+    <li><b>Corporate Finance</b> Cari kisaran harga sewa atau tanah di satu daerah, dengan link listing.</li>
+    <li><b>Accounting</b> Cari penjelasan standar akuntansi (PSAK) untuk satu kasus.</li>
+    <li><b>Tax</b> Cek perubahan aturan PPN atau PPh terbaru dari situs resmi.</li>
+    <li><b>Internal Audit</b> Cari praktik audit berbasis risiko untuk perusahaan banyak cabang.</li>
+    <li><b>Purchasing</b> Cari tren harga bahan baku dan kurs sebelum negosiasi.</li>
+    <li><b>HR</b> Cek aturan ketenagakerjaan atau BPJS terbaru.</li>
+    <li><b>Sales</b> Riset harga dan promo kompetitor untuk ukuran yang sama.</li>
+    <li><b>Marketing / Kreatif</b> Cari tren konten dan desain kamar tidur tahun ini.</li>
+    <li><b>R&amp;D</b> Riset teknologi busa, per, atau kain terbaru dan siapa pemasoknya.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> Cari kalender libur dan musim yang memengaruhi permintaan.</li>
+    <li><b>Quality Control</b> Cari standar uji mutu kasur (SNI atau internasional).</li>
+    <li><b>Delivery &amp; ACS</b> Cari praktik terbaik penjadwalan rute pengiriman.</li>
+    <li><b>IT</b> Cek peringatan keamanan terbaru untuk software yang dipakai.</li>
+  </ul>
+</div>
+
 ## Langkah-langkah
 
 1. Pastikan web search aktif (biasanya ada tombol/opsi di kotak chat).
@@ -79,21 +100,4 @@ Claude akan mencari di internet, meringkas, lalu menampilkan link sumbernya.
     <p>Ketik satu pertanyaan kerja yang biasanya dicari di Google, lalu tambahkan:</p>
     <p class="tryout-prompt">Cari di web, utamakan sumber resmi, sertakan link dan tanggalnya.</p>
   </div>
-  <p class="tryout-sub">Ide lain sesuai departemen:</p>
-  <ul class="tryout-depts">
-    <li><b>AR &amp; AP</b> Bandingkan biaya dan syarat layanan pembayaran antar bank.</li>
-    <li><b>Corporate Finance</b> Cari kisaran harga sewa atau tanah di satu daerah, dengan link listing.</li>
-    <li><b>Accounting</b> Cari penjelasan standar akuntansi (PSAK) untuk satu kasus.</li>
-    <li><b>Tax</b> Cek perubahan aturan PPN atau PPh terbaru dari situs resmi.</li>
-    <li><b>Internal Audit</b> Cari praktik audit berbasis risiko untuk perusahaan banyak cabang.</li>
-    <li><b>Purchasing</b> Cari tren harga bahan baku dan kurs sebelum negosiasi.</li>
-    <li><b>HR</b> Cek aturan ketenagakerjaan atau BPJS terbaru.</li>
-    <li><b>Sales</b> Riset harga dan promo kompetitor untuk ukuran yang sama.</li>
-    <li><b>Marketing / Kreatif</b> Cari tren konten dan desain kamar tidur tahun ini.</li>
-    <li><b>R&amp;D</b> Riset teknologi busa, per, atau kain terbaru dan siapa pemasoknya.</li>
-    <li><b>PPIC &amp; Bahan Baku</b> Cari kalender libur dan musim yang memengaruhi permintaan.</li>
-    <li><b>Quality Control</b> Cari standar uji mutu kasur (SNI atau internasional).</li>
-    <li><b>Delivery &amp; ACS</b> Cari praktik terbaik penjadwalan rute pengiriman.</li>
-    <li><b>IT</b> Cek peringatan keamanan terbaru untuk software yang dipakai.</li>
-  </ul>
 </div>

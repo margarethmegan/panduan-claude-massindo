@@ -30,9 +30,9 @@ Titik awal yang paling berguna adalah file yang sudah ada: misalnya ekspor penju
 
 <div class="chat-mockup">
   <span class="chat-label">Prompt (file penjualan_toko_2026.xlsx terlampir)</span>
-  <span class="hl-yellow">Terlampir data penjualan Januari–September dari 8 toko. Ada sheet transaksi, target per toko, stok, dan data pelanggan (data contoh).</span>
-  <span class="hl-green">Buatkan dashboard interaktif untuk memantau performa penjualan: omzet dan unit per bulan, pencapaian target tiap toko, dan produk terlaris.</span>
-  <span class="hl-pink">Sebagai Artifact. Kartu angka utama di atas, grafik di bawahnya, dan filter per toko dan per bulan.</span>
+  <span class="hl-yellow">Terlampir data penjualan Januari–September dari 8 toko (data contoh).</span>
+  <span class="hl-green">Buatkan dashboard untuk memantau penjualan per bulan dan pencapaian target tiap toko.</span>
+  <span class="hl-pink">Buat sebagai Artifact, dengan filter per toko.</span>
 </div>
 
 Hasilnya mirip contoh pertama di galeri di bawah: dashboard yang bisa diklik, langsung dari data mentah, tanpa rumus atau pivot table.
@@ -88,6 +88,27 @@ Geser untuk melihat apa saja yang bisa dibuat dari data kerja sehari-hari. Semua
   </figure>
 </div>
 
+<div class="dept-ideas">
+  <span class="dept-ideas-label">Ide lain sesuai departemen</span>
+  <p class="dept-ideas-sub">Pilih departemen untuk melihat contoh pemakaian yang lebih dekat dengan pekerjaan sehari-hari.</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> Kalender pembayaran jatuh tempo dengan status.</li>
+    <li><b>Corporate Finance</b> Kalkulator pembagian biaya antar perusahaan berdasarkan persentase omzet.</li>
+    <li><b>Accounting</b> Checklist closing bulanan dengan progres per orang.</li>
+    <li><b>Tax</b> Kalender tenggat pajak bulanan.</li>
+    <li><b>Internal Audit</b> Form skor kepatuhan cabang yang menghitung nilai otomatis.</li>
+    <li><b>Purchasing</b> Kalkulator total biaya per supplier (harga, ongkir, termin).</li>
+    <li><b>HR</b> Checklist onboarding karyawan baru.</li>
+    <li><b>Sales</b> Kalkulator cicilan dan diskon untuk dipakai saat melayani pembeli.</li>
+    <li><b>Marketing / Kreatif</b> Kalender konten bulanan.</li>
+    <li><b>R&amp;D</b> Matriks penilaian kandidat bahan baku dengan bobot.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> Kalkulator kebutuhan bahan dari rencana jumlah produksi.</li>
+    <li><b>Quality Control</b> Checklist inspeksi per shift.</li>
+    <li><b>Delivery &amp; ACS</b> Papan status pengiriman harian.</li>
+    <li><b>IT</b> Halaman panduan mandiri untuk masalah umum pengguna.</li>
+  </ul>
+</div>
+
 ## Kesalahan Umum
 
 <div class="mistake-grid">
@@ -117,21 +138,4 @@ Geser untuk melihat apa saja yang bisa dibuat dari data kerja sehari-hari. Semua
     <p>Ketik:</p>
     <p class="tryout-prompt">Buatkan checklist interaktif untuk tugas rutin saya: [sebutkan tugas]. Tanya 3 hal dulu sebelum membuat.</p>
   </div>
-  <p class="tryout-sub">Ide lain sesuai departemen:</p>
-  <ul class="tryout-depts">
-    <li><b>AR &amp; AP</b> Kalender pembayaran jatuh tempo dengan status.</li>
-    <li><b>Corporate Finance</b> Kalkulator pembagian biaya antar perusahaan berdasarkan persentase omzet.</li>
-    <li><b>Accounting</b> Checklist closing bulanan dengan progres per orang.</li>
-    <li><b>Tax</b> Kalender tenggat pajak bulanan.</li>
-    <li><b>Internal Audit</b> Form skor kepatuhan cabang yang menghitung nilai otomatis.</li>
-    <li><b>Purchasing</b> Kalkulator total biaya per supplier (harga, ongkir, termin).</li>
-    <li><b>HR</b> Checklist onboarding karyawan baru.</li>
-    <li><b>Sales</b> Kalkulator cicilan dan diskon untuk dipakai saat melayani pembeli.</li>
-    <li><b>Marketing / Kreatif</b> Kalender konten bulanan.</li>
-    <li><b>R&amp;D</b> Matriks penilaian kandidat bahan baku dengan bobot.</li>
-    <li><b>PPIC &amp; Bahan Baku</b> Kalkulator kebutuhan bahan dari rencana jumlah produksi.</li>
-    <li><b>Quality Control</b> Checklist inspeksi per shift.</li>
-    <li><b>Delivery &amp; ACS</b> Papan status pengiriman harian.</li>
-    <li><b>IT</b> Halaman panduan mandiri untuk masalah umum pengguna.</li>
-  </ul>
 </div>

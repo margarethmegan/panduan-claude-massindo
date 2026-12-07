@@ -59,10 +59,31 @@ tanggal: 2026-12-06
   <span class="chat-label">Prompt (konektor Google Sheets aktif)</span>
   <span class="hl-yellow">Buka Google Sheets "Rekap Tagihan Desember (contoh)".</span>
   <span class="hl-green">Cari tagihan yang jatuh tempo minggu ini dan yang sudah lewat jatuh tempo.</span>
-  <span class="hl-pink">Tambahkan kolom "Status" berisi "Minggu ini" atau "Lewat", lalu ringkas totalnya dalam 3 kalimat di chat.</span>
+  <span class="hl-pink">Tandai statusnya langsung di sheet, lalu ringkas totalnya di chat.</span>
 </div>
 
-Perubahannya terlihat langsung di panel samping chat, dan kolomnya bertambah di spreadsheet asli. Tidak perlu download, edit manual, lalu upload ulang.
+Perubahannya terlihat langsung di panel samping chat, dan tandanya langsung muncul di spreadsheet asli. Tidak perlu download, edit manual, lalu upload ulang.
+
+<div class="dept-ideas">
+  <span class="dept-ideas-label">Ide lain sesuai departemen</span>
+  <p class="dept-ideas-sub">Pilih departemen untuk melihat contoh pemakaian yang lebih dekat dengan pekerjaan sehari-hari.</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> Google Sheets: tandai tagihan jatuh tempo minggu ini.</li>
+    <li><b>Corporate Finance</b> Apify: kumpulkan listing tanah atau sewa pembanding per lokasi ke Sheets.</li>
+    <li><b>Accounting</b> Google Sheets: pantau status checklist closing tiap cabang.</li>
+    <li><b>Tax</b> Google Drive: cari dokumen pendukung untuk satu periode pemeriksaan.</li>
+    <li><b>Internal Audit</b> Google Drive + Sheets: kumpulkan bukti tindak lanjut dan perbarui status temuan.</li>
+    <li><b>Purchasing</b> Apify (Google Maps): cari calon supplier per wilayah beserta kontak bisnisnya.</li>
+    <li><b>HR</b> Google Calendar + Gmail: cari jadwal wawancara dan siapkan draf undangan.</li>
+    <li><b>Sales</b> Apify: pantau harga dan rating produk kompetitor di marketplace.</li>
+    <li><b>Marketing / Kreatif</b> Apify untuk memantau konten kompetitor; Canva untuk mencari dan menyesuaikan desain.</li>
+    <li><b>R&amp;D</b> Apify: kumpulkan ulasan pembeli produk kompetitor, lalu rangkum keluhan utama.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> Google Sheets: tandai jadwal produksi yang melebihi kapasitas.</li>
+    <li><b>Quality Control</b> Apify: ambil ulasan bintang 1-3 dan kelompokkan masalah mutunya.</li>
+    <li><b>Delivery &amp; ACS</b> Gmail + Sheets: ringkas email komplain dan catat statusnya.</li>
+    <li><b>IT</b> Google Drive: cari dan rangkum dokumentasi sistem.</li>
+  </ul>
+</div>
 
 ## Langkah-langkah
 
@@ -104,22 +125,5 @@ Perubahannya terlihat langsung di panel samping chat, dan kolomnya bertambah di 
     <p>Hubungkan Google Drive, lalu ketik:</p>
     <p class="tryout-prompt">Cari file terbaru tentang [topik] dan ringkas dalam 5 poin, sebutkan nama filenya.</p>
   </div>
-  <p class="tryout-sub">Ide lain sesuai departemen:</p>
-  <ul class="tryout-depts">
-    <li><b>AR &amp; AP</b> Google Sheets: tandai tagihan jatuh tempo minggu ini.</li>
-    <li><b>Corporate Finance</b> Apify: kumpulkan listing tanah atau sewa pembanding per lokasi ke Sheets.</li>
-    <li><b>Accounting</b> Google Sheets: pantau status checklist closing tiap cabang.</li>
-    <li><b>Tax</b> Google Drive: cari dokumen pendukung untuk satu periode pemeriksaan.</li>
-    <li><b>Internal Audit</b> Google Drive + Sheets: kumpulkan bukti tindak lanjut dan perbarui status temuan.</li>
-    <li><b>Purchasing</b> Apify (Google Maps): cari calon supplier per wilayah beserta kontak bisnisnya.</li>
-    <li><b>HR</b> Google Calendar + Gmail: cari jadwal wawancara dan siapkan draf undangan.</li>
-    <li><b>Sales</b> Apify: pantau harga dan rating produk kompetitor di marketplace.</li>
-    <li><b>Marketing / Kreatif</b> Apify untuk memantau konten kompetitor; Canva untuk mencari dan menyesuaikan desain.</li>
-    <li><b>R&amp;D</b> Apify: kumpulkan ulasan pembeli produk kompetitor, lalu rangkum keluhan utama.</li>
-    <li><b>PPIC &amp; Bahan Baku</b> Google Sheets: tandai jadwal produksi yang melebihi kapasitas.</li>
-    <li><b>Quality Control</b> Apify: ambil ulasan bintang 1-3 dan kelompokkan masalah mutunya.</li>
-    <li><b>Delivery &amp; ACS</b> Gmail + Sheets: ringkas email komplain dan catat statusnya.</li>
-    <li><b>IT</b> Google Drive: cari dan rangkum dokumentasi sistem.</li>
-  </ul>
   <p class="raw-table-note">Catatan: Apify berbayar sesuai pemakaian dan hanya melihat data publik (bukan omzet atau data penjual).</p>
 </div>

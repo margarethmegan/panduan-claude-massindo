@@ -45,13 +45,34 @@ tanggal: 2026-12-06
 
 <div class="chat-mockup">
   <span class="chat-label">Isi Skill</span>
-  Setiap diminta "ringkasan retur mingguan", lakukan dengan urutan ini: 1) kelompokkan data retur per toko, 2) hitung total unit dan alasan retur terbanyak, 3) tulis sebagai tabel: Toko | Total Unit | Alasan Terbanyak | Catatan.
+  Setiap diminta "ringkasan retur mingguan": kelompokkan data retur per toko, hitung total unit dan alasan retur terbanyak, lalu tampilkan sebagai tabel singkat.
   <br><br>
   <span class="chat-label">Cara memakainya</span>
   Ringkasan retur mingguan dari data retur toko fiktif "Kasur Makmur" dan "Sumber Rejeki" (terlampir).
 </div>
 
 Claude langsung mengikuti urutan yang sama setiap kali diminta, tanpa perlu dijelaskan ulang cara menyusunnya.
+
+<div class="dept-ideas">
+  <span class="dept-ideas-label">Ide lain sesuai departemen</span>
+  <p class="dept-ideas-sub">Pilih departemen untuk melihat contoh pemakaian yang lebih dekat dengan pekerjaan sehari-hari.</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> Cek harga faktur terhadap daftar harga dan program diskon.</li>
+    <li><b>Corporate Finance</b> Rekap royalti atau poin dengan aturan yang sama tiap periode.</li>
+    <li><b>Accounting</b> Rekonsiliasi: cocokkan transaksi, pisahkan yang belum cocok beserta alasannya.</li>
+    <li><b>Tax</b> Cek selisih faktur penjualan vs faktur pajak.</li>
+    <li><b>Internal Audit</b> Ubah data mentah temuan jadi laporan ringkas dan laporan detail.</li>
+    <li><b>Purchasing</b> Ubah penawaran supplier apa pun ke tabel standar.</li>
+    <li><b>HR</b> Rapikan notulen atau surat sesuai format perusahaan.</li>
+    <li><b>Sales</b> Hitung insentif toko atau komisi sesuai tingkat target.</li>
+    <li><b>Marketing / Kreatif</b> Cek draf konten terhadap panduan brand.</li>
+    <li><b>R&amp;D</b> Susun lembar spesifikasi produk dengan format standar.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> Buat laporan harian stok kritis dari ekspor data.</li>
+    <li><b>Quality Control</b> Buat laporan inspeksi dan cacat dengan kategori yang sama.</li>
+    <li><b>Delivery &amp; ACS</b> Klasifikasikan komplain dan siapkan draf balasan.</li>
+    <li><b>IT</b> Ubah catatan gangguan jadi tiket dan solusi terdokumentasi.</li>
+  </ul>
+</div>
 
 ## Langkah-langkah
 
@@ -125,21 +146,4 @@ Contoh di atas membaca Google Drive, jadi perlu konektor (lihat [Memakai Konekto
     <p>Setelah satu tugas berhasil dikerjakan di chat, ketik kalimat di bawah, lalu uji Skill-nya di 3 kasus.</p>
     <p class="tryout-prompt">Jadikan cara kerja tadi sebuah Skill. Tanyakan aturan yang belum jelas.</p>
   </div>
-  <p class="tryout-sub">Ide lain sesuai departemen:</p>
-  <ul class="tryout-depts">
-    <li><b>AR &amp; AP</b> Cek harga faktur terhadap daftar harga dan program diskon.</li>
-    <li><b>Corporate Finance</b> Rekap royalti atau poin dengan aturan yang sama tiap periode.</li>
-    <li><b>Accounting</b> Rekonsiliasi: cocokkan transaksi, pisahkan yang belum cocok beserta alasannya.</li>
-    <li><b>Tax</b> Cek selisih faktur penjualan vs faktur pajak.</li>
-    <li><b>Internal Audit</b> Ubah data mentah temuan jadi laporan ringkas dan laporan detail.</li>
-    <li><b>Purchasing</b> Ubah penawaran supplier apa pun ke tabel standar.</li>
-    <li><b>HR</b> Rapikan notulen atau surat sesuai format perusahaan.</li>
-    <li><b>Sales</b> Hitung insentif toko atau komisi sesuai tingkat target.</li>
-    <li><b>Marketing / Kreatif</b> Cek draf konten terhadap panduan brand.</li>
-    <li><b>R&amp;D</b> Susun lembar spesifikasi produk dengan format standar.</li>
-    <li><b>PPIC &amp; Bahan Baku</b> Buat laporan harian stok kritis dari ekspor data.</li>
-    <li><b>Quality Control</b> Buat laporan inspeksi dan cacat dengan kategori yang sama.</li>
-    <li><b>Delivery &amp; ACS</b> Klasifikasikan komplain dan siapkan draf balasan.</li>
-    <li><b>IT</b> Ubah catatan gangguan jadi tiket dan solusi terdokumentasi.</li>
-  </ul>
 </div>

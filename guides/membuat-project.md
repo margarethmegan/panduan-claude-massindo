@@ -37,6 +37,27 @@ Begitu dua hal ini ada, setiap chat baru di dalam Project otomatis sudah "menget
 
 Claude langsung memakai SOP dan gaya bahasa dari Project — SOP-nya tidak perlu ditempel ulang tiap kali bertanya.
 
+<div class="dept-ideas">
+  <span class="dept-ideas-label">Ide lain sesuai departemen</span>
+  <p class="dept-ideas-sub">Pilih departemen untuk melihat contoh pemakaian yang lebih dekat dengan pekerjaan sehari-hari.</p>
+  <ul class="tryout-depts">
+    <li><b>AR &amp; AP</b> "Asisten AR/AP": aturan pembayaran, format rekap, contoh email penagihan.</li>
+    <li><b>Corporate Finance</b> "Dokumen antar perusahaan": template perjanjian, metode tarif, kalender tagihan.</li>
+    <li><b>Accounting</b> "Closing bulanan": checklist, jadwal, daftar akun.</li>
+    <li><b>Tax</b> "Tanya pajak": ringkasan aturan resmi dan SOP internal.</li>
+    <li><b>Internal Audit</b> "Laporan audit": template temuan, skala risiko, contoh laporan.</li>
+    <li><b>Purchasing</b> "Negosiasi supplier": spesifikasi bahan, syarat standar, riwayat penawaran.</li>
+    <li><b>HR</b> "Tanya HR": peraturan perusahaan, kebijakan cuti, template surat.</li>
+    <li><b>Sales</b> "Product knowledge": katalog, keunggulan tiap brand, jawaban atas keberatan umum.</li>
+    <li><b>Marketing / Kreatif</b> "Konten brand": panduan gaya per brand, contoh caption yang disetujui.</li>
+    <li><b>R&amp;D</b> "Pengembangan produk": riset bahan, hasil uji, catatan supplier.</li>
+    <li><b>PPIC &amp; Bahan Baku</b> "Perencanaan produksi": aturan min-max, kapasitas, daftar produk terlaris.</li>
+    <li><b>Quality Control</b> "Standar mutu": SOP inspeksi, dokumen ISO, contoh laporan.</li>
+    <li><b>Delivery &amp; ACS</b> "Balasan pelanggan": alur komplain, template balasan, kebijakan garansi.</li>
+    <li><b>IT</b> "Helpdesk": solusi masalah yang sering muncul.</li>
+  </ul>
+</div>
+
 ## Langkah-langkah
 
 1. Buka menu Projects, lalu buat project baru dan beri nama yang jelas (misalnya nama tugas atau tim).
@@ -78,21 +99,4 @@ Claude langsung memakai SOP dan gaya bahasa dari Project — SOP-nya tidak perlu
     <p>Pikirkan satu tugas mingguan. Buat Project, upload 1 SOP atau contoh hasil yang bagus, lalu tulis instruksi:</p>
     <p class="tryout-prompt">Ikuti format file contoh. Tanya kalau data kurang.</p>
   </div>
-  <p class="tryout-sub">Ide lain sesuai departemen:</p>
-  <ul class="tryout-depts">
-    <li><b>AR &amp; AP</b> "Asisten AR/AP": aturan pembayaran, format rekap, contoh email penagihan.</li>
-    <li><b>Corporate Finance</b> "Dokumen antar perusahaan": template perjanjian, metode tarif, kalender tagihan.</li>
-    <li><b>Accounting</b> "Closing bulanan": checklist, jadwal, daftar akun.</li>
-    <li><b>Tax</b> "Tanya pajak": ringkasan aturan resmi dan SOP internal.</li>
-    <li><b>Internal Audit</b> "Laporan audit": template temuan, skala risiko, contoh laporan.</li>
-    <li><b>Purchasing</b> "Negosiasi supplier": spesifikasi bahan, syarat standar, riwayat penawaran.</li>
-    <li><b>HR</b> "Tanya HR": peraturan perusahaan, kebijakan cuti, template surat.</li>
-    <li><b>Sales</b> "Product knowledge": katalog, keunggulan tiap brand, jawaban atas keberatan umum.</li>
-    <li><b>Marketing / Kreatif</b> "Konten brand": panduan gaya per brand, contoh caption yang disetujui.</li>
-    <li><b>R&amp;D</b> "Pengembangan produk": riset bahan, hasil uji, catatan supplier.</li>
-    <li><b>PPIC &amp; Bahan Baku</b> "Perencanaan produksi": aturan min-max, kapasitas, daftar produk terlaris.</li>
-    <li><b>Quality Control</b> "Standar mutu": SOP inspeksi, dokumen ISO, contoh laporan.</li>
-    <li><b>Delivery &amp; ACS</b> "Balasan pelanggan": alur komplain, template balasan, kebijakan garansi.</li>
-    <li><b>IT</b> "Helpdesk": solusi masalah yang sering muncul.</li>
-  </ul>
 </div>

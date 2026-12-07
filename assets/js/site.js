@@ -32,9 +32,34 @@ const ICONS = {
   browser: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 8.5h18"/><circle cx="6" cy="6.25" r="0.6" fill="currentColor" stroke="none"/><circle cx="8.3" cy="6.25" r="0.6" fill="currentColor" stroke="none"/>',
 };
 
-// Edit this one link when the real Calendly URL is ready — it drives
-// every "Jadwalkan Sesi Klinik" button/ribbon across the whole site.
-const CLINIC_URL = "#";
+// Contact details. Every "Jadwalkan Sesi Klinik" button and the
+// "Kontak" nav link go to kontak.html, which offers WhatsApp or email
+// with the message already filled in. Edit the number, address or
+// message templates here; nothing else needs to change.
+const CLINIC_URL = "kontak.html";
+const CONTACT = {
+  whatsapp: "628111882778",
+  email: "margareth@massindo.com",
+};
+const MESSAGES = {
+  schedule:
+    "Halo Megan, saya [nama] dari departemen [nama departemen]. Saya ingin menjadwalkan sesi Klinik Claude.\n\n" +
+    "Tugas yang ingin saya bahas: [jelaskan singkat]\n" +
+    "Waktu yang cocok untuk saya: [hari, tanggal, jam]\n\n" +
+    "Terima kasih!",
+  scheduleSubject: "Jadwal Sesi Klinik Claude",
+  question:
+    "Halo Megan, saya [nama] dari departemen [nama departemen]. Saya ada pertanyaan singkat soal Claude:\n\n" +
+    "[tulis pertanyaannya di sini]\n\n" +
+    "Terima kasih!",
+};
+function whatsappLink(text) {
+  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+function emailLink(subject, body) {
+  return `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+const QUESTION_URL = whatsappLink(MESSAGES.question);
 
 function iconTileHTML(icon, color) {
   const paths = ICONS[icon] || ICONS.chat;
@@ -225,25 +250,21 @@ async function loadGuideData() {
 
 function cardHTML(guide, levelLabel) {
   const tagClass = LEVEL_TAG_CLASS[levelLabel] || "tag-pemula";
-  const isDraft = guide.status === "draft";
-  const linkLabel = isDraft ? "Lihat draf →" : "Buka panduan →";
   return `
-    <a class="card ${isDraft ? "coming-soon" : ""}" href="guide.html?g=${guide.slug}">
+    <a class="card" href="guide.html?g=${guide.slug}">
       ${iconTileHTML(guide.icon, guide.color)}
       <div class="card-top">
         <span class="tag ${tagClass}">${levelLabel}</span>
       </div>
       <h3>${guide.title}</h3>
       <p>${guide.description}</p>
-      <span class="card-link">${linkLabel}</span>
+      <span class="card-link">Buka panduan →</span>
     </a>
   `;
 }
 
 function orientationRibbonHTML(orientation) {
   if (!orientation) return "";
-  const isDraft = orientation.status === "draft";
-  const linkLabel = isDraft ? "Lihat draf →" : "Buka panduan →";
   return `
     <a class="ribbon-card" href="guide.html?g=${orientation.slug}">
       <span class="ribbon-flag mono">Mulai di sini</span>
@@ -252,7 +273,7 @@ function orientationRibbonHTML(orientation) {
         <span class="mono ribbon-eyebrow">Tahap 0 · Belum tahu Claude itu apa? Baca ini dulu</span>
         <h3>${orientation.title}</h3>
         <p>${orientation.description}</p>
-        <span class="card-link">${linkLabel}</span>
+        <span class="card-link">Buka panduan →</span>
       </div>
     </a>
   `;
@@ -338,16 +359,44 @@ function pagerHTML(data, slug) {
   return `<div class="guide-pager">${side(prev, "prev")}${side(next, "next")}</div>`;
 }
 
-function clinicRibbonHTML() {
+function clinicRibbonHTML(title, text) {
   return `
-    <a class="clinic-ribbon" href="${CLINIC_URL}">
+    <div class="clinic-ribbon">
       <div class="clinic-ribbon-text">
-        <strong>Masih bingung setelah coba sendiri?</strong>
-        <span>Ikut sesi klinik — bawa satu tugas nyata, kita coba bareng.</span>
+        <strong>${title || "Masih bingung setelah coba sendiri?"}</strong>
+        <span>${text || "Ikut sesi klinik: bawa satu tugas nyata, kita coba bareng. Atau kirim pertanyaan singkat lewat WhatsApp."}</span>
       </div>
-      <span class="btn btn-primary">Jadwalkan Sesi Klinik →</span>
-    </a>
+      <div class="clinic-ribbon-actions">
+        <a class="btn btn-secondary" href="${QUESTION_URL}" target="_blank" rel="noopener">Tanya cepat →</a>
+        <a class="btn btn-primary" href="${CLINIC_URL}">Jadwalkan Sesi Klinik →</a>
+      </div>
+    </div>
   `;
+}
+
+// Homepage ribbon placeholder: <div data-clinic-ribbon data-title=".." data-text=".."></div>
+function renderClinicSlots() {
+  document.querySelectorAll("[data-clinic-ribbon]").forEach(el => {
+    el.outerHTML = clinicRibbonHTML(el.dataset.title, el.dataset.text);
+  });
+}
+
+// kontak.html: fill every [data-contact] link with the right prefilled message.
+function renderContactPage() {
+  const hrefs = {
+    "schedule-wa": whatsappLink(MESSAGES.schedule),
+    "schedule-email": emailLink(MESSAGES.scheduleSubject, MESSAGES.schedule),
+    "question-wa": QUESTION_URL,
+  };
+  document.querySelectorAll("[data-contact]").forEach(a => {
+    const href = hrefs[a.dataset.contact];
+    if (!href) return;
+    a.href = href;
+    if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+  document.querySelectorAll("[data-contact-text]").forEach(el => {
+    el.textContent = MESSAGES[el.dataset.contactText] || "";
+  });
 }
 
 function getQueryParam(name) {
@@ -395,7 +444,6 @@ async function renderGuidePage() {
   const raw = await res.text();
   const { meta, body } = parseFrontmatter(raw);
   const html = marked.parse(body);
-  const isDraft = guide.status === "draft";
   const tagLabel = isOrientation ? "Orientasi · Tahap 0" : `${stage.level} · Tahap ${guide.stage}`;
 
   container.innerHTML = `
@@ -404,7 +452,6 @@ async function renderGuidePage() {
       <span class="tag ${LEVEL_TAG_CLASS[stage.level]}">${tagLabel}</span>
       <h1>${guide.title}</h1>
     </div>
-    ${isDraft ? `<div class="guide-body" style="background:var(--navy-tint); border-style:dashed; margin-top:20px; padding:14px 20px;"><strong class="mono">Draf — belum final</strong></div>` : ""}
     <div class="guide-body">
       ${videoEmbedHTML(meta)}
       ${html}
@@ -421,3 +468,5 @@ async function renderGuidePage() {
 
 renderHomepage();
 renderGuidePage();
+renderClinicSlots();
+renderContactPage();

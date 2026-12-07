@@ -1,11 +1,16 @@
 ---
 title: Menulis Prompt Terstruktur
 stage: 1
-version: 0.7 (hook pembuka; disusun ulang jadi resep inti Konteks-Tujuan-Format + bonus Peran, contoh hasil, batasan tegas; langkah-langkah dihapus; kartu departemen berisi contoh prompt)
-tanggal: 2026-12-05
+version: 0.8 (ilustrasi pembuka; bagian Bonus didesain ulang dengan contoh prompt terpisah; bagian baru soal iterasi: jangan berhenti di jawaban pertama)
+tanggal: 2026-12-07
 ---
 
 <p class="guide-hook">Pernah mencoba Claude, membaca hasilnya, lalu merasa "ternyata tidak sepintar itu"? Sering kali masalahnya ada di permintaannya, bukan di Claude. Bayangkan Claude sebagai anak buah baru yang pintar, tapi belum tahu apa-apa soal pekerjaan di sini: dia perlu diberi tahu situasinya, apa yang diminta, dan hasilnya mau seperti apa.</p>
+
+<figure class="guide-figure guide-figure--illustration">
+  <img src="assets/img/prompt/permintaan-kurang-jelas.webp" alt="Ilustrasi: atasan berkata 'Tolong cek uang muka.' Claude bingung: file yang mana, periode kapan, cek jumlah atau cari selisih, tabel atau ringkasan?" loading="lazy">
+  <figcaption class="guide-figure-caption">Permintaan yang terlalu singkat membuat Claude harus menebak banyak hal sekaligus.</figcaption>
+</figure>
 
 ## Resep inti: Konteks, Tujuan, Format
 
@@ -63,7 +68,7 @@ tanggal: 2026-12-05
   <span class="hl-pink">Buat tabel singkat: Produk | Unit Terjual | Keterangan.</span>
 </div>
 
-Warna di atas hanya penanda bagian. Tidak perlu menulis kata "konteks" atau "format" secara harfiah, cukup isi kalimatnya. Hasilnya belum pas? Balas singkat saja ("lebih singkat", "lebih formal"), tidak perlu mengulang dari awal.
+Warna di atas hanya penanda bagian. Tidak perlu menulis kata "konteks" atau "format" secara harfiah, cukup isi kalimatnya. Satu atau dua kalimat per bagian sudah cukup.
 
 <div class="compare-grid">
   <div class="compare-card compare-card--before">
@@ -85,24 +90,67 @@ Warna di atas hanya penanda bagian. Tidak perlu menulis kata "konteks" atau "for
 </div>
 <p class="compare-caption">Satu menit menyusun prompt, menghemat banyak waktu di akhir.</p>
 
-## Bonus: supaya hasilnya lebih bagus lagi
+## Bonus: tiga trik supaya hasilnya lebih tajam
 
-Resep inti sudah cukup untuk sebagian besar tugas. Tiga tambahan ini membuat hasilnya lebih tajam:
-
-<div class="concept-grid">
-  <div class="concept-card concept-card--neutral">
-    <strong>Peran</strong>
-    <span class="desc">Tentukan Claude jadi siapa, misalnya "Kamu staf admin penjualan yang teliti." Istilah dan nada jawabannya ikut menyesuaikan.</span>
+<div class="bonus-panel">
+  <div class="bonus-head">
+    <span class="bonus-badge">★ Bonus</span>
+    <p>Resep inti sudah cukup untuk sebagian besar tugas. Kalau ingin hasil yang lebih tepat, tambahkan salah satu trik ini.</p>
   </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Beri contoh hasil yang diinginkan</strong>
-    <span class="desc">Upload file contoh, atau tulis contohnya langsung di prompt. Claude meniru gaya dan strukturnya, bukan menebak.</span>
-  </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Tetapkan batasan yang tegas</strong>
-    <span class="desc">"Jawab hanya dari file yang saya berikan. Kalau ada data yang kurang atau tidak jelas, tanyakan dulu." Claude jadi lebih jarang mengarang.</span>
+  <div class="bonus-grid">
+    <div class="bonus-card">
+      <span class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span>
+      <strong>Beri peran</strong>
+      <p>Tentukan peran Claude. Istilah dan nada jawabannya ikut menyesuaikan.</p>
+      <div class="bonus-example"><span class="bonus-example-label">Tambahkan</span>"Kamu staf admin penjualan yang teliti."</div>
+    </div>
+    <div class="bonus-card">
+      <span class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7V3Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
+      <strong>Beri contoh hasil</strong>
+      <p>Upload file contoh, atau tulis contohnya langsung. Claude meniru gaya dan strukturnya.</p>
+      <div class="bonus-example"><span class="bonus-example-label">Tambahkan</span>"Ikuti format laporan terlampir."</div>
+    </div>
+    <div class="bonus-card">
+      <span class="bonus-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3Z"/><path d="M9 12h6"/></svg></span>
+      <strong>Beri batasan tegas</strong>
+      <p>Batasi sumber jawabannya, supaya Claude lebih jarang mengarang.</p>
+      <div class="bonus-example"><span class="bonus-example-label">Tambahkan</span>"Jawab hanya dari file ini. Kalau ada yang kurang jelas, tanya dulu."</div>
+    </div>
   </div>
 </div>
+
+## Jangan berhenti di jawaban pertama
+
+Jawaban pertama Claude adalah draf, bukan hasil akhir. Kalau ada yang kurang pas, jangan menyerah dan jangan mulai dari nol. Balas di chat yang sama: bilang bagian mana yang kurang, dan bagaimana seharusnya. Claude akan memperbaikinya.
+
+<div class="iterate-loop">
+  <div class="iterate-step"><span class="iterate-num">1</span><strong>Kirim prompt</strong><span>Pakai resep inti.</span></div>
+  <span class="iterate-arrow" aria-hidden="true">→</span>
+  <div class="iterate-step"><span class="iterate-num">2</span><strong>Baca hasilnya</strong><span>Mana yang sudah pas, mana yang belum?</span></div>
+  <span class="iterate-arrow" aria-hidden="true">→</span>
+  <div class="iterate-step iterate-step--key"><span class="iterate-num">3</span><strong>Bilang yang kurang</strong><span>Plus cara memperbaikinya.</span></div>
+  <div class="iterate-back" aria-hidden="true">↺ ulangi langkah 2 dan 3 sampai hasilnya pas</div>
+</div>
+
+<div class="chat-thread">
+  <div class="bubble bubble--user"><span class="bubble-who">Prompt</span>Toko fiktif "Kasur Sejahtera" komplain pesanannya telat 3 hari. Buatkan email balasan yang sopan.</div>
+  <div class="bubble bubble--claude"><span class="bubble-who">Claude</span><em>Menulis email 4 paragraf yang sangat formal.</em></div>
+  <div class="bubble bubble--user bubble--fix"><span class="bubble-who">Perbaikan</span>Terlalu panjang dan kaku. Ringkas jadi 3 kalimat, nadanya lebih ramah, dan sebutkan barangnya sampai hari Kamis.</div>
+  <div class="bubble bubble--claude"><span class="bubble-who">Claude</span><em>Menulis ulang: singkat, ramah, dengan hari tiba yang jelas.</em></div>
+</div>
+
+Contoh kalimat perbaikan yang bisa langsung dipakai:
+
+<div class="feedback-chips">
+  <span>"Terlalu panjang, ringkas jadi 5 poin."</span>
+  <span>"Nadanya terlalu kaku, buat lebih santai."</span>
+  <span>"Angka di baris 3 salah, seharusnya 120."</span>
+  <span>"Bagus, tambahkan satu kolom: tanggal."</span>
+  <span>"Pakai bahasa yang lebih sederhana."</span>
+  <span>"Bagian kedua belum menjawab pertanyaan saya."</span>
+</div>
+
+Hindari balasan seperti "kurang bagus" saja, karena Claude akan menebak lagi.
 
 ## Kesalahan Umum
 
@@ -113,7 +161,7 @@ Resep inti sudah cukup untuk sebagian besar tugas. Tiga tambahan ini membuat has
   </div>
   <div class="mistake-card">
     <span class="mistake-x">×</span>
-    <p>Menerima jawaban pertama begitu saja, padahal satu kalimat perbaikan bisa jauh lebih baik.</p>
+    <p>Menyerah setelah jawaban pertama, atau membuka chat baru dari nol. Satu kalimat perbaikan di chat yang sama biasanya sudah cukup.</p>
   </div>
   <div class="mistake-card">
     <span class="mistake-x">×</span>
@@ -135,7 +183,7 @@ Resep inti sudah cukup untuk sebagian besar tugas. Tiga tambahan ini membuat has
     <div class="prompt-item"><strong>Balas email atau WhatsApp kerja</strong><p class="tryout-prompt">Ini pesan dari [siapa] soal [apa]: [tempel pesan]. Buatkan balasan yang [menyetujui/menolak/minta data]. Sopan, maksimal 80 kata.</p></div>
     <div class="prompt-item"><strong>Rapikan catatan rapat</strong><p class="tryout-prompt">Ini catatan kasar rapat [topik]: [tempel]. Susun notulen. Format: keputusan, tindak lanjut (PIC, tenggat), hal yang belum diputuskan.</p></div>
     <div class="prompt-item"><strong>Jelaskan istilah</strong><p class="tryout-prompt">Saya bekerja di bagian [X] dan belum paham [istilah]. Jelaskan dengan bahasa sehari-hari, beri 1 contoh.</p></div>
-    <div class="prompt-item"><strong>Ringkas teks panjang</strong><p class="tryout-prompt">Ini [dokumen] yang harus saya laporkan ke atasan: [tempel]. Ringkas jadi 5 poin: isi utama, risiko, dan yang perlu diputuskan.</p></div>
+    <div class="prompt-item"><strong>Ringkas teks panjang</strong><p class="tryout-prompt">Ini [dokumen] yang harus saya laporkan ke atasan: [tempel]. Ringkas jadi poin singkat: isi utama, risiko, dan yang perlu diputuskan.</p></div>
     <div class="prompt-item"><strong>Ubah nada tulisan</strong><p class="tryout-prompt">Ini draf saya untuk [penerima]: [tempel]. Buat lebih formal dan singkat tanpa mengubah maksud.</p></div>
     <div class="prompt-item"><strong>Susun prioritas kerja</strong><p class="tryout-prompt">Ini daftar tugas saya minggu ini beserta tenggatnya: [tempel]. Urutkan berdasarkan mendesak dan penting, dalam tabel.</p></div>
     <div class="prompt-item"><strong>Siapkan rapat</strong><p class="tryout-prompt">Besok saya rapat dengan [siapa] soal [topik], tujuannya [...]. Buatkan agenda 30 menit dan 5 pertanyaan yang perlu saya ajukan.</p></div>
