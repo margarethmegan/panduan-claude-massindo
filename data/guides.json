@@ -1,4 +1,5 @@
 {
+  "siteVersion": "20261208f",
   "stages": [
     {
       "stage": 0,
@@ -185,5 +186,6 @@
       "title": "Pertanyaan Umum",
       "label": "Pertanyaan umum"
     }
-  ]
+  ],
+  "goals": []
 }

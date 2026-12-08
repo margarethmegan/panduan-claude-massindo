@@ -242,10 +242,29 @@ function buildSlideshows(root) {
   });
 }
 
+// Must match "siteVersion" in data/guides.json and the ?v= on site.js/style.css
+// in every .html file. Bump all three together on every release.
+const ASSET_VERSION = "20261208f";
+
 async function loadGuideData() {
   const res = await fetch("data/guides.json", { cache: "no-store" });
   if (!res.ok) throw new Error("Tidak bisa memuat data/guides.json");
-  return res.json();
+  const data = await res.json();
+  // GitHub Pages lets browsers keep HTML/JS for ~10 minutes, while guides.json is
+  // always fresh. If this script is older than the data, reopen the page under a
+  // new URL once, so the browser fetches the current HTML, CSS and JS.
+  if (data.siteVersion && data.siteVersion !== ASSET_VERSION) {
+    const key = "panduanClaude.reloaded." + data.siteVersion;
+    let done = false;
+    try { done = sessionStorage.getItem(key); sessionStorage.setItem(key, "1"); } catch (e) { done = true; }
+    if (!done) {
+      const u = new URL(location.href);
+      u.searchParams.set("v", data.siteVersion);
+      location.replace(u.toString());
+      return new Promise(() => {});
+    }
+  }
+  return data;
 }
 
 // ---- Reader progress (browser only, no login) ----
@@ -288,6 +307,14 @@ function homeCardHTML(g, visited) {
 async function renderHomepage() {
   const root = document.getElementById("home-app");
   if (!root) return;
+  try {
+    await drawHomepage(root);
+  } catch (e) {
+    root.innerHTML = `<p class="load-error">Halaman belum termuat dengan benar. <a href="index.html?v=${Date.now()}">Muat ulang halaman</a>.</p>`;
+  }
+}
+
+async function drawHomepage(root) {
   const data = await loadGuideData();
   const { stages, guides } = data;
   const bySlug = Object.fromEntries(guides.map(g => [g.slug, g]));

@@ -1893,3 +1893,4 @@ html { scroll-behavior: smooth; }
 .check-mock-arrow { align-self: center; font-size: 0.72rem; font-family: "JetBrains Mono", monospace; color: var(--navy-soft); text-transform: uppercase; text-align: center; }
 .check-mock-arrow b { display: block; font-size: 1.2rem; color: var(--navy); }
 @media (max-width: 720px) { .check-mock { grid-template-columns: 1fr; } .check-mock-arrow b { transform: rotate(90deg); } }
+.load-error { text-align: center; padding: 60px 20px; color: var(--ink-soft); }
