@@ -185,59 +185,5 @@
       "title": "Pertanyaan Umum",
       "label": "Pertanyaan umum"
     }
-  ],
-  "goals": [
-    {
-      "label": "Membalas email dan pesan lebih cepat",
-      "route": [
-        "menulis-prompt-terstruktur",
-        "memeriksa-jawaban-claude"
-      ]
-    },
-    {
-      "label": "Merapikan dan menganalisis Excel",
-      "route": [
-        "menulis-prompt-terstruktur",
-        "mengunggah-dan-menganalisis-file",
-        "membuat-artifact"
-      ]
-    },
-    {
-      "label": "Mengolah banyak file sekaligus",
-      "route": [
-        "mengunggah-dan-menganalisis-file",
-        "memakai-claude-cowork"
-      ]
-    },
-    {
-      "label": "Berhenti menjelaskan konteks yang sama",
-      "route": [
-        "membuat-project",
-        "membuat-claude-skill"
-      ]
-    },
-    {
-      "label": "Mencari info terbaru di internet",
-      "route": [
-        "memakai-web-search-dan-riset",
-        "memakai-claude-in-chrome"
-      ]
-    },
-    {
-      "label": "Laporan rutin yang berjalan otomatis",
-      "route": [
-        "membuat-project",
-        "membuat-claude-skill",
-        "memakai-konektor",
-        "membuat-scheduled-task"
-      ]
-    },
-    {
-      "label": "Mendapat saran untuk target kerja",
-      "route": [
-        "menulis-prompt-terstruktur",
-        "menggunakan-claude-sebagai-konsultan"
-      ]
-    }
   ]
 }

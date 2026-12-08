@@ -1,5 +1,5 @@
 // Panduan Claude Massindo — shared rendering logic.
-// Homepage reads data/guides.json and draws the goal picker + stage roadmap.
+// Homepage reads data/guides.json and draws one scrolling page: orientation, roadmap, all modules, FAQ.
 // Guide pages read guides.json for metadata, then fetch guides/<slug>.md and render it.
 
 const LEVEL_TAG_CLASS = {
@@ -267,47 +267,64 @@ const DEPARTMENT_NAMES = ["AR & AP", "Corporate Finance", "Accounting", "Tax", "
 
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
 
-// Homepage: goal picker + roadmap of stages (click a stop to see its modules)
-// + progress + department choice + FAQ teaser. Everything comes from guides.json.
+// Homepage, one scrolling page: orientation → roadmap (+ progress) → all modules
+// by stage → site-wide FAQ. The sticky nav links jump between these sections
+// and highlight the one in view. Everything comes from guides.json and
+// guides/pertanyaan-umum.md, so there's nothing to keep in sync by hand.
+const HOME_SECTIONS = ["mulai", "peta", "modul", "faq"];
+
+function homeCardHTML(g, visited) {
+  const done = visited.has(g.slug);
+  return `
+    <a class="card${done ? " is-done" : ""}" href="guide.html?g=${g.slug}">
+      ${done ? `<span class="card-tick" title="Sudah dibuka">${TICK}</span>` : ""}
+      ${iconTileHTML(g.icon, g.color)}
+      <h3>${g.title}</h3>
+      <p>${g.description}</p>
+      <span class="card-link">${done ? "Buka lagi" : "Buka panduan"} →</span>
+    </a>`;
+}
+
 async function renderHomepage() {
   const root = document.getElementById("home-app");
   if (!root) return;
   const data = await loadGuideData();
-  const stages = data.stages;
-  const guides = data.guides;
+  const { stages, guides } = data;
   const bySlug = Object.fromEntries(guides.map(g => [g.slug, g]));
   const visited = getVisited();
-  let last = null;
-  try { last = localStorage.getItem(LAST_KEY); } catch (e) {}
-  let dept = null;
-  try { dept = localStorage.getItem(DEPT_STORE_KEY); } catch (e) {}
-
+  let last = null, dept = null;
+  try { last = localStorage.getItem(LAST_KEY); dept = localStorage.getItem(DEPT_STORE_KEY); } catch (e) {}
   const nextUnread = guides.find(g => !visited.has(g.slug)) || guides[0];
-  let current = nextUnread.stage;
-  let route = [];
-
-  const doneCount = guides.filter(g => visited.has(g.slug)).length;
   const continueTarget = last && bySlug[last] ? bySlug[last] : null;
+  const doneCount = guides.filter(g => visited.has(g.slug)).length;
+  const orientation = bySlug["orientasi"];
 
   root.innerHTML = `
     <section class="home-hero">
       <div class="section-label" style="justify-content:center;"><span class="diamond"></span><span class="mono">Panduan Belajar</span></div>
       <h1>Claude Teams for Massindo</h1>
-      <p class="subtitle">Belajar Claude lewat contoh tugas kerja nyata. Pilih tujuan, lalu ikuti rutenya.</p>
-      <div class="goal-picker">
-        <span class="goal-label">Saya ingin…</span>
-        <div class="goal-chips">
-          ${data.goals.map((g, i) => `<button type="button" class="goal-chip" data-i="${i}" aria-pressed="false">${g.label}</button>`).join("")}
-        </div>
-        <div class="goal-route" aria-live="polite"></div>
-      </div>
+      <p class="subtitle">Belajar Claude lewat contoh tugas kerja nyata, tahap demi tahap.</p>
     </section>
 
-    <section class="roadmap-section" id="tahap">
+    <section class="home-section" id="mulai">
+      ${orientation ? `
+      <a class="ribbon-card" href="guide.html?g=${orientation.slug}">
+        <span class="ribbon-flag mono">Mulai di sini</span>
+        ${iconTileHTML(orientation.icon, orientation.color)}
+        <div class="ribbon-card-body">
+          <span class="mono ribbon-eyebrow">Tahap 0 · Belum tahu Claude itu apa? Baca ini dulu</span>
+          <h3>${orientation.title}</h3>
+          <p>${orientation.description}</p>
+          <span class="card-link">Buka panduan →</span>
+        </div>
+      </a>` : ""}
+    </section>
+
+    <section class="roadmap-section home-section" id="peta">
       <div class="roadmap-top">
         <div>
           <h2>Peta belajar</h2>
-          <p class="roadmap-sub">Enam tahap, dari kenalan sampai otomatis. Klik satu tahap untuk melihat modulnya.</p>
+          <p class="roadmap-sub">Enam tahap, dari kenalan sampai otomatis. Klik satu tahap untuk langsung ke modulnya.</p>
         </div>
         <div class="progress-box">
           <div class="progress-text"><strong>${doneCount}</strong> dari ${guides.length} modul sudah dibuka</div>
@@ -317,21 +334,20 @@ async function renderHomepage() {
           </a>
         </div>
       </div>
-
-      <div class="roadmap" role="tablist" aria-label="Tahap belajar">
+      <nav class="roadmap" aria-label="Tahap belajar">
         ${stages.map(st => {
           const mods = guides.filter(g => g.stage === st.stage);
           const done = mods.length && mods.every(g => visited.has(g.slug));
+          const current = !done && mods.some(g => g.slug === nextUnread.slug);
           return `
-            <button type="button" class="roadmap-stop${done ? " is-done" : ""}" role="tab" data-stage="${st.stage}">
+            <a class="roadmap-stop${done ? " is-done" : ""}${current ? " is-current" : ""}" href="#tahap-${st.stage}">
               <span class="roadmap-dot">${done ? TICK : (st.stage === 0 ? "★" : st.stage)}</span>
               <span class="roadmap-name">${st.stage === 0 ? "Mulai" : `Tahap ${st.stage}`}</span>
               <span class="roadmap-title">${st.title}</span>
-            </button>`;
+              <span class="roadmap-level">${st.stage === 0 ? "Orientasi" : st.level}</span>
+            </a>`;
         }).join("")}
-      </div>
-      <div class="roadmap-panel" role="tabpanel" aria-live="polite"></div>
-
+      </nav>
       <div class="dept-pref">
         <label for="dept-select">Departemen saya</label>
         <select id="dept-select">
@@ -342,68 +358,34 @@ async function renderHomepage() {
       </div>
     </section>
 
-    <section class="faq-teaser">
-      <div class="faq-teaser-head">
-        <h2>Pertanyaan yang paling sering muncul</h2>
-        <a href="guide.html?g=pertanyaan-umum">Lihat semua pertanyaan →</a>
+    <section class="home-section" id="modul">
+      <div class="home-section-head">
+        <h2>Semua modul</h2>
+        <p>Pilih modul mana saja. Urutan tahap hanya saran.</p>
       </div>
-      <div class="faq-list faq-teaser-list"></div>
+      ${stages.map(st => {
+        const mods = guides.filter(g => g.stage === st.stage);
+        const tagClass = LEVEL_TAG_CLASS[st.level] || "tag-pemula";
+        return `
+          <div class="stage-block" id="tahap-${st.stage}">
+            <div class="stage-header">
+              <h2>${st.stage === 0 ? "Mulai di sini" : `Tahap ${st.stage}: ${st.title}`}</h2>
+              <span class="tag ${tagClass}">${st.level}</span>
+              <span class="stage-focus">${st.focus}</span>
+            </div>
+            <div class="card-grid">${mods.map(g => homeCardHTML(g, visited)).join("")}</div>
+          </div>`;
+      }).join("")}
+    </section>
+
+    <section class="home-section home-faq" id="faq">
+      <div class="home-section-head">
+        <h2>Pertanyaan umum</h2>
+        <p>Klik pertanyaan untuk membuka jawabannya.</p>
+      </div>
+      <div class="home-faq-body"></div>
     </section>
   `;
-
-  const panel = root.querySelector(".roadmap-panel");
-  const stops = [...root.querySelectorAll(".roadmap-stop")];
-  const routeBox = root.querySelector(".goal-route");
-  const goalChips = [...root.querySelectorAll(".goal-chip")];
-
-  const showStage = n => {
-    current = n;
-    const st = stages.find(s => s.stage === n);
-    const mods = guides.filter(g => g.stage === n);
-    stops.forEach(b => {
-      const s = Number(b.dataset.stage);
-      b.setAttribute("aria-selected", s === n ? "true" : "false");
-      b.classList.toggle("on-route", guides.some(g => g.stage === s && route.includes(g.slug)));
-    });
-    const tagClass = LEVEL_TAG_CLASS[st.level] || "tag-pemula";
-    panel.innerHTML = `
-      <div class="roadmap-panel-head">
-        <span class="tag ${tagClass}">${st.level}</span>
-        <h3>${st.stage === 0 ? "" : `Tahap ${st.stage}: `}${st.title}</h3>
-        <span class="roadmap-focus">${st.focus}</span>
-      </div>
-      <div class="module-chips">
-        ${mods.map(g => {
-          const r = route.indexOf(g.slug);
-          return `
-          <a class="module-chip${visited.has(g.slug) ? " is-done" : ""}${r > -1 ? " on-route" : ""}" href="guide.html?g=${g.slug}">
-            ${iconTileHTML(g.icon, g.color)}
-            <span class="module-chip-body">
-              <strong>${g.title}</strong>
-              <span>${g.result || g.description}</span>
-            </span>
-            ${r > -1 ? `<span class="module-chip-step">${r + 1}</span>` : visited.has(g.slug) ? `<span class="module-chip-tick" title="Sudah dibuka">${TICK}</span>` : ""}
-          </a>`;
-        }).join("")}
-      </div>
-    `;
-  };
-  stops.forEach(b => b.addEventListener("click", () => showStage(Number(b.dataset.stage))));
-
-  goalChips.forEach(c => c.addEventListener("click", () => {
-    const g = data.goals[Number(c.dataset.i)];
-    const same = c.getAttribute("aria-pressed") === "true";
-    goalChips.forEach(x => x.setAttribute("aria-pressed", "false"));
-    if (same) { route = []; routeBox.innerHTML = ""; showStage(current); return; }
-    c.setAttribute("aria-pressed", "true");
-    route = g.route.filter(s => bySlug[s]);
-    routeBox.innerHTML = `
-      <span class="goal-route-label">Rute yang disarankan</span>
-      <ol class="goal-route-list">
-        ${route.map(s => `<li><a href="guide.html?g=${s}">${bySlug[s].title}</a></li>`).join("")}
-      </ol>`;
-    showStage(bySlug[route[0]].stage);
-  }));
 
   root.querySelector("#dept-select").addEventListener("change", e => {
     try {
@@ -412,21 +394,54 @@ async function renderHomepage() {
     } catch (err) {}
   });
 
-  showStage(current);
-
-  // FAQ teaser: the questions marked data-top in the FAQ page itself, so there's one source.
+  // Full FAQ from the FAQ page's markdown: every group, without the intro and Bacaan Resmi.
   try {
     const res = await fetch("guides/pertanyaan-umum.md", { cache: "no-store" });
     if (res.ok) {
       const { body } = parseFrontmatter(await res.text());
       const tmp = document.createElement("div");
       tmp.innerHTML = marked.parse(body);
-      const top = [...tmp.querySelectorAll("details[data-top]")];
-      const list = root.querySelector(".faq-teaser-list");
-      top.forEach(d => list.appendChild(d));
-      if (!top.length) root.querySelector(".faq-teaser").remove();
+      const out = root.querySelector(".home-faq-body");
+      let keep = false;
+      [...tmp.children].forEach(el => {
+        if (el.tagName === "H2") {
+          keep = !/bacaan resmi/i.test(el.textContent);
+          if (keep) { const h = document.createElement("h3"); h.className = "home-faq-group"; h.textContent = el.textContent; out.appendChild(h); }
+          return;
+        }
+        if (keep) out.appendChild(el);
+      });
     }
   } catch (e) {}
+
+  setupHomeNav();
+}
+
+// Sticky nav = quick-jump ribbon on the homepage: smooth scroll + highlight the section in view.
+function setupHomeNav() {
+  const links = [...document.querySelectorAll(".nav-links a[data-section]")];
+  if (!links.length) return;
+  const setActive = id => links.forEach(a => a.classList.toggle("active", a.dataset.section === id));
+  const sections = HOME_SECTIONS.map(id => document.getElementById(id)).filter(Boolean);
+  const onScroll = () => {
+    const y = window.scrollY + 140;
+    let current = sections[0] ? sections[0].id : null;
+    sections.forEach(sec => { if (sec.offsetTop <= y) current = sec.id; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1].id;
+    setActive(current);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  links.forEach(a => a.addEventListener("click", () => setActive(a.dataset.section)));
+  onScroll();
+  // The page is drawn after load, so the browser's own jump to #faq etc. misses; redo it.
+  if (location.hash) {
+    const target = document.getElementById(location.hash.slice(1));
+    const jump = () => { target.scrollIntoView({ behavior: "instant", block: "start" }); onScroll(); };
+    if (target) {
+      jump();
+      if (document.readyState !== "complete") window.addEventListener("load", jump, { once: true });
+    }
+  }
 }
 
 // Accepts a bare YouTube ID, a youtu.be link, or a full watch?v= link.
