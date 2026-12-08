@@ -1732,3 +1732,7 @@ footer {
 .journey-body strong { display: block; font-size: 1rem; margin: 2px 0; color: var(--ink); }
 .guide-body .journey-body p { margin: 0 0 6px; font-size: 0.9rem; color: var(--ink-soft); }
 .journey-link { font-size: 0.82rem; font-weight: 600; color: var(--navy); }
+
+/* Safety net: content images never overflow their column, even with unexpected markup. */
+:where(#guide-content) :where(img, iframe, svg) { max-width: 100%; }
+:where(#guide-content) :where(img) { height: auto; }
