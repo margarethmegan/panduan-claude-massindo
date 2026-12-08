@@ -1896,3 +1896,108 @@ html { scroll-behavior: smooth; }
 .check-mock-arrow b { display: block; font-size: 1.2rem; color: var(--navy); }
 @media (max-width: 720px) { .check-mock { grid-template-columns: 1fr; } .check-mock-arrow b { transform: rotate(90deg); } }
 .load-error { text-align: center; padding: 60px 20px; color: var(--ink-soft); }
+
+/* ---------- Kebiasaan Terbaik: habit cards with a mini visual, model ladder, effort scale ---------- */
+.habit-card { display: flex; flex-direction: column; }
+.habit-grid .habit-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.habit-visual {
+  margin-top: auto; padding-top: 14px;
+}
+.habit-visual > div {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px; font-size: 0.8rem; color: var(--ink-soft);
+}
+.hv-folders { display: flex; gap: 8px; flex-wrap: wrap; }
+.hv-folder {
+  position: relative; background: var(--c-blue); color: var(--c-blue-ink);
+  border-radius: 2px 8px 8px 8px; padding: 8px 10px 6px; font-weight: 600; margin-top: 6px;
+}
+.hv-folder::before {
+  content: ""; position: absolute; top: -6px; left: 0; width: 40%; height: 7px;
+  background: var(--c-blue); border-radius: 6px 6px 0 0;
+}
+.hv-chats { display: flex; flex-direction: column; gap: 6px; }
+.hv-chat {
+  display: flex; align-items: center; gap: 8px; background: var(--white);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+}
+.hv-chat i { width: 8px; height: 8px; border-radius: 50%; background: var(--navy-tint); flex: none; }
+.hv-chat--new { border: 1px dashed var(--c-green-ink); color: var(--c-green-ink); font-weight: 600; }
+.hv-chat--new i { background: var(--c-green-ink); }
+.hv-recipe { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; font-weight: 600; font-size: 0.85rem; }
+.hv-recipe > span[class^="hl-"] { padding: 6px 12px; border-radius: 8px; }
+.hv-plus { color: var(--navy-soft); }
+.hv-skill { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hv-repeat { display: flex; flex-direction: column; gap: 3px; }
+.hv-repeat span {
+  background: var(--white); border: 1px solid var(--line); border-radius: 6px;
+  padding: 2px 8px; font-style: italic; opacity: 0.9;
+}
+.hv-repeat span:nth-child(2) { opacity: 0.7; } .hv-repeat span:nth-child(3) { opacity: 0.5; }
+.hv-arrow { font-size: 1.2rem; color: var(--navy-soft); }
+.hv-skill-badge {
+  background: var(--c-green); color: var(--c-green-ink); border-radius: 8px;
+  padding: 8px 12px; font-family: "JetBrains Mono", monospace; font-weight: 600;
+}
+.hv-settings { display: flex; flex-direction: column; gap: 6px; }
+.hv-settings-label { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy-soft); }
+.hv-settings-box { background: var(--white); border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 10px; color: var(--ink); }
+.hv-settings-note { color: var(--c-green-ink); font-weight: 600; }
+
+.model-ladder {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 14px; align-items: end;
+}
+.model-tier {
+  position: relative; display: flex; flex-direction: column; gap: 8px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 16px 14px;
+  box-shadow: 0 2px 10px rgba(15,20,25,0.04);
+}
+.model-tier:nth-child(1) { min-height: 150px; }
+.model-tier:nth-child(2) { min-height: 175px; }
+.model-tier:nth-child(3) { min-height: 200px; }
+.model-tier:nth-child(4) { min-height: 225px; }
+.model-tier--pick { border: 2px solid var(--c-green-ink); background: #F4F9F3; }
+.model-badge {
+  position: absolute; top: -11px; left: 12px; background: var(--c-green-ink); color: #fff;
+  font-family: "JetBrains Mono", monospace; font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase;
+  border-radius: 999px; padding: 3px 10px;
+}
+.model-name { font-weight: 700; font-size: 1.02rem; color: var(--ink); }
+.model-use { font-size: 0.84rem; color: var(--ink-soft); flex: 1; }
+.model-meter { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.72rem; color: var(--navy-soft); }
+.model-meter-label { font-family: "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 0.04em; }
+.model-dots { display: inline-flex; gap: 3px; }
+.model-dots i { width: 10px; height: 10px; border-radius: 3px; background: var(--navy-tint); }
+.model-dots[data-n="1"] i:nth-child(-n+1),
+.model-dots[data-n="2"] i:nth-child(-n+2),
+.model-dots[data-n="3"] i:nth-child(-n+3),
+.model-dots[data-n="4"] i:nth-child(-n+4) { background: var(--c-pink-ink); }
+.model-tier--pick .model-dots[data-n="2"] i:nth-child(-n+2) { background: var(--c-green-ink); }
+@media (max-width: 720px) {
+  .model-ladder { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .model-tier:nth-child(n) { min-height: 0; }
+}
+
+.effort-scale {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 0 0 18px;
+}
+.effort-title { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--navy-soft); }
+.effort-track {
+  display: grid; grid-template-columns: repeat(5, 1fr); margin: 12px 0 10px; position: relative;
+}
+.effort-track::before {
+  content: ""; position: absolute; left: 10%; right: 10%; top: 9px; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--c-green-ink), #C9A34A, var(--c-pink-ink));
+}
+.effort-step {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding-top: 26px; font-size: 0.84rem; color: var(--ink-soft); text-align: center;
+}
+.effort-step::before {
+  content: ""; position: absolute; top: 3px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--white); border: 3px solid var(--navy-tint);
+}
+.effort-step--pick { color: var(--c-green-ink); font-weight: 700; }
+.effort-step--pick::before { border-color: var(--c-green-ink); background: var(--c-green-ink); box-shadow: 0 0 0 4px var(--c-green); }
+.effort-step em { font-style: normal; font-weight: 600; font-size: 0.7rem; background: var(--c-green); border-radius: 999px; padding: 1px 8px; }
+.effort-note { margin: 0; font-size: 0.86rem; color: var(--ink-soft); }

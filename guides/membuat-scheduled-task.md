@@ -1,11 +1,11 @@
 ---
 title: Membuat Scheduled Task
 stage: 5
-version: 0.3 (modul dipisah dari Membuat Claude Skill; langkah sesuai Help Center Desember 2026)
+version: 0.4 (contoh memakai folder di laptop, bukan Google Drive; sumber data bisa dari mana saja)
 tanggal: 2026-12-08
 inti-untuk: Tugas yang dikerjakan di waktu yang tetap
 inti-hasil: Laporan rutin sudah siap tanpa perlu diminta ulang
-inti-butuh: Instruksi atau Skill yang sudah diuji, dan konektor kalau datanya di Google Drive
+inti-butuh: Instruksi atau Skill yang sudah diuji, dan aplikasi Claude Desktop
 ---
 
 <p class="guide-hook">Setiap Senin pagi, pekerjaan pertama selalu sama: menyusun rekap minggu lalu dengan cara yang sama. Saat sedang cuti atau ada rapat pagi, rekapnya terlambat. Scheduled Task membuat Claude menjalankan tugas itu sendiri sesuai jadwal, jadi hasilnya sudah siap saat jam kerja dimulai.</p>
@@ -30,8 +30,8 @@ inti-butuh: Instruksi atau Skill yang sudah diuji, dan konektor kalau datanya di
 <div class="theory-box">
   <span class="theory-icon">i</span>
   <div>
-    <span class="theory-label">Tetap jalan walau laptop tertutup</span>
-    <p>Tugas terjadwal berjalan di cloud, bukan di laptop. Pengecualiannya: tugas yang memakai folder di laptop hanya berjalan saat laptop menyala dan aplikasi Claude Desktop terbuka. Karena itu, data untuk tugas terjadwal sebaiknya diambil lewat konektor, misalnya dari Google Drive.</p>
+    <span class="theory-label">Datanya bisa dari mana saja</span>
+    <p>Tugas terjadwal bisa membaca file di folder laptop, file dari konektor seperti Google Drive atau Gmail, atau mencari di web. Satu hal yang perlu diingat: tugas yang memakai folder di laptop hanya berjalan saat laptop menyala dan aplikasi Claude Desktop terbuka. Karena itu, pilih jam saat laptop biasanya sudah menyala, misalnya jam 8.30 pagi. Kalau pilihan folder tidak muncul saat membuat tugas, tanyakan ke admin.</p>
   </div>
 </div>
 
@@ -39,10 +39,10 @@ inti-butuh: Instruksi atau Skill yang sudah diuji, dan konektor kalau datanya di
 
 <div class="chat-mockup">
   <span class="chat-label">Instruksi tugas terjadwal</span>
-  Setiap Senin jam 7 pagi, jalankan Skill "ringkasan retur mingguan" untuk data retur minggu lalu di folder Google Drive "Retur 2026". Tampilkan hasilnya sebagai tabel singkat.
+  Setiap Senin jam 8.30 pagi, jalankan Skill "ringkasan retur mingguan" untuk file retur minggu lalu di folder "Retur 2026" di laptop saya. Tampilkan hasilnya sebagai tabel singkat.
 </div>
 
-Instruksinya memakai Skill dari modul [Membuat Claude Skill](guide.html?g=membuat-claude-skill), jadi formatnya selalu sama. Datanya dibaca dari Google Drive, jadi konektornya harus aktif (lihat [Memakai Konektor](guide.html?g=memakai-konektor)).
+Instruksinya memakai Skill dari modul [Membuat Claude Skill](guide.html?g=membuat-claude-skill), jadi formatnya selalu sama. Datanya dibaca langsung dari folder di laptop, jadi cukup simpan file retur terbaru di folder itu setiap minggu (cara memberi akses folder ada di [Memakai Claude Cowork](guide.html?g=memakai-claude-cowork)). Kalau datanya ada di Google Drive atau email, caranya sama, hanya saja lewat [konektor](guide.html?g=memakai-konektor).
 
 <div class="dept-ideas">
   <span class="dept-ideas-label">Ide lain sesuai departemen</span>
@@ -71,7 +71,7 @@ Instruksinya memakai Skill dari modul [Membuat Claude Skill](guide.html?g=membua
   <li>Uji dulu instruksinya di chat biasa sampai hasilnya pas. Kalau tugasnya selalu sama, jadikan Skill.</li>
   <li>Klik <strong>Scheduled</strong> di sidebar kiri aplikasi Claude, lalu klik <strong>New task</strong> dan pilih <strong>Create with Claude</strong>.</li>
   <li>Jelaskan tugas dan jadwalnya, seperti contoh di atas, lalu jawab pertanyaan pilihan ganda dari Claude.</li>
-  <li>Periksa nama, jadwal, dan instruksinya, lalu klik <strong>Schedule</strong>.</li>
+  <li>Periksa nama, jadwal, instruksi, dan folder yang dipakai (misalnya "Retur 2026"), lalu klik <strong>Schedule</strong>.</li>
   <li>Setelah tugas berjalan pertama kali, buka hasilnya dan cek beberapa angkanya dengan data asli.</li>
 </ol>
 

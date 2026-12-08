@@ -84,38 +84,59 @@ Tidak perlu membaca semua modul sekaligus. Mulai dari kebutuhan yang sedang ada,
 
 ## Kebiasaan yang membuat hasil lebih baik
 
-<div class="concept-grid concept-grid--2">
-  <div class="concept-card concept-card--neutral">
+<div class="concept-grid concept-grid--2 habit-grid">
+  <div class="concept-card concept-card--neutral habit-card">
     <strong>Pekerjaan baru, Project baru</strong>
-    <span class="desc">Setiap jenis pekerjaan yang akan berulang (rekap retur, closing bulanan, konten brand) diberi Project sendiri. Jangan campur semua pekerjaan dalam satu Project, karena instruksi dan file acuannya akan saling mengganggu. Lihat <a href="guide.html?g=membuat-project">Membuat Project</a>.</span>
+    <span class="desc">Setiap jenis pekerjaan yang akan berulang diberi Project sendiri. Jangan campur semua pekerjaan dalam satu Project, karena instruksi dan file acuannya akan saling mengganggu. Lihat <a href="guide.html?g=membuat-project">Membuat Project</a>.</span>
+    <div class="habit-visual" aria-hidden="true">
+      <div class="hv-folders">
+        <span class="hv-folder">Rekap retur</span>
+        <span class="hv-folder">Closing bulanan</span>
+        <span class="hv-folder">Konten brand</span>
+      </div>
+    </div>
   </div>
-  <div class="concept-card concept-card--neutral">
+  <div class="concept-card concept-card--neutral habit-card">
     <strong>Topik baru, chat baru</strong>
     <span class="desc">Satu chat untuk satu tugas. Chat yang terlalu panjang membuat jawaban lebih lambat, lebih cepat menghabiskan batas pemakaian, dan konteks lama bisa tercampur ke jawaban baru.</span>
+    <div class="habit-visual" aria-hidden="true">
+      <div class="hv-chats">
+        <span class="hv-chat"><i></i>Rekap penjualan Mei</span>
+        <span class="hv-chat"><i></i>Draf email ke supplier</span>
+        <span class="hv-chat hv-chat--new"><i></i>+ Chat baru: tanya pajak</span>
+      </div>
+    </div>
   </div>
-  <div class="concept-card concept-card--neutral">
+  <div class="concept-card concept-card--neutral habit-card">
     <strong>Konteks dulu, baru minta</strong>
     <span class="desc">Claude tidak tahu apa pun soal Massindo kecuali yang diberikan. Sebutkan konteks, tujuan, dan format. Lihat <a href="guide.html?g=menulis-prompt-terstruktur">Menulis Prompt Terstruktur</a>.</span>
+    <div class="habit-visual" aria-hidden="true">
+      <div class="hv-recipe">
+        <span class="hl-yellow">Konteks</span><span class="hv-plus">+</span><span class="hl-green">Tujuan</span><span class="hv-plus">+</span><span class="hl-pink">Format</span>
+      </div>
+    </div>
   </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Lampirkan file, jangan ketik ulang</strong>
-    <span class="desc">Data yang diketik ulang rawan salah. Upload file aslinya, atau hubungkan lewat <a href="guide.html?g=memakai-konektor">konektor</a>. Lihat <a href="guide.html?g=mengunggah-dan-menganalisis-file">Upload, Rapikan, dan Analisis Data</a>.</span>
-  </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Jawaban meleset jauh? Edit prompt-nya</strong>
-    <span class="desc">Kalau jawaban pertama salah arah, klik ikon pensil di pesan sendiri untuk mengubah prompt, daripada menumpuk koreksi di bawahnya. Untuk perbaikan kecil, cukup balas di chat yang sama.</span>
-  </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Cek sebelum dikirim</strong>
-    <span class="desc">Claude bisa salah, terutama soal angka dan fakta spesifik. Cek dulu sebelum hasilnya dipakai. Lihat <a href="guide.html?g=memeriksa-jawaban-claude">Memeriksa Jawaban Claude</a>.</span>
-  </div>
-  <div class="concept-card concept-card--neutral">
+  <div class="concept-card concept-card--neutral habit-card">
     <strong>Instruksi yang sama 3 kali? Jadikan Skill</strong>
     <span class="desc">Kalau penjelasan yang sama terus ditulis ulang, simpan sebagai <a href="guide.html?g=membuat-claude-skill">Skill</a>. Kalau harus jalan rutin, <a href="guide.html?g=membuat-scheduled-task">jadwalkan</a>.</span>
+    <div class="habit-visual" aria-hidden="true">
+      <div class="hv-skill">
+        <span class="hv-repeat"><span>"Format laporan…"</span><span>"Format laporan…"</span><span>"Format laporan…"</span></span>
+        <span class="hv-arrow">→</span>
+        <span class="hv-skill-badge">/ rekap-mingguan</span>
+      </div>
+    </div>
   </div>
-  <div class="concept-card concept-card--neutral">
+  <div class="concept-card concept-card--neutral habit-card">
     <strong>Kebiasaan pribadi, atur sekali</strong>
     <span class="desc">Bahasa jawaban, gaya penulisan, dan peran kerja cukup ditulis sekali di <b>Instructions for Claude</b>. Lihat <a href="guide.html?g=mulai-akses-dan-tampilan">Mulai: Akses dan Tampilan</a>.</span>
+    <div class="habit-visual" aria-hidden="true">
+      <div class="hv-settings">
+        <span class="hv-settings-label">Instructions for Claude</span>
+        <span class="hv-settings-box">Jawab dalam Bahasa Indonesia, singkat, dalam poin.</span>
+        <span class="hv-settings-note">✓ Berlaku di semua chat</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -124,6 +145,54 @@ Tidak perlu membaca semua modul sekaligus. Mulai dari kebutuhan yang sedang ada,
   <div>
     <span class="theory-label">Kenapa chat panjang jadi kurang bagus</span>
     <p>Setiap kali menjawab, Claude membaca ulang seluruh isi chat dari awal. Makin panjang chat-nya, makin banyak yang harus dibaca, makin lambat jawabannya, dan makin besar kemungkinan detail lama ikut terbawa ke jawaban baru.</p>
+  </div>
+</div>
+
+## Pilih model dan effort yang pas
+
+Di samping tombol kirim ada pilihan **model** (versi Claude yang dipakai) dan **effort** (seberapa lama Claude berpikir sebelum menjawab). Model yang lebih besar dan effort yang lebih tinggi lebih lambat dan jauh lebih cepat menghabiskan batas pemakaian, padahal untuk sebagian besar tugas hasilnya tidak terasa berbeda.
+
+<div class="model-ladder">
+  <div class="model-tier">
+    <span class="model-name">Haiku 5.5</span>
+    <span class="model-use">Tugas singkat: ringkas email, ubah format, terjemahan pendek.</span>
+    <span class="model-meter"><span class="model-meter-label">Pemakaian</span><span class="model-dots" data-n="1"><i></i><i></i><i></i><i></i></span></span>
+  </div>
+  <div class="model-tier model-tier--pick">
+    <span class="model-badge">Rekomendasi kami</span>
+    <span class="model-name">Sonnet 5.5</span>
+    <span class="model-use">Sebagian besar pekerjaan sehari-hari: draf, analisis file, riset, Artifact.</span>
+    <span class="model-meter"><span class="model-meter-label">Pemakaian</span><span class="model-dots" data-n="2"><i></i><i></i><i></i><i></i></span></span>
+  </div>
+  <div class="model-tier">
+    <span class="model-name">Opus 5.5</span>
+    <span class="model-use">Analisis panjang dan rumit, banyak file sekaligus, keputusan penting.</span>
+    <span class="model-meter"><span class="model-meter-label">Pemakaian</span><span class="model-dots" data-n="3"><i></i><i></i><i></i><i></i></span></span>
+  </div>
+  <div class="model-tier">
+    <span class="model-name">Fable 5.2</span>
+    <span class="model-use">Hanya untuk pekerjaan paling berat dan panjang. Jarang dibutuhkan.</span>
+    <span class="model-meter"><span class="model-meter-label">Pemakaian</span><span class="model-dots" data-n="4"><i></i><i></i><i></i><i></i></span></span>
+  </div>
+</div>
+
+<div class="effort-scale">
+  <span class="effort-title">Effort</span>
+  <div class="effort-track">
+    <span class="effort-step">Low</span>
+    <span class="effort-step effort-step--pick">Medium<em>mulai di sini</em></span>
+    <span class="effort-step">High</span>
+    <span class="effort-step">Extra high</span>
+    <span class="effort-step">Max</span>
+  </div>
+  <p class="effort-note">Naikkan satu tingkat hanya kalau hasilnya kurang teliti. Kalau sudah sering butuh effort sangat tinggi di Sonnet, coba pindah ke Opus.</p>
+</div>
+
+<div class="alert-box">
+  <span class="alert-icon">!</span>
+  <div>
+    <span class="alert-label">Jangan habiskan batas pemakaian untuk hal kecil</span>
+    <p>Model paling besar dengan effort paling tinggi untuk membalas email sama seperti menyewa truk untuk mengantar satu amplop. Mulai dari <strong>Sonnet 5.5</strong> dengan effort <strong>Medium</strong>, lalu naikkan hanya saat tugasnya memang butuh.</p>
   </div>
 </div>
 
