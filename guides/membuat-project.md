@@ -1,8 +1,8 @@
 ---
 title: Membuat Project
 stage: 3
-version: 0.4 (hook pembuka, tag peran di kartu departemen)
-tanggal: 2026-12-05
+version: 0.5 (screenshot di setiap langkah; cara lain menghubungkan chat ke Project)
+tanggal: 2026-12-08
 ---
 
 <p class="guide-hook">Setiap kali chat baru dibuka, konteks yang sama harus dijelaskan lagi: formatnya begini, istilahnya begitu, SOP-nya yang ini. Rasanya seperti menjelaskan ulang pekerjaan ke orang yang sama setiap pagi. Project menyimpan semua itu sekali, supaya Claude langsung siap bekerja.</p>
@@ -10,6 +10,11 @@ tanggal: 2026-12-05
 ## Kenapa memakai Project
 
 **Project** menyimpan instruksi dan file referensi, supaya konteks yang sama tidak perlu dijelaskan ulang tiap kali chat. Cocok untuk tugas yang diulang tiap minggu atau bulan.
+
+<figure class="guide-figure guide-figure--illustration">
+  <img src="assets/img/project/ilustrasi-project.webp" alt="Ilustrasi: Claude menunjuk folder Project Retur Barang yang berisi SOP Retur dan instruksi 'Jawab dalam poin', yang dipakai oleh Chat Senin dan Chat Kamis." loading="lazy">
+  <figcaption class="guide-figure-caption">Satu Project menyimpan SOP dan instruksi sekali, lalu dipakai ulang oleh setiap chat di dalamnya.</figcaption>
+</figure>
 
 <div class="concept-grid">
   <div class="concept-card concept-card--neutral">
@@ -60,11 +65,42 @@ Claude langsung memakai SOP dan gaya bahasa dari Project — SOP-nya tidak perlu
 
 ## Langkah-langkah
 
-1. Buka menu Projects, lalu buat project baru dan beri nama yang jelas (misalnya nama tugas atau tim).
-2. Buka pengaturan instruksi project, tulis bagaimana Claude harus merespons untuk tugas ini.
-3. Upload file referensi ke project itu: SOP, template, atau contoh laporan.
-4. Mulai chat baru di dalam project itu, lalu beri tugas seperti contoh di atas.
-5. Simpan prompt yang hasilnya bagus sebagai template, supaya tinggal diubah sedikit tiap minggu/bulan.
+<ol class="step-list">
+  <li>
+    Klik <strong>Projects</strong> di sidebar kiri.
+    <figure class="guide-figure step-figure"><img src="assets/img/project/langkah-buka-projects.webp" alt="Sidebar Claude dengan menu Projects dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>
+    Klik <strong>New project</strong> di kanan atas.
+    <figure class="guide-figure step-figure"><img src="assets/img/project/langkah-new-project.webp" alt="Halaman Projects dengan tombol New project dilingkari merah. Daftar project lain diburamkan." loading="lazy"></figure>
+  </li>
+  <li>
+    Isi nama project yang jelas, misalnya nama tugas atau tim (1), lalu buat project-nya dengan tombol di bagian bawah jendela.
+    <figure class="guide-figure step-figure"><img src="assets/img/project/langkah-nama-project.webp" alt="Jendela Create a project dengan nama Admin Gudang Kasur Sentosa diisi di kolom What are you working on, dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>
+    Di halaman project, klik <strong>Add</strong> di baris <strong>Instructions</strong> (1 pada gambar pertama). Tulis cara Claude harus menjawab di project ini, misalnya seperti Instruksi Project di contoh atas (1 pada gambar kedua), lalu klik <strong>Save instructions</strong> (2).
+    <figure class="guide-figure step-figure"><img src="assets/img/project/langkah-instruksi-files.webp" alt="Halaman project dengan baris Instructions (1) dan Files (2) dilingkari merah di panel kanan." loading="lazy"></figure>
+    <figure class="guide-figure step-figure"><img src="assets/img/project/langkah-isi-instruksi.webp" alt="Jendela Set project instructions berisi instruksi contoh (1) dan tombol Save instructions (2), dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>
+    Kembali ke halaman project, lalu klik <strong>Add</strong> di baris <strong>Files</strong> (2 pada gambar pertama langkah 4). Di jendela Files, klik <strong>Add</strong> (1) dan upload file referensi: SOP, template, atau contoh laporan. File yang sudah masuk muncul di daftar (2).
+    <figure class="guide-figure step-figure"><img src="assets/img/project/langkah-upload-file.webp" alt="Jendela Files dengan tombol Add (1) dan file SOP Retur Barang contoh yang sudah di-upload (2), dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>
+    Tulis tugas di kotak chat pada halaman project, seperti contoh di atas, lalu kirim. Claude otomatis memakai instruksi dan file project.
+    <figure class="guide-figure step-figure"><img src="assets/img/project/langkah-chat-project.webp" alt="Kotak chat di halaman project berisi prompt draf balasan retur, dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>Prompt yang hasilnya bagus bisa disimpan, misalnya di catatan pribadi, supaya tinggal diubah sedikit tiap minggu atau bulan.</li>
+</ol>
+
+**Cara lain menghubungkan chat ke Project:**
+
+- **Dari halaman utama.** Tidak perlu membuka halaman project dulu. Klik **Project** di bawah kotak chat (1), pilih project-nya (2), lalu tulis tugas seperti biasa.
+
+<figure class="guide-figure step-figure"><img src="assets/img/project/cara-lain-pilih-project.webp" alt="Halaman utama Claude: tombol Project di bawah kotak chat (1) terbuka, dengan project Admin Gudang Kasur Sentosa (2) dilingkari merah." loading="lazy"></figure>
+
+- **Memindahkan chat yang sudah ada.** Chat yang terlanjur dibuat di luar project bisa dimasukkan belakangan: klik **···** di samping nama chat, pilih **Add to project**, lalu pilih project-nya. Chat itu pindah ke dalam project dan bisa dilanjutkan dari sana.
 
 <div class="try-callout">
   <span class="try-badge">COBA</span>

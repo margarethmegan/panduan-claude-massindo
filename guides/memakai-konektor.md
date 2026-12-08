@@ -1,8 +1,8 @@
 ---
 title: Memakai Konektor
 stage: 5
-version: 0.4 (langkah-langkah ditulis; daftar konektor diperbarui (Google Workspace, Apify, Canva); bagian Coba ini per departemen)
-tanggal: 2026-12-06
+version: 0.5 (logo di kartu konektor)
+tanggal: 2026-12-08
 ---
 
 <p class="guide-hook">File kerja tim sudah tersimpan rapi di Google Drive atau Sheets, tapi untuk minta bantuan Claude, file itu harus di-download lalu di-upload lagi, dan hasilnya disalin balik secara manual. Langkah bolak-balik ini terasa sepele, sampai harus diulang setiap hari. Konektor menghubungkan Claude langsung ke tempat file itu berada.</p>
@@ -36,18 +36,22 @@ tanggal: 2026-12-06
 
 <div class="concept-grid">
   <div class="concept-card concept-card--neutral">
+    <span class="connector-logos"><img src="assets/img/logos/google-drive.svg" alt="" width="30" height="30"></span>
     <strong>Google Drive</strong>
     <span class="desc">Mencari dan membaca dokumen, PDF, dan spreadsheet di Drive.</span>
   </div>
   <div class="concept-card concept-card--neutral">
+    <span class="connector-logos"><img src="assets/img/logos/gmail.svg" alt="" width="30" height="30"><img src="assets/img/logos/google-calendar.svg" alt="" width="30" height="30"></span>
     <strong>Gmail dan Google Calendar</strong>
     <span class="desc">Mencari email, menyiapkan draf balasan, melihat dan membuat jadwal.</span>
   </div>
   <div class="concept-card concept-card--neutral">
+    <span class="connector-logos"><img src="assets/img/logos/google-sheets.svg" alt="" width="30" height="30"><img src="assets/img/logos/google-docs.svg" alt="" width="30" height="30"></span>
     <strong>Google Sheets dan Docs</strong>
-    <span class="desc">Menulis rumus, menambah baris atau tab, dan memperbarui isi file langsung .</span>
+    <span class="desc">Menulis rumus, menambah baris atau tab, dan memperbarui isi file langsung.</span>
   </div>
   <div class="concept-card concept-card--neutral">
+    <span class="connector-logos"><img src="assets/img/logos/apify.svg" alt="" width="30" height="30"><img src="assets/img/logos/canva.svg" alt="" width="30" height="30"></span>
     <strong>Apify dan Canva</strong>
     <span class="desc">Apify mengumpulkan data dari web publik (berbayar sesuai pemakaian). Canva untuk mencari dan menyesuaikan desain.</span>
   </div>

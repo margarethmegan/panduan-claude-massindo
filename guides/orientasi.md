@@ -1,11 +1,11 @@
 ---
 title: Mulai di Sini - Orientasi
 stage: 0
-version: 0.5 (hook pembuka, bagian "Dua cara memakai Claude" (claude.ai vs Cowork), tag peran di kartu departemen, kartu Finance diganti rekonsiliasi bank)
-tanggal: 2026-12-05
+version: 0.7 (urutan baru: coba sekarang setelah peran; perbaikan klaim; peran Claude 2x2 dengan ilustrasi, dipindah ke atas; "Kenapa Massindo" lebih visual; peta perjalanan per tahap; tugas pertama yang bisa langsung dicoba)
+tanggal: 2026-12-08
 ---
 
-<p class="guide-hook">Rekap mingguan yang selalu diketik manual, email yang ditulis ulang dari nol, laporan panjang yang harus diringkas sebelum rapat. Pekerjaan seperti ini menghabiskan jam kerja setiap hari. Bagian yang berulang itu bisa diserahkan ke Claude.</p>
+<p class="guide-hook">Rekap mingguan yang diketik manual. Email yang ditulis ulang dari nol. Laporan puluhan halaman yang harus diringkas sebelum rapat pagi. Pekerjaan seperti ini menghabiskan jam kerja setiap hari, padahal sebagian besar bisa dipercepat dengan bantuan Claude. Panduan ini menunjukkan caranya, mulai dari chat pertama.</p>
 
 <div class="chat-mockup">
   <div class="chat-avatar-row">
@@ -14,106 +14,66 @@ tanggal: 2026-12-05
     </div>
     <span class="chat-label">Claude</span>
   </div>
-  Hai, saya Claude — asisten AI buatan Anthropic. Anggap saya rekan kerja baru: lemparkan tugas, pertanyaan, atau ide yang masih setengah jadi, dan saya bantu teruskan dari situ. Saya bukan mesin pencari yang cuma kasih daftar link — saya coba memahami konteksnya dulu, lalu menjawab langsung dengan kata-kata saya sendiri.
+  Hai, saya Claude, asisten AI buatan Anthropic. Anggap saya rekan kerja baru: berikan tugas, pertanyaan, atau ide yang masih setengah jadi, dan saya bantu lanjutkan. Saya bukan mesin pencari yang hanya memberi daftar link. Saya memahami konteksnya dulu, lalu menjawab langsung.
 </div>
 
-## Apa itu Claude
+## Empat peran yang bisa langsung diambil Claude
 
-Cara pakainya seperti chat biasa: tulis dalam bahasa sehari-hari, lalu lanjutkan dengan follow-up kalau jawabannya belum pas ("buatkan lebih singkat", "ubah jadi tabel"). Percakapannya tersimpan, jadi bisa dibuka lagi nanti dari perangkat lain selama masuk dengan akun yang sama.
+Tidak perlu belajar hal teknis dulu. Keempat peran ini sudah bisa dipakai hari ini, cukup dengan mengetik permintaan dalam bahasa sehari-hari.
 
-<figure class="guide-figure">
-  <img src="assets/img/orientasi-tampilan-chat.png" alt="Tampilan kotak chat Claude saat pertama dibuka, dengan kolom untuk mengetik permintaan">
-  <figcaption class="guide-figure-caption">Tampilan chat Claude saat pertama dibuka — tinggal ketik permintaan di kotak yang tersedia.</figcaption>
-</figure>
-
-Dokumen kerja juga bisa di-upload langsung — Excel, PDF, Word, bahkan foto hasil scan. Claude membacanya, bukan cuma menyimpannya sebagai lampiran kosong. Hasil kerjanya pun bisa berupa file baru: tabel, ringkasan, atau draf dokumen yang tinggal di-download atau disalin.
-
-<figure class="guide-figure">
-  <img src="assets/img/orientasi-file-masuk-keluar.png" alt="Diagram: file Excel, PDF, Word, dan gambar masuk ke Claude, lalu keluar sebagai tabel dan dokumen baru">
-  <figcaption class="guide-figure-caption">Format yang bisa masuk (Excel, PDF, Word, gambar) dan jenis file yang bisa dihasilkan Claude.</figcaption>
-</figure>
-
-Satu hal penting: Claude tidak otomatis mengetahui data atau proses internal Massindo. Dia menguasai pengetahuan umum, dan baru memahami pekerjaan tertentu setelah diberi tahu atau diberi filenya langsung — makin jelas konteks yang diberikan, makin baik jawabannya.
-
-## Dua cara memakai Claude
-
-**Claude Cowork** adalah mode kerja di aplikasi Claude Desktop yang sudah terpasang di laptop kerja Massindo. Fitur utamanya, yaitu memberi Claude akses ke folder di laptop, hanya bisa dipakai lewat **aplikasi desktop** ini. Tidak ada langkah instalasi tambahan — tinggal buka, lalu mulai chat seperti contoh di panduan Tahap 1.
-
-Tidak semua laptop bisa menjalankan Cowork. Kalau begitu, Claude tetap bisa dipakai lewat browser di **claude.ai** (situs web Claude). Bedanya:
-
-<table class="versus-table">
-  <thead><tr><th></th><th>claude.ai (browser)</th><th>Claude Cowork (aplikasi desktop)</th></tr></thead>
-  <tbody>
-    <tr><td>Tempat dipakai</td><td>Browser apa saja, termasuk di ponsel</td><td>Paling lengkap di aplikasi desktop (laptop yang mendukung); akses folder hanya bisa dari sini</td></tr>
-    <tr><td>Cara file masuk</td><td>Di-upload satu per satu ke chat, ada upload limit</td><td>Claude diberi akses ke folder, lalu membaca dan mengedit file langsung</td></tr>
-    <tr><td>Cara kerja</td><td>Tanya-jawab; langkah berikutnya dikerjakan sendiri</td><td>Claude menyusun rencana dan menjalankan tugas bertahap sendiri</td></tr>
-  </tbody>
-</table>
-
-Sebagian besar panduan di situs ini bisa diikuti di keduanya. Untuk pekerjaan yang melibatkan banyak file, Cowork lebih disarankan — penjelasannya ada di modul [Memakai Claude Cowork](guide.html?g=memakai-claude-cowork).
-
-## Peran apa saja yang bisa dia ambil
-
-Beberapa peran yang bisa langsung didelegasikan ke Claude:
-
-<div class="concept-grid">
-  <div class="concept-card concept-card--neutral">
-    <div class="icon-tile icon-tile--blue" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2 2 0 0 0 0-2.8l-1.2-1.2a2 2 0 0 0-2.8 0L4 16v4Z"/><path d="M13 6l3 3"/></svg>
+<div class="role-grid">
+  <div class="role-card role-card--penulis">
+    <div class="role-card-head">
+      <div class="icon-tile icon-tile--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2 2 0 0 0 0-2.8l-1.2-1.2a2 2 0 0 0-2.8 0L4 16v4Z"/><path d="M13 6l3 3"/></svg></div>
+      <strong>Penulis draf pertama</strong>
     </div>
-    <strong>Penulis draf pertama</strong>
-    <span class="desc">Email, pengumuman, balasan komplain — tinggal dibaca dan diedit.</span>
+    <p class="role-card-desc">Email, pengumuman, balasan komplain. Drafnya jadi dalam hitungan detik, tinggal dibaca dan diedit.</p>
+    <p class="role-card-ask"><span>Contoh permintaan</span>"Buatkan balasan yang sopan untuk pelanggan yang kasurnya belum sampai."</p>
+    <img src="assets/img/orientasi/peran-penulis-draf.webp" alt="Ilustrasi: pelanggan mengeluh 'Kasur saya belum sampai.' Claude menulis draf balasan: 'Maaf ya, Bu. Boleh minta nomor pesanannya supaya kami bisa cek?' Karyawan tinggal membaca dan menyetujui." loading="lazy">
   </div>
-  <div class="concept-card concept-card--neutral">
-    <div class="icon-tile icon-tile--yellow" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>
+  <div class="role-card role-card--brainstorming">
+    <div class="role-card-head">
+      <div class="icon-tile icon-tile--yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></div>
+      <strong>Teman brainstorming</strong>
     </div>
-    <strong>Teman brainstorming</strong>
-    <span class="desc">Lemparkan ide mentah, Claude membantu mengembangkan atau memberi sudut pandang lain.</span>
+    <p class="role-card-desc">Lemparkan ide mentah. Claude mengembangkannya, memberi sudut pandang lain, atau menawarkan beberapa pilihan.</p>
+    <p class="role-card-ask"><span>Contoh permintaan</span>"Beri 3 ide supaya pelanggan lebih mudah memilih kasur di showroom."</p>
+    <img src="assets/img/orientasi/peran-teman-brainstorming.webp" alt="Ilustrasi: karyawan bertanya 'Ada ide supaya pelanggan lebih mudah memilih kasur?' Claude menjawab 'Aku punya tiga ide!': kuis tidur, kartu perbandingan, dan pojok coba kasur." loading="lazy">
   </div>
-  <div class="concept-card concept-card--neutral">
-    <div class="icon-tile icon-tile--green" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>
+  <div class="role-card role-card--analis">
+    <div class="role-card-head">
+      <div class="icon-tile icon-tile--green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></div>
+      <strong>Analis cepat</strong>
     </div>
-    <strong>Analis cepat</strong>
-    <span class="desc">Membaca file Excel atau PDF panjang, lalu menarik intinya dalam hitungan detik.</span>
+    <p class="role-card-desc">Membaca file Excel atau PDF yang panjang, lalu langsung menarik intinya: angka penting, pola, dan anomali.</p>
+    <p class="role-card-ask"><span>Contoh permintaan</span>"Dari file pengiriman ini, area mana yang paling sering terlambat?"</p>
+    <img src="assets/img/orientasi/peran-analis-cepat.webp" alt="Ilustrasi: Claude membaca tabel Excel pengiriman per area dan menyimpulkan '6 dari 8 pengiriman terlambat ada di Area Barat.'" loading="lazy">
   </div>
-  <div class="concept-card concept-card--neutral">
-    <div class="icon-tile icon-tile--pink" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg>
+  <div class="role-card role-card--riset">
+    <div class="role-card-head">
+      <div class="icon-tile icon-tile--pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1.5 6-1.5 8 0v14c-2-1.5-5-1.5-8 0V5Z"/><path d="M20 5c-3-1.5-6-1.5-8 0v14c2-1.5 5-1.5 8 0V5Z"/></svg></div>
+      <strong>Asisten riset</strong>
     </div>
-    <strong>Asisten riset</strong>
-    <span class="desc">Mencari info terbaru di internet, dengan sumber yang bisa dicek sendiri.</span>
+    <p class="role-card-desc">Mencari info terbaru di internet dan merangkumnya, lengkap dengan sumber yang bisa dicek sendiri. Pastikan web search sudah dinyalakan.</p>
+    <p class="role-card-ask"><span>Contoh permintaan</span>"Kapan pameran furnitur IFEX berikutnya? Sertakan sumbernya."</p>
+    <img src="assets/img/orientasi/peran-asisten-riset.webp" alt="Ilustrasi: karyawan bertanya 'Pameran furnitur berikutnya kapan?' Claude menemukan IFEX 2027, 24–27 Februari 2027 di ICE BSD City, dengan sumber ifexindonesia.com." loading="lazy">
   </div>
 </div>
 
-<figure class="guide-figure">
-  <img src="assets/img/orientasi-contoh-analisis.png" alt="Contoh: data penjualan Excel ditambah satu tujuan yang jelas, menghasilkan ringkasan produk terlaris siap pakai">
-  <figcaption class="guide-figure-caption">Contoh "analis cepat": data penjualan + tujuan yang jelas → ringkasan siap dipakai.</figcaption>
-</figure>
+Keempatnya juga bisa digabung dalam satu chat: cari datanya, analisis, lalu tulis laporannya.
 
-## Kenapa Massindo menyediakan ini
-
-<div class="concept-grid">
-  <div class="concept-card concept-card--neutral">
-    <strong>Hemat waktu kerja berulang</strong>
-    <span class="desc">Tugas admin yang biasanya makan waktu lama, bisa selesai dalam hitungan menit.</span>
-  </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Waktu untuk hal yang lebih penting</strong>
-    <span class="desc">Bukan untuk mengurangi orang, tapi supaya waktu bisa dipakai untuk kerjaan yang butuh pemikiran manusia.</span>
-  </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Tingkatkan kualitas dan konsistensi hasil kerja</strong>
-    <span class="desc">Mengurangi human error, dan membuat hasil kerja lebih konsisten siapa pun yang mengerjakannya.</span>
-  </div>
-  <div class="concept-card concept-card--neutral">
-    <strong>Membangun kemampuan AI di seluruh perusahaan</strong>
-    <span class="desc">Investasi jangka panjang: makin banyak orang terbiasa pakai Claude, makin siap tim menghadapi kebutuhan berikutnya.</span>
+<div class="tryout">
+  <span class="tryout-heading">Coba sekarang, sebelum lanjut membaca</span>
+  <div class="tryout-start">
+    <span class="tryout-label">Tugas pertama</span>
+    <p>Buka claude.ai atau aplikasi Claude, salin kalimat di bawah, ganti bagian dalam kurung, lalu kirim. Claude akan memilih satu pekerjaan dan langsung menunjukkan caranya.</p>
+    <p class="tryout-prompt">Saya bekerja di bagian [nama departemen] di perusahaan kasur. Tugas rutin saya antara lain [sebutkan 2-3 tugas]. Pilih satu yang paling bisa kamu bantu, lalu tunjukkan caranya dengan contoh.</p>
   </div>
 </div>
 
 ## Contoh penggunaan per departemen
+
+Setiap departemen punya pekerjaan berulang yang bisa dibantu. Beberapa contoh, dengan peran Claude yang dipakai:
 
 <div class="usecase-grid">
   <div class="usecase-card">
@@ -125,7 +85,7 @@ Beberapa peran yang bisa langsung didelegasikan ke Claude:
   </div>
   <div class="usecase-card">
     <div class="usecase-body">
-      <span class="usecase-dept">Finance & Accounting</span>
+      <span class="usecase-dept">Accounting</span>
       <p class="usecase-scenario">Rekonsiliasi bank: upload rekening koran dan buku besar (data contoh), minta Claude mencocokkan dan menandai transaksi yang tidak cocok.</p>
       <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
@@ -146,19 +106,155 @@ Beberapa peran yang bisa langsung didelegasikan ke Claude:
   </div>
   <div class="usecase-card">
     <div class="usecase-body">
-      <span class="usecase-dept">Internal Audit</span>
-      <p class="usecase-scenario">Ringkas laporan panjang menjadi poin-poin temuan utama untuk atasan.</p>
-      <span class="role-tag role-tag--analis">Analis cepat</span>
+      <span class="usecase-dept">Purchasing</span>
+      <p class="usecase-scenario">Cari kisaran harga pasar bahan baku busa dan pegas dari beberapa supplier, lengkap dengan sumbernya.</p>
+      <span class="role-tag role-tag--riset">Asisten riset</span>
     </div>
   </div>
   <div class="usecase-card">
     <div class="usecase-body">
-      <span class="usecase-dept">Operasional / PPIC</span>
+      <span class="usecase-dept">PPIC &amp; Bahan Baku</span>
       <p class="usecase-scenario">Bandingkan dua jadwal produksi, minta Claude menandai bagian yang berbeda.</p>
       <span class="role-tag role-tag--analis">Analis cepat</span>
     </div>
   </div>
 </div>
+
+## Cara kerjanya
+
+Cara pakainya seperti chat biasa: tulis dalam bahasa sehari-hari, lalu lanjutkan dengan follow-up kalau jawabannya belum pas ("buatkan lebih singkat", "ubah jadi tabel"). Percakapannya tersimpan, jadi bisa dibuka lagi nanti dari perangkat lain selama masuk dengan akun yang sama.
+
+<figure class="guide-figure">
+  <img src="assets/img/orientasi/tampilan-chat.webp" alt="Tampilan kotak chat Claude saat pertama dibuka, dengan kolom untuk mengetik permintaan">
+  <figcaption class="guide-figure-caption">Tampilan chat Claude saat pertama dibuka. Tinggal ketik permintaan di kotak yang tersedia.</figcaption>
+</figure>
+
+Dokumen kerja juga bisa di-upload langsung: Excel, PDF, Word, bahkan foto hasil scan. Claude benar-benar membaca isinya, bukan sekadar menyimpannya sebagai lampiran. Hasil kerjanya pun bisa berupa file baru: tabel, ringkasan, atau draf dokumen yang tinggal di-download atau disalin.
+
+<figure class="guide-figure">
+  <img src="assets/img/orientasi-file-masuk-keluar.png" alt="Diagram: file Excel, PDF, Word, dan gambar masuk ke Claude, lalu keluar sebagai tabel dan dokumen baru">
+  <figcaption class="guide-figure-caption">Format yang bisa masuk (Excel, PDF, Word, gambar) dan jenis file yang bisa dihasilkan Claude.</figcaption>
+</figure>
+
+<div class="theory-box">
+  <span class="theory-icon">i</span>
+  <div>
+    <span class="theory-label">Satu hal penting</span>
+    <p>Claude tidak otomatis mengetahui data atau proses internal Massindo. Claude menguasai pengetahuan umum, dan baru memahami pekerjaan tertentu setelah diberi tahu atau diberi file-nya langsung. Makin jelas konteks yang diberikan, makin baik jawabannya.</p>
+  </div>
+</div>
+
+## Kenapa Massindo menyediakan ini
+
+<div class="time-shift">
+  <span class="time-shift-label">Satu hari kerja, sebelum dan sesudah</span>
+  <div class="time-shift-row">
+    <span class="time-shift-name">Sekarang</span>
+    <div class="time-shift-bar">
+      <span class="ts-seg ts-seg--repeat" style="flex: 64">Rekap, ketik ulang, cari file, rapikan data</span>
+      <span class="ts-seg ts-seg--think" style="flex: 36">Analisis, ide, pelanggan</span>
+    </div>
+  </div>
+  <div class="time-shift-row">
+    <span class="time-shift-name">Dengan Claude</span>
+    <div class="time-shift-bar">
+      <span class="ts-seg ts-seg--repeat ts-seg--claude" style="flex: 24">Dibantu Claude, lalu dicek</span>
+      <span class="ts-seg ts-seg--think" style="flex: 76">Analisis, ide, pelanggan, keputusan</span>
+    </div>
+  </div>
+  <p class="time-shift-note">Gambaran, bukan angka resmi. Pekerjaan berulangnya tetap ada, tapi Claude mengerjakan draf awalnya, sehingga tinggal diperiksa. Waktu yang tersisa bisa dipakai untuk pekerjaan yang butuh pemikiran.</p>
+</div>
+
+<blockquote class="pull-quote">
+  <p>Tujuannya sederhana: waktu tim dipakai untuk pekerjaan yang butuh pemikiran manusia, bukan untuk mengetik ulang hal yang sama.</p>
+</blockquote>
+
+<div class="why-grid">
+  <div class="why-card">
+    <div class="icon-tile icon-tile--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+    <strong>Hemat waktu kerja berulang</strong>
+    <p>Tugas admin yang biasanya makan waktu lama bisa selesai dalam hitungan menit.</p>
+  </div>
+  <div class="why-card">
+    <div class="icon-tile icon-tile--green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+    <strong>Hasil lebih rapi dan konsisten</strong>
+    <p>Format yang sama siapa pun yang mengerjakan, dan lebih sedikit salah ketik. Angka penting tetap dicek ulang.</p>
+  </div>
+  <div class="why-card">
+    <div class="icon-tile icon-tile--yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 3 7-8"/><path d="M15 8h5v5"/></svg></div>
+    <strong>Tim yang siap ke depan</strong>
+    <p>Makin banyak orang terbiasa memakai AI, makin cepat tim beradaptasi dengan kebutuhan berikutnya.</p>
+  </div>
+</div>
+
+## Yang bisa dikerjakan setelah menyelesaikan kelima tahap
+
+Panduan ini dibagi menjadi lima tahap. Setiap tahap membuka satu kemampuan baru:
+
+<div class="journey">
+  <a class="journey-stop" href="guide.html?g=menulis-prompt-terstruktur">
+    <span class="journey-num">1</span>
+    <div class="journey-body">
+      <span class="journey-level">Tahap 1 · Beginner</span>
+      <strong>Menulis permintaan yang jelas</strong>
+      <p>Jawaban yang langsung bisa dipakai, plus cara mengecek hasilnya sebelum dipakai.</p>
+      <span class="journey-link">Menulis Prompt Terstruktur →</span>
+    </div>
+  </a>
+  <a class="journey-stop" href="guide.html?g=mengunggah-dan-menganalisis-file">
+    <span class="journey-num">2</span>
+    <div class="journey-body">
+      <span class="journey-level">Tahap 2 · Beginner</span>
+      <strong>Bekerja dengan file</strong>
+      <p>Excel berantakan jadi tabel rapi dan ringkasan, dalam satu chat.</p>
+      <span class="journey-link">Upload, Rapikan, dan Analisis Data →</span>
+    </div>
+  </a>
+  <a class="journey-stop" href="guide.html?g=membuat-project">
+    <span class="journey-num">3</span>
+    <div class="journey-body">
+      <span class="journey-level">Tahap 3 · Intermediate</span>
+      <strong>Project dan riset</strong>
+      <p>Claude mengingat SOP dan format tim, dan mencari info terbaru lengkap dengan sumbernya.</p>
+      <span class="journey-link">Membuat Project →</span>
+    </div>
+  </a>
+  <a class="journey-stop" href="guide.html?g=membuat-artifact">
+    <span class="journey-num">4</span>
+    <div class="journey-body">
+      <span class="journey-level">Tahap 4 · Intermediate</span>
+      <strong>Artifact</strong>
+      <p>Dashboard interaktif dari data mentah, siap dibagikan ke tim.</p>
+      <span class="journey-link">Membuat Artifact →</span>
+    </div>
+  </a>
+  <a class="journey-stop" href="guide.html?g=membuat-claude-skill">
+    <span class="journey-num">5</span>
+    <div class="journey-body">
+      <span class="journey-level">Tahap 5 · Advanced</span>
+      <strong>Skill, konektor, dan tugas otomatis</strong>
+      <p>Laporan rutin yang berjalan sendiri setiap Senin pagi, tinggal diperiksa.</p>
+      <span class="journey-link">Membuat Claude Skill →</span>
+    </div>
+  </a>
+</div>
+
+## Dua cara memakai Claude
+
+**Claude Cowork** adalah mode kerja di aplikasi Claude Desktop. Aplikasi ini sudah terpasang di sebagian besar laptop kerja Massindo, tapi tidak semua laptop bisa menjalankan Cowork. Fitur utamanya, yaitu memberi Claude akses ke folder di laptop, hanya bisa dipakai lewat **aplikasi desktop** ini. Tidak ada langkah instalasi tambahan: tinggal buka, lalu mulai chat seperti contoh di panduan Tahap 1.
+
+Kalau Cowork tidak bisa dijalankan, Claude tetap bisa dipakai lewat browser di **claude.ai** (situs web Claude). Bedanya:
+
+<table class="versus-table">
+  <thead><tr><th></th><th>claude.ai (browser)</th><th>Claude Cowork (aplikasi desktop)</th></tr></thead>
+  <tbody>
+    <tr><td>Tempat dipakai</td><td>Browser apa saja, termasuk di ponsel</td><td>Aplikasi desktop, di laptop yang mendukung. Akses folder hanya bisa dari sini.</td></tr>
+    <tr><td>Cara file masuk</td><td>Di-upload satu per satu ke chat, ada upload limit</td><td>Claude diberi akses ke folder, lalu membaca dan mengedit file langsung</td></tr>
+    <tr><td>Cara kerja</td><td>Tanya-jawab. Setiap langkah berikutnya diminta oleh pengguna.</td><td>Claude menyusun rencana dan menjalankan tugas bertahap sendiri</td></tr>
+  </tbody>
+</table>
+
+Sebagian besar panduan di situs ini bisa diikuti di keduanya. Untuk pekerjaan yang melibatkan banyak file, Cowork lebih disarankan. Penjelasannya ada di modul [Memakai Claude Cowork](guide.html?g=memakai-claude-cowork).
 
 ## Langkah selanjutnya
 

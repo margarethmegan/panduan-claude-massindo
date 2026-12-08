@@ -11,6 +11,11 @@ tanggal: 2026-12-05
 
 Biasanya Claude menjawab dari pengetahuannya sendiri. Tapi untuk hal yang berubah-ubah atau baru terjadi, dia perlu membuka internet dulu — ini disebut **web search**.
 
+<figure class="guide-figure guide-figure--illustration">
+  <img src="assets/img/websearch/ilustrasi-web-search.webp" alt="Ilustrasi: Claude membandingkan tiga listing sewa gudang (Rp80 jt, Rp90 jt, Rp95 jt) dari internet dan merangkumnya jadi kisaran Rp80–95 juta per tahun, lengkap dengan link Buka sumber. Seorang karyawan memeriksa sumbernya dengan kaca pembesar." loading="lazy">
+  <figcaption class="guide-figure-caption">Claude mencari dari beberapa sumber, merangkum hasilnya, dan menyertakan link supaya angkanya bisa dicek sendiri.</figcaption>
+</figure>
+
 <div class="concept-grid">
   <div class="concept-card concept-card--blue">
     <span class="concept-num">CUKUP INGATAN</span>

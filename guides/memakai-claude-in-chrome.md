@@ -1,11 +1,18 @@
 ---
 title: Memakai Claude in Chrome
 stage: 5
-version: 0.4 (panduan memilih web search atau Claude in Chrome; catatan situs yang memblokir, seperti Shopee)
-tanggal: 2026-12-07
+version: 0.5 (video pengantar resmi di awal modul)
+tanggal: 2026-12-08
 ---
 
 <p class="guide-hook">Membandingkan harga dari lima situs supplier berarti membuka lima tab, menyalin angka satu per satu ke Excel, lalu mengulanginya minggu depan. Pekerjaan klik, salin, tempel seperti ini membosankan dan rawan salah. Claude in Chrome bisa membuka halaman dan membacanya sendiri, langsung dari browser.</p>
+
+<div class="video-embed-wrap">
+  <div class="video-embed">
+    <iframe src="https://www.youtube-nocookie.com/embed/C-5wF6tkQ2Q" title="Claude Cowork is now your Chrome side panel" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <p class="video-caption">Lihat dulu cara kerjanya (video resmi Anthropic, bahasa Inggris). Claude bekerja di panel samping Chrome: membuka halaman, mengklik, dan mengisi formulir sendiri.</p>
+</div>
 
 ## Apa itu Claude in Chrome
 

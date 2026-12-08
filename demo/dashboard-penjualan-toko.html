@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard Penjualan Toko 2026 (data contoh)</title>
+<style>
+  :root {
+    --bg: #f8f8f6; --card: #fff; --ink: #1f1e1c; --soft: #6b6a66; --line: #e6e4df;
+    --blue: #3b7bdb; --red: #d64545; --green: #2e7d32;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 40px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 30px; margin: 0 0 6px; }
+  .sub { color: var(--soft); font-size: 13px; margin: 0 0 14px; }
+  .summary { font-size: 15px; line-height: 1.55; margin: 0 0 22px; max-width: 760px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 22px; }
+  .filters label { color: var(--soft); font-size: 13px; display: flex; align-items: center; gap: 10px; }
+  select { font: inherit; font-size: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; color: var(--ink); min-width: 170px; cursor: pointer; }
+  button.reset { font: inherit; font-size: 13px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px;
+    background: #fff; cursor: pointer; color: var(--ink); }
+  button.reset:hover, select:hover { border-color: #c9c6bf; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 26px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .kpi .l { color: var(--soft); font-size: 12.5px; }
+  .kpi .v { font-family: Georgia, serif; font-size: 28px; margin: 8px 0 6px; }
+  .kpi .n { color: var(--soft); font-size: 12.5px; }
+  .good { color: var(--green); } .bad { color: var(--red); }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 10px; margin-bottom: 20px; }
+  .panel h2 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+  .hint { color: var(--soft); font-size: 12.5px; margin: 0 0 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; color: var(--soft); font-size: 12.5px; margin-bottom: 4px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .legend .dash { width: 18px; height: 0; border-top: 2px dashed var(--ink); border-radius: 0; vertical-align: 3px; }
+  svg { width: 100%; height: auto; display: block; }
+  svg text { font-family: inherit; }
+  .bar { cursor: pointer; transition: opacity .15s; }
+  .bar:hover { opacity: .8; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: right; padding: 9px 8px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--soft); font-weight: 500; font-size: 12.5px; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #f6f5f2; }
+  tbody tr.sel { background: #eef4fd; }
+  .pill { display: inline-block; min-width: 54px; padding: 2px 8px; border-radius: 99px; font-size: 12.5px; text-align: center; }
+  .pill.ok { background: #e6f2e7; color: var(--green); } .pill.no { background: #fbe9e9; color: var(--red); }
+  .foot { color: var(--soft); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Penjualan Toko 2026</h1>
+  <p class="sub">Januari–September 2026 · 8 toko · data contoh</p>
+  <p class="summary" id="summary"></p>
+
+  <div class="filters">
+    <label>Toko <select id="fToko"></select></label>
+    <label>Kategori <select id="fKat"></select></label>
+    <button class="reset" id="reset" type="button">Reset filter</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="panel">
+    <h2 id="chartTitle">Omzet vs target per bulan</h2>
+    <div class="legend" id="legend"></div>
+    <div id="monthChart"></div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2 id="tokoTitle">Pencapaian target per toko</h2>
+      <p class="hint">Klik batang untuk memfilter toko.</p>
+      <div id="tokoChart"></div>
+    </div>
+    <div class="panel">
+      <h2>Ringkasan per toko</h2>
+      <p class="hint">Klik baris untuk memfilter toko.</p>
+      <table>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="foot">Semua angka fiktif, dari file contoh penjualan_toko_2026.xlsx. Salinan interaktif dari Artifact yang dibuat Claude di modul "Membuat Artifact".</p>
+</div>
+
+<script>
+const DATA = {"tokos":["Toko Sentosa Pusat","Toko Sumber Rejeki","Toko Harapan Jaya","Toko Mitra Lelap","Toko Nusa Tidur","Toko Bintang Kasur","Toko Cahaya Mulia","Toko Permata Sleep"],"kategori":["Kasur","Bantal"],"sales":[[0,1,"Bantal",9450000,17],[0,1,"Kasur",197200000,40],[0,2,"Bantal",10200000,20],[0,2,"Kasur",202200000,44],[0,3,"Bantal",13950000,27],[0,3,"Kasur",215800000,47],[0,4,"Bantal",11750000,23],[0,4,"Kasur",220000000,51],[0,5,"Bantal",15000000,28],[0,5,"Kasur",219500000,50],[0,6,"Bantal",23100000,42],[0,6,"Kasur",224500000,52],[0,7,"Bantal",14800000,28],[0,7,"Kasur",239300000,51],[0,8,"Bantal",14050000,25],[0,8,"Kasur",237500000,55],[0,9,"Bantal",15200000,28],[0,9,"Kasur",243100000,55],[1,1,"Bantal",7500000,14],[1,1,"Kasur",150200000,35],[1,2,"Bantal",9000000,16],[1,2,"Kasur",153200000,35],[1,3,"Bantal",9250000,17],[1,3,"Kasur",166600000,39],[1,4,"Bantal",10350000,19],[1,4,"Kasur",166200000,39],[1,5,"Bantal",8800000,16],[1,5,"Kasur",166500000,33],[1,6,"Bantal",8650000,17],[1,6,"Kasur",172100000,35],[1,7,"Bantal",10150000,19],[1,7,"Kasur",183800000,39],[1,8,"Bantal",11100000,22],[1,8,"Kasur",177600000,41],[1,9,"Bantal",17350000,31],[1,9,"Kasur",188300000,47],[2,1,"Bantal",13750000,27],[2,1,"Kasur",174300000,36],[2,2,"Bantal",16550000,31],[2,2,"Kasur",180700000,45],[2,3,"Bantal",10150000,19],[2,3,"Kasur",181000000,38],[2,4,"Bantal",21700000,42],[2,4,"Kasur",183500000,45],[2,5,"Bantal",7100000,14],[2,5,"Kasur",201400000,47],[2,6,"Bantal",15900000,30],[2,6,"Kasur",191100000,49],[2,7,"Bantal",13400000,24],[2,7,"Kasur",212000000,52],[2,8,"Bantal",15000000,28],[2,8,"Kasur",209100000,44],[2,9,"Bantal",17200000,32],[2,9,"Kasur",223600000,49],[3,1,"Bantal",7500000,14],[3,1,"Kasur",134600000,30],[3,2,"Bantal",12400000,24],[3,2,"Kasur",130500000,29],[3,3,"Bantal",3350000,7],[3,3,"Kasur",143900000,33],[3,4,"Bantal",3100000,6],[3,4,"Kasur",146900000,31],[3,5,"Bantal",6200000,12],[3,5,"Kasur",151300000,38],[3,6,"Bantal",16100000,30],[3,6,"Kasur",145700000,36],[3,7,"Bantal",9950000,19],[3,7,"Kasur",157200000,32],[3,8,"Bantal",10900000,22],[3,8,"Kasur",154900000,34],[3,9,"Bantal",12500000,22],[3,9,"Kasur",163000000,41],[4,1,"Bantal",7100000,14],[4,1,"Kasur",150200000,36],[4,2,"Bantal",13100000,26],[4,2,"Kasur",147500000,31],[4,3,"Bantal",9800000,20],[4,3,"Kasur",152800000,38],[4,4,"Bantal",7500000,14],[4,4,"Kasur",162200000,34],[4,5,"Bantal",14950000,27],[4,5,"Kasur",154900000,35],[4,6,"Bantal",7800000,16],[4,6,"Kasur",170900000,39],[4,7,"Bantal",9700000,18],[4,7,"Kasur",164600000,35],[4,8,"Bantal",14200000,28],[4,8,"Kasur",168700000,37],[4,9,"Bantal",6850000,13],[4,9,"Kasur",178100000,44],[5,1,"Bantal",9650000,17],[5,1,"Kasur",92200000,18],[5,2,"Bantal",3950000,7],[5,2,"Kasur",106800000,28],[5,3,"Bantal",5750000,11],[5,3,"Kasur",105600000,21],[5,4,"Bantal",11100000,22],[5,4,"Kasur",95700000,21],[5,5,"Bantal",9450000,17],[5,5,"Kasur",106900000,22],[5,6,"Bantal",7000000,12],[5,6,"Kasur",105000000,24],[5,7,"Bantal",5950000,11],[5,7,"Kasur",109300000,23],[5,8,"Bantal",4150000,7],[5,8,"Kasur",125500000,27],[5,9,"Bantal",10100000,18],[5,9,"Kasur",118000000,28],[6,1,"Bantal",9800000,20],[6,1,"Kasur",136700000,28],[6,2,"Bantal",10450000,21],[6,2,"Kasur",139800000,32],[6,3,"Bantal",9500000,18],[6,3,"Kasur",150200000,37],[6,4,"Bantal",12150000,23],[6,4,"Kasur",146700000,31],[6,5,"Bantal",7350000,15],[6,5,"Kasur",154500000,37],[6,6,"Bantal",6200000,12],[6,6,"Kasur",161400000,35],[6,7,"Bantal",13700000,26],[6,7,"Kasur",158000000,39],[6,8,"Bantal",12200000,24],[6,8,"Kasur",169800000,37],[6,9,"Bantal",13150000,27],[6,9,"Kasur",171000000,42],[7,1,"Bantal",8400000,16],[7,1,"Kasur",88600000,21],[7,2,"Bantal",5550000,11],[7,2,"Kasur",94200000,21],[7,3,"Bantal",8150000,15],[7,3,"Kasur",98100000,24],[7,4,"Bantal",2450000,5],[7,4,"Kasur",105600000,20],[7,5,"Bantal",5300000,10],[7,5,"Kasur",104800000,25],[7,6,"Bantal",7200000,12],[7,6,"Kasur",109100000,24],[7,7,"Bantal",4200000,8],[7,7,"Kasur",116900000,27],[7,8,"Bantal",7100000,14],[7,8,"Kasur",111300000,27],[7,9,"Bantal",5800000,12],[7,9,"Kasur",115200000,29]],"target":[[190000000,195700000,201400000,207100000,212800000,218499999,224200000,229900000,235600000],[150000000,154500000,159000000,163500000,168000000,172500000,177000000,181500000,186000000],[170000000,175100000,180200000,185300000,190400000,195499999,200600000,205700000,210800000],[130000000,133900000,137800000,141700000,145600000,149500000,153400000,157300000,161200000],[140000000,144200000,148400000,152600000,156800000,161000000,165200000,169400000,173600000],[160000000,164800000,169600000,174400000,179200000,184000000,188800000,193600000,198400000],[120000000,123600000,127200000,130800000,134400000,138000000,141600000,145200000,148800000],[110000000,113300000,116600000,119900000,123200000,126499999,129800000,133100000,136400000]]};
+const BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep"];
+const state = { toko: -1, kat: "" };
+const $ = id => document.getElementById(id);
+const short = t => t.replace(/^Toko /, "");
+
+function rp(v) {
+  const a = Math.abs(v), s = v < 0 ? "-" : "";
+  if (a >= 1e9) return s + "Rp " + (a / 1e9).toFixed(2).replace(".", ",") + " M";
+  if (a >= 1e6) return s + "Rp " + Math.round(a / 1e6).toLocaleString("id-ID") + " jt";
+  return s + "Rp " + Math.round(a).toLocaleString("id-ID");
+}
+function axisLabel(v) {
+  if (v === 0) return "0";
+  if (v >= 1e9) return (v / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " M";
+  return Math.round(v / 1e6) + " jt";
+}
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+
+function sum({ toko = -1, kat = "", month = 0 } = {}) {
+  let om = 0, un = 0;
+  for (const [t, m, k, o, u] of DATA.sales) {
+    if (toko >= 0 && t !== toko) continue;
+    if (kat && k !== kat) continue;
+    if (month && m !== month) continue;
+    om += o; un += u;
+  }
+  return { om, un };
+}
+function target({ toko = -1, month = 0 } = {}) {
+  let s = 0;
+  DATA.target.forEach((arr, t) => {
+    if (toko >= 0 && t !== toko) return;
+    arr.forEach((v, i) => { if (!month || month === i + 1) s += v; });
+  });
+  return s;
+}
+function niceMax(v) {
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  for (const m of [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p;
+  return 10 * p;
+}
+
+function render() {
+  const { toko, kat } = state;
+  const showTarget = !kat;
+  const tot = sum({ toko, kat });
+  const tgt = target({ toko });
+  const all = sum({ toko });
+
+  // Summary sentence
+  const ach = DATA.tokos.map((_, i) => ({ i, p: sum({ toko: i }).om / target({ toko: i }) }));
+  const above = ach.filter(a => a.p >= 1).length;
+  const low = ach.reduce((a, b) => (b.p < a.p ? b : a));
+  const totAll = sum().om, tgtAll = target();
+  $("summary").innerHTML = `Secara total, omzet Jan–Sep mencapai <b>${pct(totAll, tgtAll)}%</b> dari target. <b>${above}</b> dari <b>${DATA.tokos.length}</b> toko di atas target; pencapaian terendah ${DATA.tokos[low.i]} (<b>${Math.round(low.p * 100)}%</b>).`;
+
+  // KPIs
+  let kpis;
+  if (showTarget) {
+    const months = BULAN.map((_, i) => sum({ toko, month: i + 1 }).om >= target({ toko, month: i + 1 })).filter(Boolean).length;
+    const diff = tot.om - tgt;
+    kpis = [
+      ["Omzet Jan–Sep", rp(tot.om), `<span class="${diff >= 0 ? "good" : "bad"}">${diff >= 0 ? "+" : ""}${rp(diff)}</span> vs target`],
+      ["Target Jan–Sep", rp(tgt), "Jumlah target bulanan"],
+      ["Pencapaian target", `<span class="${tot.om >= tgt ? "good" : "bad"}">${pct(tot.om, tgt)}%</span>`, "Omzet ÷ target, Jan–Sep"],
+      ["Bulan capai target", `${months} / 9`, "Bulan dengan omzet ≥ target"],
+    ];
+  } else {
+    kpis = [
+      [`Omzet ${kat}`, rp(tot.om), toko >= 0 ? DATA.tokos[toko] : "Semua toko"],
+      ["Porsi omzet", `${pct(tot.om, all.om)}%`, `dari total omzet ${toko >= 0 ? "toko ini" : "semua toko"}`],
+      ["Unit terjual", tot.un.toLocaleString("id-ID"), `unit ${kat.toLowerCase()}, Jan–Sep`],
+      ["Rata-rata per unit", rp(tot.om / tot.un), "Omzet ÷ unit"],
+    ];
+  }
+  $("kpis").innerHTML = kpis.map(([l, v, n]) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="n">${n}</div></div>`).join("");
+
+  // Monthly chart
+  const scope = toko >= 0 ? DATA.tokos[toko] : "Semua toko";
+  $("chartTitle").textContent = `${showTarget ? "Omzet vs target" : "Omzet " + kat} per bulan — ${scope}`;
+  $("legend").innerHTML = showTarget
+    ? `<span><i style="background:var(--blue)"></i>Omzet (capai target)</span><span><i style="background:var(--red)"></i>Omzet (di bawah target)</span><span><i class="dash"></i>Target</span>`
+    : `<span><i style="background:var(--blue)"></i>Omzet ${kat}</span>`;
+  const mv = BULAN.map((_, i) => ({ om: sum({ toko, kat, month: i + 1 }).om, tg: target({ toko, month: i + 1 }) }));
+  const W = 900, H = 300, L = 58, R = 12, T = 24, B = 30;
+  const max = niceMax(Math.max(...mv.map(d => Math.max(d.om, showTarget ? d.tg : 0))) * 1.08);
+  const y = v => T + (H - T - B) * (1 - v / max);
+  const slot = (W - L - R) / 9, bw = slot * 0.58;
+  let s = "";
+  for (let k = 0; k <= 4; k++) {
+    const v = max * k / 4;
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#ecebe7"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#8a8984">${axisLabel(v)}</text>`;
+  }
+  const pts = [];
+  mv.forEach((d, i) => {
+    const cx = L + slot * i + slot / 2, ok = !showTarget || d.om >= d.tg;
+    s += `<rect class="bar" x="${cx - bw / 2}" y="${y(d.om)}" width="${bw}" height="${y(0) - y(d.om)}" rx="3" fill="${ok ? "#3b7bdb" : "#d64545"}"><title>${BULAN[i]}: ${rp(d.om)}${showTarget ? " · target " + rp(d.tg) : ""}</title></rect>`;
+    s += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#8a8984">${BULAN[i]}</text>`;
+    if (showTarget) {
+      pts.push(`${cx},${y(d.tg)}`);
+      s += `<text x="${cx}" y="${Math.min(y(d.om), y(d.tg)) - 8}" text-anchor="middle" font-size="11" fill="#6b6a66">${pct(d.om, d.tg)}%</text>`;
+    } else {
+      s += `<text x="${cx}" y="${y(d.om) - 7}" text-anchor="middle" font-size="11" fill="#6b6a66">${axisLabel(d.om)}</text>`;
+    }
+  });
+  if (showTarget) {
+    s += `<polyline points="${pts.join(" ")}" fill="none" stroke="#1f1e1c" stroke-width="2" stroke-dasharray="6 5"/>`;
+    pts.forEach(p => { const [x, yy] = p.split(","); s += `<circle cx="${x}" cy="${yy}" r="3.2" fill="#1f1e1c"/>`; });
+  }
+  $("monthChart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik omzet per bulan">${s}</svg>`;
+
+  // Per-toko chart
+  const rows = DATA.tokos.map((name, i) => {
+    const o = sum({ toko: i, kat }), t = target({ toko: i });
+    return { i, name, om: o.om, un: o.un, tg: t, p: showTarget ? o.om / t : o.om };
+  });
+  $("tokoTitle").textContent = showTarget ? "Pencapaian target per toko" : `Omzet ${kat} per toko`;
+  const W2 = 440, rowH = 30, H2 = rows.length * rowH + 10, L2 = 104, R2 = 52;
+  const max2 = showTarget ? Math.max(1.3, ...rows.map(r => r.p)) : Math.max(...rows.map(r => r.p));
+  const x2 = v => L2 + (W2 - L2 - R2) * v / max2;
+  let s2 = "";
+  rows.forEach((r, k) => {
+    const yy = 6 + k * rowH, dim = toko >= 0 && toko !== r.i;
+    const col = !showTarget || r.p >= 1 ? "#3b7bdb" : "#d64545";
+    s2 += `<g class="bar" data-toko="${r.i}" opacity="${dim ? 0.35 : 1}"><rect x="0" y="${yy}" width="${W2}" height="${rowH}" fill="transparent"/>`;
+    s2 += `<text x="${L2 - 8}" y="${yy + 19}" text-anchor="end" font-size="12" fill="#1f1e1c">${short(r.name)}</text>`;
+    s2 += `<rect x="${L2}" y="${yy + 6}" width="${Math.max(2, x2(r.p) - L2)}" height="${rowH - 12}" rx="3" fill="${col}"/>`;
+    s2 += `<text x="${x2(r.p) + 6}" y="${yy + 19}" font-size="11.5" fill="#6b6a66">${showTarget ? Math.round(r.p * 100) + "%" : axisLabel(r.om)}</text></g>`;
+  });
+  if (showTarget) s2 += `<line x1="${x2(1)}" x2="${x2(1)}" y1="2" y2="${H2 - 2}" stroke="#1f1e1c" stroke-dasharray="4 4"/><text x="${x2(1) + 4}" y="${H2}" font-size="10" fill="#8a8984">target</text>`;
+  $("tokoChart").innerHTML = `<svg viewBox="0 0 ${W2} ${H2 + 6}" role="img" aria-label="Grafik per toko">${s2}</svg>`;
+  $("tokoChart").querySelectorAll("[data-toko]").forEach(g => g.addEventListener("click", () => pickToko(+g.dataset.toko)));
+
+  // Table
+  $("thead").innerHTML = showTarget
+    ? "<tr><th>Toko</th><th>Omzet</th><th>Target</th><th>Capai</th></tr>"
+    : "<tr><th>Toko</th><th>Omzet</th><th>Unit</th></tr>";
+  $("tbody").innerHTML = rows.map(r => `<tr data-toko="${r.i}" class="${toko === r.i ? "sel" : ""}"><td>${short(r.name)}</td><td>${rp(r.om)}</td>${showTarget
+    ? `<td>${rp(r.tg)}</td><td><span class="pill ${r.p >= 1 ? "ok" : "no"}">${Math.round(r.p * 100)}%</span></td>`
+    : `<td>${r.un.toLocaleString("id-ID")}</td>`}</tr>`).join("");
+  $("tbody").querySelectorAll("tr").forEach(tr => tr.addEventListener("click", () => pickToko(+tr.dataset.toko)));
+}
+
+function pickToko(i) {
+  state.toko = state.toko === i ? -1 : i;
+  $("fToko").value = state.toko;
+  render();
+}
+
+$("fToko").innerHTML = `<option value="-1">Semua toko</option>` + DATA.tokos.map((t, i) => `<option value="${i}">${t}</option>`).join("");
+$("fKat").innerHTML = `<option value="">Semua kategori</option>` + DATA.kategori.map(k => `<option>${k}</option>`).join("");
+$("fToko").addEventListener("change", e => { state.toko = +e.target.value; render(); });
+$("fKat").addEventListener("change", e => { state.kat = e.target.value; render(); });
+$("reset").addEventListener("click", () => { state.toko = -1; state.kat = ""; $("fToko").value = -1; $("fKat").value = ""; render(); });
+render();
+</script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 ---
 title: Membuat Artifact
 stage: 4
-version: 0.4 (langkah-langkah ditulis: data penjualan toko mentah jadi dashboard; galeri 7 contoh Artifact; bagian Coba ini per departemen)
-tanggal: 2026-12-06
+version: 0.5 (dashboard contoh bisa dicoba langsung; screenshot di setiap langkah)
+tanggal: 2026-12-08
 ---
 
 <p class="guide-hook">Jawaban Claude yang bagus sering tenggelam di antara puluhan pesan chat, lalu harus disalin manual ke dokumen lain. Untuk dashboard, kalkulator, atau tracker yang dipakai setiap hari, cara itu lama-lama merepotkan. Artifact menyimpan hasil kerja di panel tersendiri yang rapi, bisa diklik, dan bisa dibagikan ke tim.</p>
@@ -10,6 +10,11 @@ tanggal: 2026-12-06
 ## Apa itu Artifact
 
 **Artifact** adalah hasil kerja yang dibuat Claude di panel terpisah, di samping chat. Bentuknya bisa dashboard dengan grafik, kalkulator, tabel interaktif, checklist, atau halaman sederhana. Artifact dipakai untuk sesuatu yang ingin dipakai ulang atau dibagikan, bukan sekadar dibaca sekali.
+
+<figure class="guide-figure guide-figure--illustration">
+  <img src="assets/img/artifact/ilustrasi-artifact.webp" alt="Ilustrasi: karyawan meminta 'Buat checklist onboarding sebagai Artifact.' Di layar, Claude menampilkan checklist onboarding interaktif (Siapkan laptop, Aktifkan email, Jadwalkan orientasi) dengan tombol Bagikan." loading="lazy">
+  <figcaption class="guide-figure-caption">Satu kalimat permintaan, dan hasilnya berupa alat yang bisa diklik dan dibagikan, bukan sekadar teks di chat.</figcaption>
+</figure>
 
 <div class="concept-grid">
   <div class="concept-card concept-card--blue">
@@ -35,16 +40,48 @@ Titik awal yang paling berguna adalah file yang sudah ada: misalnya ekspor penju
   <span class="hl-pink">Buat sebagai Artifact, dengan filter per toko.</span>
 </div>
 
-Hasilnya mirip contoh pertama di galeri di bawah: dashboard yang bisa diklik, langsung dari data mentah, tanpa rumus atau pivot table.
+Di bawah ini adalah Artifact hasil prompt tersebut, ditambah satu revisi singkat (lihat langkah 4). Coba langsung: ganti filter **Toko** atau **Kategori**, klik batang grafik atau baris tabel. Semua ini dibuat dari data mentah, tanpa rumus atau pivot table.
+
+<div class="artifact-embed">
+  <div class="artifact-embed-bar">
+    <span class="artifact-embed-title">Dashboard Penjualan Toko 2026 <em>· data contoh</em></span>
+    <span class="artifact-embed-links">
+      <a href="demo/dashboard-penjualan-toko.html" target="_blank" rel="noopener">Layar penuh ↗</a>
+      <a href="https://claude.ai/artifact/27FFK3YWX5mjmZgQW8oDr9" target="_blank" rel="noopener">Buka di Claude ↗</a>
+    </span>
+  </div>
+  <iframe src="demo/dashboard-penjualan-toko.html" title="Contoh Artifact interaktif: Dashboard Penjualan Toko 2026" loading="lazy"></iframe>
+</div>
+<p class="artifact-embed-note">Ini salinan interaktif dari Artifact hasil demo. Tombol "Buka di Claude" membuka Artifact aslinya dan hanya bisa dipakai dengan akun Claude Massindo.</p>
 
 ## Langkah-langkah
 
-1. Buka chat baru di claude.ai, klik **+**, lalu upload file penjualan (Excel atau CSV).
-2. Tulis prompt seperti contoh di atas. Sebut dengan jelas bahwa hasilnya diminta **sebagai Artifact**, lalu jelaskan isi dan tampilan yang diinginkan.
-3. Artifact muncul di panel sebelah kanan chat. Coba klik filternya dan periksa angkanya terhadap file asli.
-4. Revisi lewat chat dengan kalimat pendek, misalnya: "tambahkan filter kategori produk" atau "tampilkan toko yang di bawah target dengan warna merah". Claude mengubah Artifact yang sama.
-5. Kalau sudah pas, klik **Share** (di chat tombolnya bernama **Share & copy link**), pilih **Anyone at [nama organisasi]**, lalu salin link-nya untuk dikirim ke tim.
-6. Semua Artifact tersimpan di menu **Artifacts** di sidebar (claude.ai/artifacts), jadi bisa dibuka lagi kapan saja.
+<ol class="step-list">
+  <li>
+    Buka chat baru di claude.ai, klik <strong>+</strong> (1), lalu upload file penjualan dalam format Excel atau CSV (2).
+    <figure class="guide-figure step-figure"><img src="assets/img/artifact/langkah-upload.webp" alt="Kotak chat dengan tombol + (1) dan file penjualan_toko_2026.xlsx yang sudah terlampir (2), dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>
+    Tulis prompt seperti contoh di atas (1). Sebut dengan jelas bahwa hasilnya diminta <strong>sebagai Artifact</strong>, lalu jelaskan isi dan tampilan yang diinginkan. Kirim (2).
+    <figure class="guide-figure step-figure"><img src="assets/img/artifact/langkah-prompt.webp" alt="Prompt dashboard penjualan sudah diketik di kotak chat (1) dan tombol kirim (2), dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>
+    Artifact muncul di panel sebelah kanan chat (1). Coba klik filternya (2) dan cocokkan beberapa angka dengan file asli.
+    <figure class="guide-figure step-figure"><img src="assets/img/artifact/langkah-panel.webp" alt="Chat di kiri, Artifact Dashboard Penjualan Toko 2026 di panel kanan (1) dengan filter Toko (2), dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>
+    Revisi lewat chat dengan kalimat pendek, misalnya "tambahkan filter kategori produk" (1). Claude mengubah Artifact yang sama, dan filter barunya langsung muncul (2).
+    <figure class="guide-figure step-figure"><img src="assets/img/artifact/langkah-revisi.webp" alt="Pesan revisi tambahkan filter kategori produk (1) dan filter Kategori baru di dashboard (2), dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>
+    Kalau sudah pas, klik <strong>Share</strong> (1). Di bagian <strong>General access</strong>, pilih <strong>Anyone at Massindo</strong> (2), lalu salin link-nya untuk dikirim ke tim.
+    <figure class="guide-figure step-figure"><img src="assets/img/artifact/langkah-share.webp" alt="Jendela Share this artifact: tombol Share (1) dan pilihan Anyone at Massindo (2) dilingkari merah. Nama dan email pemilik diburamkan." loading="lazy"></figure>
+  </li>
+  <li>
+    Semua Artifact tersimpan di menu <strong>Artifacts</strong> di sidebar (1), jadi bisa dibuka lagi kapan saja (2).
+    <figure class="guide-figure step-figure"><img src="assets/img/artifact/langkah-menu-artifacts.webp" alt="Menu Artifacts di sidebar (1) dan kartu Dashboard Penjualan Toko 2026 (2) dilingkari merah. Chat dan Artifact lain diburamkan." loading="lazy"></figure>
+  </li>
+</ol>
 
 **Cara lain:**
 - **Lewat template.** Klik tombol **Output** di kotak chat, lalu pilih jenis hasil (misalnya dokumen, slide, atau data). Cocok kalau belum tahu harus menulis prompt seperti apa.

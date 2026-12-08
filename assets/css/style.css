@@ -1506,3 +1506,229 @@ footer {
 .ba-side a { display: block; cursor: zoom-in; }
 .before-after + .compare-caption { margin-top: -14px; margin-bottom: 20px; font-size: 0.82rem; }
 .decision-hint { display: block; font-size: 0.82rem; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
+
+/* ---------- Feedback v4 components (8 Dec 2026) ---------- */
+
+/* Benefits in a 2x2 grid (Skill) instead of a 3+1 wrap. */
+.capability-grid--2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 640px) { .capability-grid--2 { grid-template-columns: 1fr; } }
+
+/* Connector logos above each connector card's title (Konektor). */
+.connector-logos { display: flex; gap: 8px; margin-bottom: 12px; }
+.connector-logos img { width: 30px; height: 30px; object-fit: contain; display: block; }
+
+/* Live, interactive copy of a demo Artifact, framed like Claude's artifact panel. */
+.artifact-embed {
+  margin: 20px 0 8px; border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden;
+  background: var(--white); box-shadow: 0 6px 24px rgba(15,20,25,0.07);
+}
+.artifact-embed-bar {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center;
+  padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg);
+}
+.artifact-embed-title { font-weight: 600; font-size: 0.92rem; }
+.artifact-embed-title em { font-style: normal; font-weight: 400; color: var(--navy-soft); }
+.artifact-embed-links { display: flex; gap: 14px; font-size: 0.85rem; }
+.artifact-embed-links a { color: var(--navy); font-weight: 500; }
+.artifact-embed iframe { display: block; width: 100%; height: 760px; border: 0; }
+@media (max-width: 640px) { .artifact-embed iframe { height: 640px; } }
+.artifact-embed-note { font-size: 0.85rem; color: var(--navy-soft); margin: 0 2px 20px; }
+
+/* Analogy table: training a new staff member  ->  making a Skill. */
+.sop-map {
+  margin: 20px 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--white);
+}
+.sop-map-head, .sop-map-row { display: grid; grid-template-columns: 1fr 44px 1fr; }
+.sop-map-head { background: var(--navy-deep); color: var(--white); }
+.sop-map-side {
+  display: flex; align-items: center; gap: 10px; padding: 14px 18px;
+  font-family: "JetBrains Mono", monospace; font-size: 0.74rem; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.sop-map-icon {
+  flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+  background: rgba(255,255,255,0.12);
+}
+.sop-map-side--claude .sop-map-icon { background: var(--c-yellow); color: var(--c-yellow-ink); }
+.sop-map-icon svg { width: 18px; height: 18px; }
+.sop-map-row > div { padding: 14px 18px; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; border-top: 1px solid var(--line); }
+.sop-map-row > div:last-child { background: #FBF8EE; }
+.sop-map-row strong { display: block; color: var(--ink); font-size: 0.96rem; margin-bottom: 2px; }
+.sop-map-arrow {
+  display: grid; place-items: center; border-top: 1px solid var(--line);
+  color: var(--navy-soft); font-size: 1.1rem; background: linear-gradient(90deg, var(--white), #FBF8EE);
+}
+@media (max-width: 640px) {
+  .sop-map-head, .sop-map-row { grid-template-columns: 1fr; }
+  .sop-map-head .sop-map-gap { display: none; }
+  .sop-map-head .sop-map-side + .sop-map-gap + .sop-map-side { border-top: 1px solid rgba(255,255,255,0.12); }
+  .sop-map-arrow { border-top: none; padding: 2px 0; background: #FBF8EE; font-size: 0; }
+  .sop-map-arrow::before { content: "↓"; font-size: 1.05rem; }
+  .sop-map-row > div:last-child { border-top: none; }
+}
+
+/* "Gets better with use": three rising bars, in order. */
+.skill-growth { margin: 22px 0; padding: 20px; background: var(--bg-soft); border-radius: 18px; }
+.skill-growth-label {
+  display: block; font-family: "JetBrains Mono", monospace; font-size: 0.74rem; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--navy); margin-bottom: 14px;
+}
+.skill-growth-steps { display: grid; grid-template-columns: 1fr 28px 1fr 28px 1fr; align-items: end; }
+.growth-step { display: flex; flex-direction: column; }
+.growth-bar {
+  border-radius: 12px 12px 4px 4px; background: var(--navy); color: var(--white);
+  display: flex; align-items: flex-start; padding: 10px 12px; margin-bottom: 12px;
+}
+.growth-step:nth-child(1) .growth-bar { height: 52px; background: #8A9AB5; }
+.growth-step:nth-child(3) .growth-bar { height: 88px; background: #5B6E8F; }
+.growth-step:nth-child(5) .growth-bar { height: 128px; background: var(--navy-deep); }
+.growth-bar span { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.04em; }
+.growth-step strong { font-size: 0.98rem; }
+.growth-step p { margin: 4px 0 0; font-size: 0.86rem; color: var(--ink-soft); line-height: 1.5; min-height: 4.5em; }
+.growth-arrow { align-self: center; text-align: center; color: var(--navy-soft); font-size: 1.1rem; margin-bottom: 60px; }
+@media (max-width: 640px) {
+  .skill-growth-steps { grid-template-columns: 1fr; gap: 6px; }
+  .growth-arrow { margin: 0; transform: rotate(90deg); }
+  .growth-step p { min-height: 0; }
+}
+
+/* Slash-command shortcut for a Skill: a small mock of the chat box. */
+.slash-demo {
+  margin: 14px 0 6px; padding: 16px 18px; border-radius: 14px;
+  background: var(--c-blue); color: var(--c-blue-ink);
+}
+.slash-demo-label {
+  display: block; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; letter-spacing: 0.04em;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.slash-demo p { margin: 0 0 12px; font-size: 0.93rem; color: var(--ink); }
+.slash-demo kbd {
+  font-family: "JetBrains Mono", monospace; font-size: 0.85rem; padding: 1px 7px; border-radius: 6px;
+  background: var(--white); border: 1px solid var(--line-strong); box-shadow: 0 1px 0 var(--line-strong);
+}
+.slash-mock { max-width: 560px; }
+.slash-menu {
+  background: var(--white); border: 1px solid var(--line-strong); border-radius: 12px; padding: 6px; margin-bottom: 6px;
+  box-shadow: 0 6px 18px rgba(15,20,25,0.08);
+}
+.slash-item { background: var(--bg-soft); border-radius: 8px; padding: 8px 10px; font-size: 0.86rem; color: var(--ink); }
+.slash-item b { display: block; font-family: "JetBrains Mono", monospace; font-size: 0.84rem; font-weight: 600; }
+.slash-item span { color: var(--ink-soft); font-size: 0.8rem; }
+.slash-input {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  background: var(--white); border: 1px solid var(--line-strong); border-radius: 14px; padding: 12px 14px;
+}
+.slash-file {
+  font-size: 0.78rem; padding: 4px 9px; border-radius: 8px; border: 1px solid var(--line-strong); color: var(--ink-soft);
+}
+.slash-typed { font-family: "JetBrains Mono", monospace; font-size: 0.88rem; color: var(--ink); }
+.slash-caret {
+  display: inline-block; width: 2px; height: 1.05em; background: var(--ink); margin-left: 2px; vertical-align: -2px;
+  animation: slash-blink 1s steps(1) infinite;
+}
+@keyframes slash-blink { 50% { opacity: 0; } }
+
+/* ---------- Orientasi (8 Dec 2026) ---------- */
+
+/* Four roles: 2 per row, illustration under the text. The accent color
+   matches each role's .role-tag in the department cards further down. */
+.role-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 20px 0 16px; }
+@media (max-width: 720px) { .role-grid { grid-template-columns: 1fr; } }
+.role-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--white); border: 1px solid var(--line); border-radius: 18px;
+  border-top: 4px solid var(--role, var(--navy)); padding: 18px 20px 0;
+  transition: transform .2s, box-shadow .2s;
+}
+.role-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(15,20,25,0.08); }
+.role-card--penulis { --role: #6F8BC9; --role-soft: var(--c-blue); --role-ink: var(--c-blue-ink); }
+.role-card--brainstorming { --role: #C9A845; --role-soft: var(--c-yellow); --role-ink: var(--c-yellow-ink); }
+.role-card--analis { --role: #6EA26A; --role-soft: var(--c-green); --role-ink: var(--c-green-ink); }
+.role-card--riset { --role: #D08A76; --role-soft: var(--c-pink); --role-ink: var(--c-pink-ink); }
+.role-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.role-card-head .icon-tile { flex: none; width: 40px; height: 40px; border-radius: 11px; margin: 0; }
+.role-card-head .icon-tile svg { width: 22px; height: 22px; }
+.role-card-head strong { font-size: 1.08rem; color: var(--ink); }
+.guide-body .role-card-desc { margin: 0 0 12px; font-size: 0.93rem; color: var(--ink-soft); line-height: 1.55; }
+.guide-body .role-card-ask {
+  margin: 0 0 16px; padding: 10px 14px; border-radius: 12px;
+  background: var(--role-soft); color: var(--role-ink); font-size: 0.92rem; font-weight: 500;
+}
+.role-card-ask span {
+  display: block; font-family: "JetBrains Mono", monospace; font-size: 0.66rem; font-weight: 400;
+  letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.8; margin-bottom: 3px;
+}
+.role-card img {
+  display: block; margin: auto -20px 0; width: calc(100% + 40px); max-width: none; height: auto;
+  border-top: 1px solid var(--line);
+}
+
+/* Workday before/after: two stacked bars. Pink = repetitive work,
+   navy = thinking work, striped yellow = the part Claude now handles. */
+.time-shift { margin: 18px 0 22px; padding: 20px 22px; background: var(--bg-soft); border-radius: 18px; }
+.time-shift-label {
+  display: block; font-family: "JetBrains Mono", monospace; font-size: 0.74rem; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--navy); margin-bottom: 14px;
+}
+.time-shift-row { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: center; margin-bottom: 10px; }
+.time-shift-name { font-weight: 600; font-size: 0.92rem; color: var(--ink); white-space: nowrap; }
+.time-shift-bar { display: flex; gap: 4px; height: 52px; }
+.ts-seg {
+  display: flex; align-items: center; padding: 0 12px; border-radius: 10px; min-width: 0;
+  font-size: 0.8rem; line-height: 1.25; font-weight: 500; overflow: hidden;
+}
+.ts-seg--repeat { background: var(--c-pink); color: var(--c-pink-ink); }
+.ts-seg--claude {
+  background: repeating-linear-gradient(135deg, var(--c-yellow) 0 10px, #EADDB0 10px 20px);
+  color: var(--c-yellow-ink);
+}
+.ts-seg--think { background: var(--navy); color: var(--white); }
+.guide-body .time-shift-note { margin: 8px 0 0; font-size: 0.84rem; color: var(--navy-soft); }
+@media (max-width: 640px) {
+  .time-shift-row { grid-template-columns: 1fr; gap: 6px; }
+  .time-shift-bar { height: 60px; }
+  .ts-seg { font-size: 0.72rem; padding: 0 8px; }
+}
+
+.guide-body blockquote.pull-quote {
+  position: relative; margin: 26px 0; padding: 22px 26px 22px 64px; border: none; border-radius: 18px;
+  background: var(--navy-deep); color: var(--white);
+}
+.guide-body blockquote.pull-quote::before {
+  content: "“"; position: absolute; left: 20px; top: 2px;
+  font-family: Georgia, serif; font-size: 4rem; line-height: 1; color: var(--c-yellow);
+}
+.guide-body blockquote.pull-quote p { margin: 0; font-size: 1.12rem; font-weight: 600; line-height: 1.5; }
+
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0; }
+@media (max-width: 760px) { .why-grid { grid-template-columns: 1fr; } }
+.why-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.why-card .icon-tile { width: 42px; height: 42px; border-radius: 12px; margin: 0 0 12px; }
+.why-card strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+.guide-body .why-card p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); line-height: 1.55; }
+
+/* Learning journey: five stages, each a link to its first module. */
+.journey { position: relative; margin: 18px 0 24px; display: flex; flex-direction: column; gap: 10px; }
+.journey-stop:not(:last-child)::before {
+  content: ""; position: absolute; left: 21px; top: 44px; bottom: -10px; width: 2px; background: var(--navy);
+}
+.guide-body a.journey-stop {
+  position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start;
+  text-decoration: none; color: inherit;
+}
+.journey-num {
+  z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--white); border: 2px solid var(--navy); color: var(--navy); font-weight: 700;
+}
+.journey-stop:last-child .journey-num { background: var(--navy); color: var(--white); }
+.journey-body {
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.journey-stop:hover .journey-body { transform: translateX(4px); box-shadow: 0 10px 24px rgba(15,20,25,0.07); border-color: var(--line-strong); }
+.journey-level {
+  display: block; font-family: "JetBrains Mono", monospace; font-size: 0.68rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--navy-soft);
+}
+.journey-body strong { display: block; font-size: 1rem; margin: 2px 0; color: var(--ink); }
+.guide-body .journey-body p { margin: 0 0 6px; font-size: 0.9rem; color: var(--ink-soft); }
+.journey-link { font-size: 0.82rem; font-weight: 600; color: var(--navy); }
