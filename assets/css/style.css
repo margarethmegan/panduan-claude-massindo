@@ -2001,3 +2001,17 @@ html { scroll-behavior: smooth; }
 .effort-step--pick::before { border-color: var(--c-green-ink); background: var(--c-green-ink); box-shadow: 0 0 0 4px var(--c-green); }
 .effort-step em { font-style: normal; font-weight: 600; font-size: 0.7rem; background: var(--c-green); border-radius: 999px; padding: 1px 8px; }
 .effort-note { margin: 0; font-size: 0.86rem; color: var(--ink-soft); }
+
+/* Contoh hasil jawaban Claude (langkah Analisis) */
+.claude-result { margin: 12px 0 6px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 4px 18px rgba(15,20,25,0.05); font-size: 0.93rem; }
+.claude-result-label { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--navy-soft); margin-bottom: 8px; }
+.claude-result p { margin: 0 0 12px; }
+.claude-result .result-table { font-family: inherit; font-size: 0.82rem; }
+.claude-result .result-table td:not(:first-child), .claude-result .result-table th:not(:first-child) { text-align: right; }
+.claude-result .result-heading { font-weight: 700; margin: 16px 0 6px; }
+.claude-result ol, .claude-result ul { margin: 0 0 12px; padding-left: 1.3em; }
+.claude-result li { margin-bottom: 6px; }
+.result-more { margin: 4px 0 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.result-more summary { cursor: pointer; font-weight: 600; }
+.result-more ul { margin-top: 10px; }
+.result-assume { margin: 0; padding: 10px 12px; border-radius: 10px; background: #F6F4EE; font-size: 0.86rem; }

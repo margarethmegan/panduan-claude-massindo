@@ -13,13 +13,13 @@ tanggal: 2026-12-08
     <summary>Apakah isi chat dipakai untuk melatih AI?</summary>
     <div class="faq-answer">
       <p>Tidak, secara default. Massindo memakai paket bisnis (Claude Team), dan menurut kebijakan resmi Anthropic, isi chat di paket bisnis tidak dipakai untuk melatih model.</p>
-      <p>Pengecualiannya: chat yang diberi rating jempol atas atau bawah dikirim sebagai feedback, dan feedback itu boleh dipakai Anthropic. Kalau tidak ingin, cukup jangan beri rating.</p>
     </div>
   </details>
   <details class="faq-item" data-top>
     <summary>Bisakah rekan kerja atau atasan melihat chat saya?</summary>
     <div class="faq-answer">
       <p>Chat bersifat pribadi. Rekan hanya bisa melihat chat yang sengaja dibagikan (tombol <strong>Share</strong>), dan yang terlihat hanya isi chat sampai saat dibagikan. Chat di dalam Project bersama juga tetap pribadi.</p>
+      <p>Satu pengecualian: kalau akun dipakai bersama orang lain, orang itu bisa melihat semua chat di akun tersebut. Karena itu, jangan berbagi akun. Tiap orang sebaiknya memakai akunnya sendiri.</p>
     </div>
   </details>
   <details class="faq-item">
@@ -79,7 +79,7 @@ tanggal: 2026-12-08
   <details class="faq-item">
     <summary>Model mana yang harus dipilih? Apa arti "Medium" di kotak chat?</summary>
     <div class="faq-answer">
-      <p>Untuk pekerjaan sehari-hari, biarkan model dan pengaturan bawaan. "Medium" adalah tingkat <em>effort</em>: seberapa dalam Claude berpikir sebelum menjawab. Effort yang lebih tinggi lebih teliti, tapi lebih lambat dan lebih cepat menghabiskan batas pemakaian. Penjelasan setiap tombol ada di <a href="guide.html?g=mulai-akses-dan-tampilan">Mulai: Akses dan Tampilan</a>.</p>
+      <p>Kami selalu merekomendasikan <strong>Sonnet</strong> untuk sebagian besar tugas. Penjelasan perbedaan tiap model ada di modul <a href="guide.html?g=kebiasaan-terbaik">Kebiasaan Terbaik</a>. "Medium" adalah tingkat <em>effort</em>: seberapa dalam Claude berpikir sebelum menjawab. Effort yang lebih tinggi lebih teliti, tapi lebih lambat dan lebih cepat menghabiskan batas pemakaian. Penjelasan setiap tombol ada di <a href="guide.html?g=mulai-akses-dan-tampilan">Mulai: Akses dan Tampilan</a>.</p>
     </div>
   </details>
   <details class="faq-item">

@@ -1,8 +1,8 @@
 ---
 title: Upload, Rapikan, dan Analisis Data
 stage: 2
-version: 0.7 (data ditarik dari sistem; ikon per jenis file; ilustrasi "satu file, banyak hasil" menggantikan alur berpanah; screenshot langkah + perbandingan sebelum/sesudah)
-tanggal: 2026-12-07
+version: 0.8 (langkah Analisis: screenshot dua file + contoh hasil Claude; langkah Visualkan: screenshot prompt; data ditarik dari sistem; ikon per jenis file; ilustrasi "satu file, banyak hasil" menggantikan alur berpanah; screenshot langkah + perbandingan sebelum/sesudah)
+tanggal: 2026-12-08
 inti-untuk: Merapikan, menganalisis, dan memvisualkan file mentah
 inti-hasil: File Excel rapi, temuan utama, atau slide
 inti-butuh: File Excel, PDF, atau Word (pakai data contoh untuk latihan)
@@ -161,21 +161,96 @@ Dari file yang sama, tiga prompt pendek ini menghasilkan tiga hasil berbeda. Kol
 ### 2. Analisis
 
 <ol class="step-list">
-  <li>Buka chat baru, lalu upload file data mentah dan file targetnya.</li>
+  <li>Buka chat baru, lalu upload <strong>kedua</strong> file: data mentah dan file targetnya.</li>
   <li>
     Ketik prompt Analisis di atas, lalu kirim.
-    <figure class="guide-figure step-figure"><img src="assets/img/upload/langkah-analisis-prompt.webp" alt="File target_showroom_okt.xlsx terlampir dan prompt analisis yang sudah dikirim, dilingkari merah." loading="lazy"></figure>
+    <figure class="guide-figure step-figure"><img src="assets/img/upload/langkah-analisis-prompt.webp" alt="File penjualan_showroom_okt.xlsx dan target_showroom_okt.xlsx terlampir (1), dan prompt analisis yang sudah dikirim (2), dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>
+    Tunggu Claude selesai membersihkan data dan menghitung. Hasilnya berupa ringkasan angka, tabel per showroom, temuan utama, dan daftar angka janggal, seperti contoh di bawah.
   </li>
   <li>Ambil beberapa angka dari hasilnya, lalu cocokkan dengan file asli sebelum dibagikan.</li>
 </ol>
+
+**Contoh hasil dari Claude**
+
+<div class="claude-result">
+  <span class="claude-result-label">Jawaban Claude · data contoh</span>
+  <p><strong>Total pencapaian Oktober sekitar 92,8% dari target (Rp 21,93 M dari Rp 23,64 M).</strong> Hanya 4 dari 8 showroom yang mencapai target. Sebelum menghitung, Claude sudah merapikan data: 3 baris "test" dihapus dan 4 transaksi bernilai 10x lipat dikoreksi.</p>
+
+  <div class="raw-table-wrap">
+  <table class="raw-table result-table">
+    <thead><tr><th>Showroom</th><th>Target (jt)</th><th>Realisasi (jt)</th><th>%</th><th>Kalau duplikat dibuang</th></tr></thead>
+    <tbody>
+      <tr><td>Surabaya</td><td>2.795</td><td>3.116</td><td><b>111,5%</b></td><td>108,1%</td></tr>
+      <tr><td>Jakarta Barat</td><td>3.470</td><td>3.675</td><td><b>105,9%</b></td><td>102,7%</td></tr>
+      <tr><td>Makassar</td><td>2.145</td><td>2.234</td><td><b>104,1%</b></td><td>100,8%</td></tr>
+      <tr><td>Medan</td><td>2.280</td><td>2.256</td><td>98,9%</td><td>95,3%</td></tr>
+      <tr><td>Jakarta Selatan</td><td>3.670</td><td>3.405</td><td>92,8%</td><td>89,2%</td></tr>
+      <tr><td>Semarang</td><td>2.605</td><td>2.261</td><td>86,8%</td><td>82,2%</td></tr>
+      <tr><td>Bandung</td><td>3.620</td><td>2.833</td><td>78,3%</td><td>77,0%</td></tr>
+      <tr><td class="bad">Denpasar</td><td class="bad">3.055</td><td class="bad">2.149</td><td class="bad"><b>70,4%</b></td><td class="bad">69,1%</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="result-heading">5 temuan utama</p>
+  <ol>
+    <li><strong>Denpasar dan Bandung paling jauh dari target.</strong> Denpasar kurang ~Rp 906 jt dan Bandung ~Rp 787 jt. Transaksi Denpasar paling sedikit (478), padahal targetnya termasuk tinggi.</li>
+    <li><strong>Makassar lolos target karena satu hari saja.</strong> Tanggal 24 Okt tercatat Rp 414 jt dari 81 transaksi, sedangkan hari biasa hanya ~Rp 60 jt. Tanpa lonjakan itu, Makassar sekitar 88%.</li>
+    <li><strong>Data Medan hampir kosong tanggal 9–15 Okt.</strong> Seminggu hanya 6 transaksi. Kalau datanya memang hilang, Medan kemungkinan sudah lewat target.</li>
+    <li><strong>Ada sekitar 149 baris kembar (duplikat persis) senilai ~Rp 700 jt.</strong> Kalau semuanya salah input, 3 showroom turun beberapa poin. Jakarta Selatan paling banyak (29 baris).</li>
+    <li><strong>Pola harga dan diskon tiap showroom sehat dan seragam.</strong> Selisih pencapaian lebih karena <strong>volume transaksi</strong>, bukan harga atau produk.</li>
+  </ol>
+
+  <details class="result-more">
+    <summary>Lihat daftar angka janggal dan kemungkinan penyebabnya</summary>
+    <ul>
+      <li><strong>Nilai 10x lipat (kelebihan satu nol).</strong> Penyebab: salah ketik nol. Contoh: Medan 17/10, Queen Ortho Rp 65 jt (seharusnya 6,5 jt).</li>
+      <li><strong>Harga 50% dari normal.</strong> Penyebab: diskon khusus tanpa catatan, atau salah input. Contoh: Semarang 6/10, Queen Ortho Rp 3,25 jt.</li>
+      <li><strong>Baris "test" bernilai Rp 0</strong> (Bandung, Denpasar, Medan). Penyebab: uji coba sistem yang tidak dihapus.</li>
+      <li><strong>Qty negatif tapi nilai positif (6 baris), dan qty 0 tapi ada nilai (3 baris).</strong> Penyebab: retur dicatat tidak konsisten, atau salah ketik qty.</li>
+      <li><strong>Tanggal di luar Oktober.</strong> 30 Sep (2 baris), November (3 baris), dan tahun 2027 (2 baris).</li>
+      <li><strong>5 baris tanpa nama showroom (~Rp 29 jt)</strong> dan <strong>7 baris qty atau nilai kosong.</strong> Penyebab: kolom lupa diisi.</li>
+      <li><strong>Nama dan format tidak seragam.</strong> Satu showroom ditulis sampai 4 cara, ada 60-an variasi nama untuk 12 produk, 8 format tanggal, dan 6 format Rupiah.</li>
+    </ul>
+  </details>
+
+  <p class="result-assume"><strong>Asumsi Claude:</strong> "Bali" dianggap Denpasar. Harga list = harga tertinggi tiap produk. Duplikat <strong>tidak</strong> dibuang dari angka utama, karena bisa saja memang ada 2 penjualan yang sama di hari yang sama.</p>
+</div>
+<p class="compare-caption">Perhatikan bagian "Asumsi". Claude menjelaskan apa yang ia putuskan sendiri, jadi mudah dikoreksi kalau ternyata tidak sesuai.</p>
 
 ### 3. Visualkan
 
 <ol class="step-list">
   <li>Buka chat baru, lalu upload file data mentah dan file targetnya.</li>
-  <li>Ketik prompt Visualkan di atas, lalu kirim.</li>
+  <li>
+    Ketik prompt Visualkan di atas, lalu kirim.
+    <figure class="guide-figure step-figure"><img src="assets/img/upload/langkah-visualkan-prompt.webp" alt="File penjualan_showroom_okt.xlsx dan target_showroom_okt.xlsx terlampir (1), dan prompt visualkan yang sudah dikirim (2), dilingkari merah." loading="lazy"></figure>
+  </li>
   <li>Download file PowerPoint-nya, cek angka di grafik dengan file asli, lalu rapikan judul slide kalau perlu.</li>
 </ol>
+
+**Contoh hasil dari Claude.** Geser untuk melihat slide yang dibuat dari prompt di atas. Semua angka fiktif.
+
+<div class="slideshow">
+  <figure class="slide">
+    <a class="slide-img" href="assets/img/upload/slide-omzet-s1.webp" target="_blank" rel="noopener"><img src="assets/img/upload/slide-omzet-s1.webp" alt="Slide 1: grafik batang omzet vs target per showroom, dengan kartu total omzet, showroom tertinggi (Surabaya 108%), dan terendah (Denpasar 69%)" loading="lazy"></a>
+    <figcaption><strong>Grafik omzet vs target</strong><p>Judul slide sudah berupa kesimpulan, lengkap dengan tiga angka kunci di sisi kanan.</p></figcaption>
+  </figure>
+  <figure class="slide">
+    <a class="slide-img" href="assets/img/upload/slide-omzet-s2.webp" target="_blank" rel="noopener"><img src="assets/img/upload/slide-omzet-s2.webp" alt="Slide 2: tabel target, omzet, selisih, dan capaian per showroom, dengan catatan pembersihan data di sebelah kanan" loading="lazy"></a>
+    <figcaption><strong>Tabel detail dan catatan data</strong><p>Claude mencatat apa saja yang dirapikan atau dibuang, supaya audiens rapat tahu dasar angkanya.</p></figcaption>
+  </figure>
+</div>
+
+<div class="tip-box">
+  <span class="tip-icon">✓</span>
+  <div>
+    <span class="tip-label">Angka bisa berbeda antar hasil</span>
+    <p>Pada slide ini Claude membuang 149 baris duplikat, sedangkan pada contoh Analisis duplikat dibiarkan. Karena itu total omzetnya berbeda (Rp 21,37 M vs Rp 21,93 M). Selalu tanyakan dan cek perlakuan data seperti ini sebelum angkanya dibawa ke rapat.</p>
+  </div>
+</div>
 
 Perlu mengolah banyak file sekaligus, atau satu folder penuh? Daripada upload satu per satu, lihat modul berikutnya: [Memakai Claude Cowork](guide.html?g=memakai-claude-cowork).
 
