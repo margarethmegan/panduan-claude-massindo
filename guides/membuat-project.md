@@ -3,6 +3,9 @@ title: Membuat Project
 stage: 3
 version: 0.5 (screenshot di setiap langkah; cara lain menghubungkan chat ke Project)
 tanggal: 2026-12-08
+inti-untuk: Tugas berulang yang konteksnya selalu sama
+inti-hasil: Chat baru langsung memakai SOP dan format tim
+inti-butuh: Instruksi singkat dan 1-2 file acuan
 ---
 
 <p class="guide-hook">Setiap kali chat baru dibuka, konteks yang sama harus dijelaskan lagi: formatnya begini, istilahnya begitu, SOP-nya yang ini. Rasanya seperti menjelaskan ulang pekerjaan ke orang yang sama setiap pagi. Project menyimpan semua itu sekali, supaya Claude langsung siap bekerja.</p>
@@ -23,11 +26,11 @@ tanggal: 2026-12-08
   </div>
   <div class="concept-card concept-card--neutral">
     <strong>File referensi</strong>
-    <span class="desc">SOP, template, atau laporan lama yang jadi acuan — di-upload sekali, dipakai berkali-kali.</span>
+    <span class="desc">SOP, template, atau laporan lama yang jadi acuan. Di-upload sekali, dipakai berkali-kali.</span>
   </div>
 </div>
 
-Begitu dua hal ini ada, setiap chat baru di dalam Project otomatis sudah "mengetahui" konteksnya — tinggal memberi tugas.
+Begitu dua hal ini ada, setiap chat baru di dalam Project otomatis sudah "mengetahui" konteksnya. Tinggal memberi tugas.
 
 ## Contoh
 
@@ -40,7 +43,7 @@ Begitu dua hal ini ada, setiap chat baru di dalam Project otomatis sudah "menget
   <span class="hl-green">Ada retur kasur queen dari toko fiktif "Sumber Rejeki", alasannya cacat produksi. Buatkan draf balasan sesuai SOP yang sudah di-upload.</span>
 </div>
 
-Claude langsung memakai SOP dan gaya bahasa dari Project — SOP-nya tidak perlu ditempel ulang tiap kali bertanya.
+Claude langsung memakai SOP dan gaya bahasa dari Project. SOP-nya tidak perlu ditempel ulang tiap kali bertanya.
 
 <div class="dept-ideas">
   <span class="dept-ideas-label">Ide lain sesuai departemen</span>
@@ -122,6 +125,19 @@ Claude langsung memakai SOP dan gaya bahasa dari Project — SOP-nya tidak perlu
     <span class="mistake-x">×</span>
     <p>Membuat project baru untuk tiap tugas kecil, padahal cukup satu project untuk satu jenis tugas berulang.</p>
   </div>
+</div>
+
+## Pertanyaan umum
+
+<div class="faq-list">
+  <details class="faq-item">
+    <summary>Siapa yang bisa melihat Project saya?</summary>
+    <div class="faq-answer"><p>Saat membuat Project, visibilitasnya bisa dipilih: <strong>Private</strong> (hanya orang yang diundang) atau <strong>Public</strong> (seluruh organisasi). Lewat tombol <strong>Share</strong>, rekan bisa ditambahkan dengan izin <strong>Can view</strong> (melihat instruksi dan file, serta bisa chat di dalam Project, tanpa mengubah isinya) atau <strong>Can edit</strong> (ikut mengubah instruksi dan file).</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Kalau Project dibagikan, apakah chat saya ikut terlihat?</summary>
+    <div class="faq-answer"><p>Tidak. Rekan bisa memakai instruksi dan file Project yang sama, tapi chat setiap orang tetap pribadi.</p></div>
+  </details>
 </div>
 
 ## Bacaan Resmi

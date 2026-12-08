@@ -3,6 +3,9 @@ title: Memakai Claude in Chrome
 stage: 5
 version: 0.5 (video pengantar resmi di awal modul)
 tanggal: 2026-12-08
+inti-untuk: Situs yang perlu login, diklik, atau diisi
+inti-hasil: Halaman web dibaca dan dibandingkan oleh Claude
+inti-butuh: Ekstensi Claude di Google Chrome (laptop)
 ---
 
 <p class="guide-hook">Membandingkan harga dari lima situs supplier berarti membuka lima tab, menyalin angka satu per satu ke Excel, lalu mengulanginya minggu depan. Pekerjaan klik, salin, tempel seperti ini membosankan dan rawan salah. Claude in Chrome bisa membuka halaman dan membacanya sendiri, langsung dari browser.</p>
@@ -108,15 +111,14 @@ Web search kadang tidak cukup, karena banyak halaman tidak bisa dibuka lewat pen
 2. Login dengan akun Claude kerja, lalu setujui izin yang diminta ekstensi.
 3. Klik ikon puzzle di pojok kanan atas Chrome, lalu pin ikon **Claude** supaya selalu terlihat.
 4. Buka halaman yang ingin dikerjakan, lalu klik ikon Claude. Panel Claude muncul di sisi kanan browser.
-5. Panel awalnya memakai mode **Automatically approve**. Untuk awal, ganti mode di menu kotak chat ke **Manually approve** (Setujui secara manual): Claude bertanya sebelum setiap tindakan.
-6. Tulis permintaan seperti contoh di atas. Saat Claude meminta izin di sebuah situs, pilih izinkan sekali, selalu izinkan di situs itu, atau tolak.
+5. Pilih mode lewat menu di kotak chat. Ada tiga: **Manually approve** (Claude bertanya sebelum setiap tindakan), **Automatically approve** (Claude terus bekerja, dan tindakan berisiko diperiksa serta diblokir otomatis), dan **Skip all approvals** (Claude bekerja tanpa meminta persetujuan). Untuk awal, pilih **Manually approve**.
+6. Buka hanya tab yang dibutuhkan untuk tugas itu, lalu tulis permintaan seperti contoh di atas. Saat Claude meminta izin di sebuah situs, pilih izinkan sekali, selalu izinkan di situs itu, atau tolak.
 
 **Cara lain:**
-- **Dari aplikasi Claude Desktop:** buka **Settings → Customize → Connectors → Claude in Chrome → Configure**, nyalakan, lalu aktifkan di tiap chat (default mati). Claude bisa memakai Chrome dari chat atau Cowork.
-- **Browser bawaan Cowork:** Cowork punya browser sendiri untuk tugas web sederhana, tanpa perlu memasang ekstensi.
-- **Tanpa ekstensi:** simpan halaman sebagai PDF atau salin isinya, lalu upload ke chat biasa.
+- **Dari aplikasi Claude Desktop:** nyalakan Claude in Chrome di **Customize → Connectors**, lalu aktifkan di chat atau Cowork.
+- **Tanpa ekstensi:** simpan halaman sebagai PDF, lalu upload ke chat biasa.
 
-Di akun Team, Claude in Chrome aktif secara default, tetapi admin bisa membatasi situs mana saja yang boleh dibuka. Ekstensinya hanya berjalan di Google Chrome di laptop atau komputer, bukan di ponsel.
+Admin bisa membatasi situs mana saja yang boleh dibuka. Kalau Claude in Chrome tidak bisa dipakai, kirim pertanyaan lewat tombol "Tanya cepat" di bawah. Ekstensinya hanya berjalan di Google Chrome di laptop atau komputer, bukan di ponsel.
 
 ## Kesalahan Umum
 

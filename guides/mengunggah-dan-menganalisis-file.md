@@ -3,6 +3,9 @@ title: Upload, Rapikan, dan Analisis Data
 stage: 2
 version: 0.7 (data ditarik dari sistem; ikon per jenis file; ilustrasi "satu file, banyak hasil" menggantikan alur berpanah; screenshot langkah + perbandingan sebelum/sesudah)
 tanggal: 2026-12-07
+inti-untuk: Merapikan, menganalisis, dan memvisualkan file mentah
+inti-hasil: File Excel rapi, temuan utama, atau slide
+inti-butuh: File Excel, PDF, atau Word (pakai data contoh untuk latihan)
 ---
 
 <p class="guide-hook">File Excel yang ditarik dari sistem jarang langsung rapi: ribuan baris, format tanggal campur aduk, nama produk ditulis tiga cara berbeda. Dilihat sekilas saja sudah bikin pusing, apalagi dianalisis. File mentah seperti ini justru bisa langsung diberikan ke Claude, apa adanya.</p>
@@ -27,7 +30,7 @@ tanggal: 2026-12-07
   </div>
 </div>
 
-Satu chat bisa menerima sampai 20 file sekaligus. Kalau file Excel tidak bisa di-upload, fitur *Create and edit files* (pembuatan file) di akun mungkin belum aktif. Hubungi admin.
+Satu chat bisa menerima sampai 20 file sekaligus. Untuk file Excel, Claude memakai fitur *Create and edit files*: fitur yang membuat Claude bisa membaca dan membuat file Excel, Word, dan PowerPoint. Di akun Massindo biasanya sudah aktif.
 
 Dari satu file mentah, Claude bisa mengerjakan banyak hal. Tiga yang paling sering dipakai:
 
@@ -96,6 +99,7 @@ Dari file yang sama, tiga prompt pendek ini menghasilkan tiga hasil berbeda. Kol
   <div>
     <span class="tip-label">Tips: Claude sering menemukan yang terlewat</span>
     <p>Saat menganalisis, minta Claude secara khusus mencari <strong>anomali</strong>: angka yang terlalu tinggi atau terlalu rendah, tanggal di masa depan, diskon di luar kebiasaan, atau satu showroom yang polanya berbeda sendiri. Hal seperti ini mudah terlewat saat data dibaca manual ribuan baris.</p>
+    <p><strong>Belum yakin harus minta apa?</strong> Minta Claude menjelaskan isi file dulu. Kalau file punya beberapa sheet, sebutkan nama sheet yang dimaksud.</p>
   </div>
 </div>
 
@@ -190,6 +194,19 @@ Perlu mengolah banyak file sekaligus, atau satu folder penuh? Daripada upload sa
     <span class="mistake-x">×</span>
     <p>Membiarkan Claude menghapus baris yang janggal. Minta ditandai saja, supaya keputusannya tetap di tangan sendiri.</p>
   </div>
+</div>
+
+## Pertanyaan umum
+
+<div class="faq-list">
+  <details class="faq-item">
+    <summary>Berapa banyak dan seberapa besar file yang bisa di-upload?</summary>
+    <div class="faq-answer"><p>Sampai 20 file per chat, dengan ukuran maksimal 500 MB per file. File yang di-upload ke Project dibatasi 30 MB per file.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>File Excel tidak bisa di-upload. Kenapa?</summary>
+    <div class="faq-answer"><p>Kemungkinan fitur <em>Create and edit files</em> belum aktif di akun. Kirim pertanyaan lewat tombol "Tanya cepat" di bawah supaya bisa dicek admin.</p></div>
+  </details>
 </div>
 
 ## Bacaan Resmi

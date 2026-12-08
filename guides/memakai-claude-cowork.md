@@ -3,6 +3,9 @@ title: Memakai Claude Cowork
 stage: 2
 version: 0.2 (fitur utama diringkas jadi daftar ikon; ilustrasi contoh; screenshot langkah-langkah)
 tanggal: 2026-12-07
+inti-untuk: Mengolah banyak file dalam satu folder
+inti-hasil: File hasil langsung tersimpan di folder
+inti-butuh: Aplikasi Claude desktop di laptop yang mendukung
 ---
 
 <p class="guide-hook">Rekap bulanan sering berarti membuka dua belas file Excel satu per satu, menyalin angkanya ke satu sheet, lalu menyimpan hasilnya dengan hati-hati supaya tidak tertukar. Di chat biasa, setiap file itu masih harus di-upload satu per satu. Dengan Claude Cowork, Claude cukup diberi akses ke foldernya, lalu mengerjakan sebagian besar sisanya.</p>
@@ -134,6 +137,19 @@ Promptnya tetap memakai resep Konteks, Tujuan, Format. Bedanya, hasilnya langsun
     <span class="mistake-x">×</span>
     <p>Langsung memakai file yang dibuat atau diubah Claude tanpa membukanya dan mengecek isinya.</p>
   </div>
+</div>
+
+## Pertanyaan umum
+
+<div class="faq-list">
+  <details class="faq-item">
+    <summary>Apakah file asli bisa rusak?</summary>
+    <div class="faq-answer"><p>Bisa berubah, karena Claude bisa membuat, mengedit, mengganti nama, dan memindahkan file di folder yang dihubungkan. Karena itu, kerjakan selalu dengan salinan file, dan minta Claude menunjukkan rencananya dulu sebelum mulai.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Bisakah Cowork dipakai tanpa aplikasi desktop?</summary>
+    <div class="faq-answer"><p>Cowork juga ada di web dan HP, tapi akses ke folder di laptop hanya bisa lewat aplikasi desktop. Tanpa aplikasi desktop, file perlu di-upload seperti di modul <a href="guide.html?g=mengunggah-dan-menganalisis-file">Upload, Rapikan, dan Analisis Data</a>.</p></div>
+  </details>
 </div>
 
 ## Bacaan Resmi

@@ -3,6 +3,9 @@ title: Menulis Prompt Terstruktur
 stage: 1
 version: 0.8 (ilustrasi pembuka; bagian Bonus didesain ulang dengan contoh prompt terpisah; bagian baru soal iterasi: jangan berhenti di jawaban pertama)
 tanggal: 2026-12-07
+inti-untuk: Menulis permintaan yang jelas ke Claude
+inti-hasil: Jawaban yang langsung bisa dipakai, tanpa bolak-balik
+inti-butuh: Tidak ada, cukup chat biasa
 ---
 
 <p class="guide-hook">Pernah mencoba Claude, membaca hasilnya, lalu merasa "ternyata tidak sepintar itu"? Sering kali masalahnya ada di permintaannya, bukan di Claude. Bayangkan Claude sebagai anak buah baru yang pintar, tapi belum tahu apa-apa soal pekerjaan di sini: dia perlu diberi tahu situasinya, apa yang diminta, dan hasilnya mau seperti apa.</p>
@@ -152,12 +155,21 @@ Contoh kalimat perbaikan yang bisa langsung dipakai:
 
 Hindari balasan seperti "kurang bagus" saja, karena Claude akan menebak lagi.
 
+<div class="tip-box">
+  <span class="tip-icon">✓</span>
+  <div>
+    <span class="tip-label">Tips: kapan edit pesan, kapan buka chat baru</span>
+    <p><strong>Prompt awalnya kurang lengkap?</strong> Arahkan kursor ke pesan tadi, klik ikon pensil (Edit), lengkapi, lalu kirim. <strong>Hasilnya hanya perlu disesuaikan?</strong> Cukup balas dengan kalimat perbaikan seperti di atas.</p>
+    <p><strong>Ganti topik, ganti chat.</strong> Chat yang sangat panjang lebih cepat menghabiskan batas pemakaian. Untuk tugas yang tidak berhubungan, buka chat baru.</p>
+  </div>
+</div>
+
 ## Kesalahan Umum
 
 <div class="mistake-grid">
   <div class="mistake-card">
     <span class="mistake-x">×</span>
-    <p>Langsung ke tujuan, lupa konteks — Claude jadi menebak.</p>
+    <p>Langsung ke tujuan, lupa konteks, jadi Claude menebak.</p>
   </div>
   <div class="mistake-card">
     <span class="mistake-x">×</span>
@@ -165,7 +177,7 @@ Hindari balasan seperti "kurang bagus" saja, karena Claude akan menebak lagi.
   </div>
   <div class="mistake-card">
     <span class="mistake-x">×</span>
-    <p>Lupa menyebut format — hasilnya jadi bentuk yang salah.</p>
+    <p>Lupa menyebut format, jadi hasilnya muncul dalam bentuk yang salah.</p>
   </div>
 </div>
 

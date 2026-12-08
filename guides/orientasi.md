@@ -1,8 +1,11 @@
 ---
-title: Mulai di Sini - Orientasi
+title: Mulai di Sini: Orientasi
 stage: 0
-version: 0.8 (ilustrasi peran diganti visual HTML minimalis; urutan baru: coba sekarang setelah peran; perbaikan klaim; peran Claude 2x2 dengan ilustrasi, dipindah ke atas; "Kenapa Massindo" lebih visual; peta perjalanan per tahap; tugas pertama yang bisa langsung dicoba)
+version: 0.9 (Cara kerjanya dan Dua cara dipersingkat; link ke modul Mulai dan Pertanyaan Umum; ilustrasi peran diganti visual HTML minimalis; urutan baru: coba sekarang setelah peran; perbaikan klaim; peran Claude 2x2 dengan ilustrasi, dipindah ke atas; "Kenapa Massindo" lebih visual; peta perjalanan per tahap; tugas pertama yang bisa langsung dicoba)
 tanggal: 2026-12-08
+inti-untuk: Kenalan dengan Claude dan apa yang bisa dibantunya
+inti-hasil: Satu tugas kerja sudah dicoba bersama Claude
+inti-butuh: Akun Claude Massindo
 ---
 
 <p class="guide-hook">Rekap mingguan yang diketik manual. Email yang ditulis ulang dari nol. Laporan puluhan halaman yang harus diringkas sebelum rapat pagi. Pekerjaan seperti ini menghabiskan jam kerja setiap hari, padahal sebagian besar bisa dipercepat dengan bantuan Claude. Panduan ini menunjukkan caranya, mulai dari chat pertama.</p>
@@ -152,27 +155,7 @@ Setiap departemen punya pekerjaan berulang yang bisa dibantu. Beberapa contoh, d
 
 ## Cara kerjanya
 
-Cara pakainya seperti chat biasa: tulis dalam bahasa sehari-hari, lalu lanjutkan dengan follow-up kalau jawabannya belum pas ("buatkan lebih singkat", "ubah jadi tabel"). Percakapannya tersimpan, jadi bisa dibuka lagi nanti dari perangkat lain selama masuk dengan akun yang sama.
-
-<figure class="guide-figure">
-  <img src="assets/img/orientasi/tampilan-chat.webp" alt="Tampilan kotak chat Claude saat pertama dibuka, dengan kolom untuk mengetik permintaan">
-  <figcaption class="guide-figure-caption">Tampilan chat Claude saat pertama dibuka. Tinggal ketik permintaan di kotak yang tersedia.</figcaption>
-</figure>
-
-Dokumen kerja juga bisa di-upload langsung: Excel, PDF, Word, bahkan foto hasil scan. Claude benar-benar membaca isinya, bukan sekadar menyimpannya sebagai lampiran. Hasil kerjanya pun bisa berupa file baru: tabel, ringkasan, atau draf dokumen yang tinggal di-download atau disalin.
-
-<figure class="guide-figure">
-  <img src="assets/img/orientasi-file-masuk-keluar.png" alt="Diagram: file Excel, PDF, Word, dan gambar masuk ke Claude, lalu keluar sebagai tabel dan dokumen baru">
-  <figcaption class="guide-figure-caption">Format yang bisa masuk (Excel, PDF, Word, gambar) dan jenis file yang bisa dihasilkan Claude.</figcaption>
-</figure>
-
-<div class="theory-box">
-  <span class="theory-icon">i</span>
-  <div>
-    <span class="theory-label">Satu hal penting</span>
-    <p>Claude tidak otomatis mengetahui data atau proses internal Massindo. Claude menguasai pengetahuan umum, dan baru memahami pekerjaan tertentu setelah diberi tahu atau diberi file-nya langsung. Makin jelas konteks yang diberikan, makin baik jawabannya.</p>
-  </div>
-</div>
+Cara pakainya seperti chat biasa: tulis permintaan dalam bahasa sehari-hari, lalu perbaiki lewat follow-up ("buatkan lebih singkat", "ubah jadi tabel"). File Excel, PDF, Word, atau foto juga bisa di-upload, dan hasilnya bisa berupa file baru. Satu hal penting: Claude tidak otomatis mengetahui data atau proses internal Massindo, jadi makin jelas konteks yang diberikan, makin baik jawabannya. Cara login dan fungsi setiap tombol ada di [Mulai: Akses dan Tampilan](guide.html?g=mulai-akses-dan-tampilan).
 
 ## Kenapa Massindo menyediakan ini
 
@@ -227,7 +210,7 @@ Panduan ini dibagi menjadi lima tahap. Setiap tahap membuka satu kemampuan baru:
     <div class="journey-body">
       <span class="journey-level">Tahap 1 · Beginner</span>
       <strong>Menulis permintaan yang jelas</strong>
-      <p>Jawaban yang langsung bisa dipakai, plus cara mengecek hasilnya sebelum dipakai.</p>
+      <p>Jawaban yang langsung bisa dipakai, cara mengecek hasilnya, dan cara meminta saran saat stuck.</p>
       <span class="journey-link">Menulis Prompt Terstruktur →</span>
     </div>
   </a>
@@ -269,25 +252,12 @@ Panduan ini dibagi menjadi lima tahap. Setiap tahap membuka satu kemampuan baru:
   </a>
 </div>
 
-## Dua cara memakai Claude
+## Di mana memakai Claude
 
-**Claude Cowork** adalah mode kerja di aplikasi Claude Desktop. Aplikasi ini sudah terpasang di sebagian besar laptop kerja Massindo, tapi tidak semua laptop bisa menjalankan Cowork. Fitur utamanya, yaitu memberi Claude akses ke folder di laptop, hanya bisa dipakai lewat **aplikasi desktop** ini. Tidak ada langkah instalasi tambahan: tinggal buka, lalu mulai chat seperti contoh di panduan Tahap 1.
-
-Kalau Cowork tidak bisa dijalankan, Claude tetap bisa dipakai lewat browser di **claude.ai** (situs web Claude). Bedanya:
-
-<table class="versus-table">
-  <thead><tr><th></th><th>claude.ai (browser)</th><th>Claude Cowork (aplikasi desktop)</th></tr></thead>
-  <tbody>
-    <tr><td>Tempat dipakai</td><td>Browser apa saja, termasuk di ponsel</td><td>Aplikasi desktop, di laptop yang mendukung. Akses folder hanya bisa dari sini.</td></tr>
-    <tr><td>Cara file masuk</td><td>Di-upload satu per satu ke chat, ada upload limit</td><td>Claude diberi akses ke folder, lalu membaca dan mengedit file langsung</td></tr>
-    <tr><td>Cara kerja</td><td>Tanya-jawab. Setiap langkah berikutnya diminta oleh pengguna.</td><td>Claude menyusun rencana dan menjalankan tugas bertahap sendiri</td></tr>
-  </tbody>
-</table>
-
-Sebagian besar panduan di situs ini bisa diikuti di keduanya. Untuk pekerjaan yang melibatkan banyak file, Cowork lebih disarankan. Penjelasannya ada di modul [Memakai Claude Cowork](guide.html?g=memakai-claude-cowork).
+Claude bisa dipakai di browser (claude.ai), aplikasi desktop, dan HP, dan semua chat tersinkron. Untuk mengolah folder di laptop secara langsung, pakai **Claude Cowork** di aplikasi desktop. Lihat [Memakai Claude Cowork](guide.html?g=memakai-claude-cowork).
 
 ## Langkah selanjutnya
 
-Lanjutkan ke **Tahap 1**, dimulai dari cara menulis permintaan yang jelas ke Claude.
+Lanjutkan ke **Mulai: Akses dan Tampilan** untuk login dan mengenal tombol-tombol di kotak chat, lalu masuk ke Tahap 1. Ada pertanyaan soal data, akun, atau batas pemakaian? Jawabannya ada di [Pertanyaan Umum](guide.html?g=pertanyaan-umum).
 
-<p><a class="btn btn-primary" href="guide.html?g=menulis-prompt-terstruktur">Mulai Tahap 1: Menulis Prompt Terstruktur →</a></p>
+<p><a class="btn btn-primary" href="guide.html?g=mulai-akses-dan-tampilan">Lanjut ke Mulai: Akses dan Tampilan →</a></p>

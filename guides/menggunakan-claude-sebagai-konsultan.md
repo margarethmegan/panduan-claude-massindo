@@ -1,8 +1,11 @@
 ---
 title: Menggunakan Claude sebagai Konsultan
-stage: 2
-version: 0.4 ("buntu" jadi "stuck"; ilustrasi; tips konteks dipertegas; contoh prompt disederhanakan)
+stage: 1
+version: 0.5 (pindah ke Tahap 1; bagian latihan percakapan; "buntu" jadi "stuck"; ilustrasi; tips konteks dipertegas; contoh prompt disederhanakan)
 tanggal: 2026-12-07
+inti-untuk: Mencari jalan saat target belum tercapai, atau latihan percakapan sulit
+inti-hasil: Rencana yang sudah diuji kelemahannya
+inti-butuh: Data atau konteks pendukung
 ---
 
 <p class="guide-hook">Target bulan ini sudah jelas, tapi cara mencapainya belum. Sudah mencoba beberapa hal, hasilnya belum bergerak, dan tidak tahu harus mulai dari mana lagi. Saat stuck seperti ini, Claude bisa jadi teman brainstorming: diajak berpikir, ditanya pendapat, dan diminta saran yang jujur.</p>
@@ -79,10 +82,19 @@ Promptnya tidak perlu panjang. Yang penting Claude tahu situasinya, perannya, da
   </ul>
 </div>
 
+## Bisa juga untuk latihan percakapan
+
+Claude bisa berperan sebagai lawan bicara: supplier yang menolak turun harga, pelanggan yang ragu, atau karyawan yang menerima evaluasi kinerja. Latihan dulu dengan Claude, sebelum percakapan yang sebenarnya.
+
+<div class="chat-mockup">
+  <span class="chat-label">Prompt latihan negosiasi</span>
+  Anggap kamu supplier busa yang menolak menurunkan harga. Saya staf purchasing yang ingin diskon 5%. Balas satu per satu seperti percakapan sungguhan, dan jangan langsung setuju. Setelah 5 balasan, nilai cara saya bernegosiasi dan beri saran perbaikannya.
+</div>
+
 ## Langkah-langkah
 
 1. Tuliskan targetnya dengan jelas, beserta kondisi saat ini (angka sekarang, tenggat, apa yang sudah dicoba).
-2. Upload konteks pendukung: data histori, foto, daftar program, atau materi kompetitor.
+2. Lampirkan konteks pendukung lewat tombol **+** di kotak chat: data histori, foto, atau daftar program. Kalau belum terbiasa, cukup ceritakan kondisinya dengan kalimat sendiri.
 3. Beri Claude peran konsultan, lalu tanyakan yang ingin diketahui, seperti contoh di atas.
 4. Tanggapi sarannya seperti berdiskusi dengan orang: setuju, bantah, atau minta dijelaskan. Misalnya: "strategi kedua butuh anggaran, ada versi tanpa biaya tambahan?"
 5. Kalau sudah ada rencana, balik perannya: minta Claude mencari 3 kelemahan terbesar rencana itu.

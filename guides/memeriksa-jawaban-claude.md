@@ -3,6 +3,9 @@ title: Memeriksa Jawaban Claude
 stage: 1
 version: 0.6 (hook pembuka, kotak tips akurasi, placeholder tangkapan layar dihapus, tag peran di kartu departemen)
 tanggal: 2026-12-05
+inti-untuk: Mengecek angka, nama, dan tanggal sebelum hasil dipakai
+inti-hasil: Hasil Claude yang aman dikirim ke atasan
+inti-butuh: File atau sumber aslinya
 ---
 
 <p class="guide-hook">Claude menulis dengan sangat meyakinkan, dan justru di situ risikonya: satu angka yang keliru bisa ikut terkirim ke atasan tanpa ada yang sadar. Tidak perlu curiga pada setiap jawaban. Cukup tahu bagian mana yang perlu dicek, dan cara mengeceknya dengan cepat.</p>
@@ -15,7 +18,7 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
   <span class="theory-icon">i</span>
   <div>
     <span class="theory-label">Kenapa Claude kadang salah</span>
-    <p>Claude menjawab dengan menyusun kata yang paling masuk akal berdasarkan apa yang sudah diberikan di percakapan. Kalau konteksnya kurang lengkap, dia tetap mencoba menjawab — dan kadang "mengisi celah" itu dengan sesuatu yang terdengar yakin, padahal keliru.</p>
+    <p>Claude menjawab dengan menyusun kata yang paling masuk akal berdasarkan apa yang sudah diberikan di percakapan. Kalau konteksnya kurang lengkap, dia tetap mencoba menjawab, dan kadang "mengisi celah" itu dengan sesuatu yang terdengar yakin, padahal keliru.</p>
     <p>Ini bukan tanda Claude tidak mampu. Artinya, untuk hal yang penting, satu langkah cek cepat membuat hasilnya lebih bisa diandalkan.</p>
   </div>
 </div>
@@ -41,10 +44,16 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
 
 <div class="chat-mockup">
   <span class="chat-label">Contoh (data fiktif)</span>
-  Admin meminta Claude meringkas "Laporan Stok Kasur November". Claude menulis: <strong>"total stok akhir 1.240 unit."</strong> Setelah dicek ke file asli, angka itu tidak ada di sana — Claude mengarangnya sendiri.
+  Admin meminta Claude meringkas "Laporan Stok Kasur November". Claude menulis total stok akhir <strong>1.240 unit</strong>. Hasil pengecekannya ada di bawah.
   <br><br>
   <span class="chat-label">Prompt untuk memeriksa sumbernya</span>
   Dari jawaban tadi, mana yang diambil dari file saya, mana yang dari web, dan mana yang kesimpulanmu sendiri? Tandai bagian yang kurang yakin.
+</div>
+
+<div class="check-mock">
+  <div class="check-mock-side check-mock-side--claude"><span class="check-mock-label">Ringkasan dari Claude</span>Total stok akhir November: <mark>1.240 unit</mark></div>
+  <div class="check-mock-arrow"><b>→</b>cocokkan</div>
+  <div class="check-mock-side check-mock-side--file"><span class="check-mock-label">File asli · sheet "Stok", baris total</span>Total stok akhir November: <mark>1.204 unit</mark></div>
 </div>
 
 <div class="tip-box">
@@ -81,7 +90,7 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
 ## Langkah-langkah
 
 1. Perhatikan bagian yang memuat angka, tanggal, nama, atau kutipan.
-2. Tanyakan "ini diambil dari mana?" (pakai contoh prompt di atas). Masih ragu setelah dijawab? Tanyakan ulang dengan kalimat lain — kalau jawabannya berbeda, itu tanda perlu cek manual.
+2. Tanyakan "ini diambil dari mana?" (pakai contoh prompt di atas). Masih ragu setelah dijawab? Tanyakan ulang dengan kalimat lain. Kalau jawabannya berbeda, itu tanda perlu cek manual.
 3. Kalau sumbernya file sendiri, buka filenya dan cocokkan.
 4. Kalau sumbernya web, buka link-nya dan periksa isinya benar-benar sama.
 
@@ -100,6 +109,19 @@ Claude sangat membantu untuk sebagian besar tugas sehari-hari. Panduan ini hanya
     <span class="mistake-x">×</span>
     <p>Menganggap Claude mengetahui data internal Massindo, padahal tidak pernah diberi tahu.</p>
   </div>
+</div>
+
+## Pertanyaan umum
+
+<div class="faq-list">
+  <details class="faq-item">
+    <summary>Kenapa jawabannya berbeda kalau pertanyaan yang sama diulang?</summary>
+    <div class="faq-answer"><p>Untuk angka atau fakta, jawaban yang berubah-ubah adalah tanda bagian itu perlu dicek manual. Penjelasan lengkapnya ada di <a href="guide.html?g=pertanyaan-umum">Pertanyaan Umum</a>.</p></div>
+  </details>
+  <details class="faq-item">
+    <summary>Bisakah Claude diminta memeriksa jawabannya sendiri?</summary>
+    <div class="faq-answer"><p>Bisa, dan sering membantu: "periksa ulang setiap angka di jawabanmu terhadap file yang saya berikan." Tapi untuk hal penting, tetap cocokkan sendiri minimal beberapa angka ke sumber aslinya.</p></div>
+  </details>
 </div>
 
 ## Bacaan Resmi

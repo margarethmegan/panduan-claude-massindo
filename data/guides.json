@@ -1,17 +1,14 @@
 {
-  "orientation": {
-    "slug": "orientasi",
-    "title": "Mulai di Sini: Orientasi",
-    "stage": 0,
-    "description": "Apa itu Claude, peran apa saja yang bisa dia ambil, dan kenapa Massindo memakainya.",
-    "status": "draft",
-    "icon": "compass",
-    "color": "blue"
-  },
   "stages": [
     {
+      "stage": 0,
+      "title": "Mulai di sini",
+      "level": "Orientasi",
+      "focus": "Kenalan dengan Claude dan cara masuk"
+    },
+    {
       "stage": 1,
-      "title": "Mulai dari sini",
+      "title": "Bicara dengan Claude",
       "level": "Beginner",
       "focus": "Cara bicara yang baik dengan Claude"
     },
@@ -42,13 +39,34 @@
   ],
   "guides": [
     {
+      "slug": "orientasi",
+      "title": "Mulai di Sini: Orientasi",
+      "stage": 0,
+      "description": "Apa itu Claude, peran apa saja yang bisa diambilnya, dan kenapa Massindo memakainya.",
+      "status": "draft",
+      "icon": "compass",
+      "color": "blue",
+      "result": "Tahu apa saja yang bisa dibantu Claude"
+    },
+    {
+      "slug": "mulai-akses-dan-tampilan",
+      "title": "Mulai: Akses dan Tampilan",
+      "stage": 0,
+      "description": "Cara login ke akun Massindo, memilih aplikasi, dan mengenal tombol-tombol di kotak chat.",
+      "status": "draft",
+      "icon": "laptop",
+      "color": "green",
+      "result": "Sudah login dan tahu tombol-tombol penting"
+    },
+    {
       "slug": "menulis-prompt-terstruktur",
       "title": "Menulis Prompt Terstruktur",
       "stage": 1,
       "description": "Resep inti prompt yang baik: konteks, tujuan, dan format — plus trik tambahan untuk hasil yang lebih tepat.",
       "status": "draft",
       "icon": "chat",
-      "color": "blue"
+      "color": "blue",
+      "result": "Jawaban yang langsung bisa dipakai"
     },
     {
       "slug": "memeriksa-jawaban-claude",
@@ -57,7 +75,18 @@
       "description": "Kebiasaan sederhana untuk cek dulu sebelum dipakai, biar makin yakin pakai Claude.",
       "status": "draft",
       "icon": "check",
-      "color": "pink"
+      "color": "pink",
+      "result": "Yakin sebelum angka dikirim"
+    },
+    {
+      "slug": "menggunakan-claude-sebagai-konsultan",
+      "title": "Menggunakan Claude sebagai Konsultan",
+      "stage": 1,
+      "description": "Punya target tapi bingung mulai dari mana? Jadikan Claude teman brainstorming dan pemberi saran.",
+      "status": "draft",
+      "icon": "people",
+      "color": "pink",
+      "result": "Rencana yang sudah diuji kelemahannya"
     },
     {
       "slug": "mengunggah-dan-menganalisis-file",
@@ -66,7 +95,8 @@
       "description": "Bawa file mentah ke Claude, lalu minta dirapikan, dianalisis, dan dijadikan grafik atau laporan.",
       "status": "draft",
       "icon": "upload",
-      "color": "yellow"
+      "color": "yellow",
+      "result": "Excel berantakan jadi tabel rapi"
     },
     {
       "slug": "memakai-claude-cowork",
@@ -75,16 +105,8 @@
       "description": "Beri Claude akses ke folder kerja, supaya dia bisa membaca, menyunting, dan merapikan file langsung di komputer.",
       "status": "draft",
       "icon": "laptop",
-      "color": "green"
-    },
-    {
-      "slug": "menggunakan-claude-sebagai-konsultan",
-      "title": "Menggunakan Claude sebagai Konsultan",
-      "stage": 2,
-      "description": "Punya target tapi bingung mulai dari mana? Jadikan Claude teman brainstorming dan pemberi saran.",
-      "status": "draft",
-      "icon": "people",
-      "color": "pink"
+      "color": "green",
+      "result": "Banyak file diolah sekaligus"
     },
     {
       "slug": "membuat-project",
@@ -93,7 +115,8 @@
       "description": "Simpan instruksi dan file acuan di satu tempat untuk tugas yang berulang.",
       "status": "draft",
       "icon": "folder",
-      "color": "blue"
+      "color": "blue",
+      "result": "Tidak perlu menjelaskan ulang konteks"
     },
     {
       "slug": "memakai-web-search-dan-riset",
@@ -102,7 +125,8 @@
       "description": "Cara mencari jawaban dari luar dan memeriksa sumbernya.",
       "status": "draft",
       "icon": "globe",
-      "color": "pink"
+      "color": "pink",
+      "result": "Info terbaru lengkap dengan sumber"
     },
     {
       "slug": "membuat-artifact",
@@ -111,16 +135,18 @@
       "description": "Ubah data mentah jadi dashboard, kalkulator, atau tracker yang bisa dipakai dan dibagikan.",
       "status": "draft",
       "icon": "window",
-      "color": "yellow"
+      "color": "yellow",
+      "result": "Dashboard yang bisa dibagikan ke tim"
     },
     {
       "slug": "membuat-claude-skill",
       "title": "Membuat Claude Skill",
       "stage": 5,
-      "description": "Simpan cara kerja yang selalu sama sebagai Skill, lalu jadwalkan supaya berjalan otomatis.",
+      "description": "Simpan cara kerja yang selalu sama sebagai Skill, supaya hasilnya seragam siapa pun yang menjalankan.",
       "status": "draft",
       "icon": "puzzle",
-      "color": "green"
+      "color": "green",
+      "result": "Cara kerja tim tersimpan dan seragam"
     },
     {
       "slug": "memakai-konektor",
@@ -129,7 +155,18 @@
       "description": "Hubungkan Claude ke Google Drive, Gmail, atau Sheets supaya bisa membaca file langsung dari sumbernya.",
       "status": "draft",
       "icon": "plug",
-      "color": "blue"
+      "color": "blue",
+      "result": "Baca langsung dari Drive dan Gmail"
+    },
+    {
+      "slug": "membuat-scheduled-task",
+      "title": "Membuat Scheduled Task",
+      "stage": 5,
+      "description": "Jadwalkan Skill atau instruksi supaya berjalan sendiri setiap jam, setiap hari, atau setiap minggu.",
+      "status": "draft",
+      "icon": "clock",
+      "color": "yellow",
+      "result": "Laporan rutin jalan sendiri sesuai jadwal"
     },
     {
       "slug": "memakai-claude-in-chrome",
@@ -138,7 +175,69 @@
       "description": "Pakai Claude langsung di browser Chrome untuk membuka, membaca, dan mengisi halaman web.",
       "status": "draft",
       "icon": "browser",
-      "color": "blue"
+      "color": "blue",
+      "result": "Halaman web dibaca dan dibandingkan Claude"
+    }
+  ],
+  "pages": [
+    {
+      "slug": "pertanyaan-umum",
+      "title": "Pertanyaan Umum",
+      "label": "Pertanyaan umum"
+    }
+  ],
+  "goals": [
+    {
+      "label": "Membalas email dan pesan lebih cepat",
+      "route": [
+        "menulis-prompt-terstruktur",
+        "memeriksa-jawaban-claude"
+      ]
+    },
+    {
+      "label": "Merapikan dan menganalisis Excel",
+      "route": [
+        "menulis-prompt-terstruktur",
+        "mengunggah-dan-menganalisis-file",
+        "membuat-artifact"
+      ]
+    },
+    {
+      "label": "Mengolah banyak file sekaligus",
+      "route": [
+        "mengunggah-dan-menganalisis-file",
+        "memakai-claude-cowork"
+      ]
+    },
+    {
+      "label": "Berhenti menjelaskan konteks yang sama",
+      "route": [
+        "membuat-project",
+        "membuat-claude-skill"
+      ]
+    },
+    {
+      "label": "Mencari info terbaru di internet",
+      "route": [
+        "memakai-web-search-dan-riset",
+        "memakai-claude-in-chrome"
+      ]
+    },
+    {
+      "label": "Laporan rutin yang berjalan otomatis",
+      "route": [
+        "membuat-project",
+        "membuat-claude-skill",
+        "memakai-konektor",
+        "membuat-scheduled-task"
+      ]
+    },
+    {
+      "label": "Mendapat saran untuk target kerja",
+      "route": [
+        "menulis-prompt-terstruktur",
+        "menggunakan-claude-sebagai-konsultan"
+      ]
     }
   ]
 }

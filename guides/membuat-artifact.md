@@ -3,6 +3,9 @@ title: Membuat Artifact
 stage: 4
 version: 0.5 (dashboard contoh bisa dicoba langsung; screenshot di setiap langkah)
 tanggal: 2026-12-08
+inti-untuk: Dashboard, kalkulator, checklist, atau tracker
+inti-hasil: Alat interaktif yang bisa dibagikan ke tim
+inti-butuh: File data (opsional)
 ---
 
 <p class="guide-hook">Jawaban Claude yang bagus sering tenggelam di antara puluhan pesan chat, lalu harus disalin manual ke dokumen lain. Untuk dashboard, kalkulator, atau tracker yang dipakai setiap hari, cara itu lama-lama merepotkan. Artifact menyimpan hasil kerja di panel tersendiri yang rapi, bisa diklik, dan bisa dibagikan ke tim.</p>
@@ -74,7 +77,7 @@ Di bawah ini adalah Artifact hasil prompt tersebut, ditambah satu revisi singkat
     <figure class="guide-figure step-figure"><img src="assets/img/artifact/langkah-revisi.webp" alt="Pesan revisi tambahkan filter kategori produk (1) dan filter Kategori baru di dashboard (2), dilingkari merah." loading="lazy"></figure>
   </li>
   <li>
-    Kalau sudah pas, klik <strong>Share</strong> (1). Di bagian <strong>General access</strong>, pilih <strong>Anyone at Massindo</strong> (2), lalu salin link-nya untuk dikirim ke tim.
+    Kalau sudah pas, klik <strong>Share</strong> (1). Di bagian <strong>General access</strong>, pilih <strong>Anyone at Massindo</strong> (2), lalu salin link-nya untuk dikirim ke tim. <strong>Anyone at Massindo</strong> hanya bisa dibuka rekan yang login ke akun Massindo. Jangan pilih <strong>Anyone with the link</strong> untuk data kerja, karena Artifact itu bisa dibuka siapa saja yang mendapat link-nya.
     <figure class="guide-figure step-figure"><img src="assets/img/artifact/langkah-share.webp" alt="Jendela Share this artifact: tombol Share (1) dan pilihan Anyone at Massindo (2) dilingkari merah. Nama dan email pemilik diburamkan." loading="lazy"></figure>
   </li>
   <li>
@@ -88,7 +91,7 @@ Di bawah ini adalah Artifact hasil prompt tersebut, ditambah satu revisi singkat
 - **Minta file, bukan Artifact.** Kalau hasilnya harus berupa file Excel, PowerPoint, atau Word untuk dikirim atau di-upload ke sistem lain, minta Claude membuat file yang bisa di-download.
 - **Lewat Cowork.** Kalau datanya tersebar di banyak file dalam satu folder, Artifact juga bisa dibuat dari [Claude Cowork](guide.html?g=memakai-claude-cowork).
 
-Artifact membutuhkan fitur *Create and edit files* yang diaktifkan admin. Di akun Team biasanya sudah aktif. Kalau opsi Share ke organisasi atau link publik tidak bisa dipilih, pengaturannya ada di admin.
+Kalau Artifact tidak muncul, atau opsi Share ke organisasi tidak bisa dipilih, kirim pertanyaan lewat tombol "Tanya cepat" di bawah.
 
 ## Contoh Artifact lain
 

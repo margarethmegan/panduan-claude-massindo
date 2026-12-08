@@ -1,5 +1,5 @@
 // Panduan Claude Massindo — shared rendering logic.
-// Homepage reads data/guides.json and draws an orientation ribbon + stage sections of cards.
+// Homepage reads data/guides.json and draws the goal picker + stage roadmap.
 // Guide pages read guides.json for metadata, then fetch guides/<slug>.md and render it.
 
 const LEVEL_TAG_CLASS = {
@@ -248,63 +248,185 @@ async function loadGuideData() {
   return res.json();
 }
 
-function cardHTML(guide, levelLabel) {
-  const tagClass = LEVEL_TAG_CLASS[levelLabel] || "tag-pemula";
-  return `
-    <a class="card" href="guide.html?g=${guide.slug}">
-      ${iconTileHTML(guide.icon, guide.color)}
-      <div class="card-top">
-        <span class="tag ${tagClass}">${levelLabel}</span>
-      </div>
-      <h3>${guide.title}</h3>
-      <p>${guide.description}</p>
-      <span class="card-link">Buka panduan →</span>
-    </a>
-  `;
+// ---- Reader progress (browser only, no login) ----
+const VISITED_KEY = "panduanClaude.visited";
+const LAST_KEY = "panduanClaude.last";
+function getVisited() {
+  try { return new Set(JSON.parse(localStorage.getItem(VISITED_KEY) || "[]")); } catch (e) { return new Set(); }
+}
+function markVisited(slug) {
+  try {
+    const v = getVisited(); v.add(slug);
+    localStorage.setItem(VISITED_KEY, JSON.stringify([...v]));
+    localStorage.setItem(LAST_KEY, slug);
+  } catch (e) {}
 }
 
-function orientationRibbonHTML(orientation) {
-  if (!orientation) return "";
-  return `
-    <a class="ribbon-card" href="guide.html?g=${orientation.slug}">
-      <span class="ribbon-flag mono">Mulai di sini</span>
-      ${iconTileHTML(orientation.icon, orientation.color)}
-      <div class="ribbon-card-body">
-        <span class="mono ribbon-eyebrow">Tahap 0 · Belum tahu Claude itu apa? Baca ini dulu</span>
-        <h3>${orientation.title}</h3>
-        <p>${orientation.description}</p>
-        <span class="card-link">Buka panduan →</span>
-      </div>
-    </a>
-  `;
-}
+// Department names used by every module's "Ide lain sesuai departemen" picker.
+const DEPARTMENT_NAMES = ["AR & AP", "Corporate Finance", "Accounting", "Tax", "Internal Audit", "Purchasing", "HR", "Sales", "Marketing / Kreatif", "R&D", "PPIC & Bahan Baku", "Quality Control", "Delivery & ACS", "IT"];
 
+const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>';
+
+// Homepage: goal picker + roadmap of stages (click a stop to see its modules)
+// + progress + department choice + FAQ teaser. Everything comes from guides.json.
 async function renderHomepage() {
-  const stageRoot = document.getElementById("stage-sections");
-  const orientationRoot = document.getElementById("orientation-slot");
-  if (!stageRoot && !orientationRoot) return;
+  const root = document.getElementById("home-app");
+  if (!root) return;
   const data = await loadGuideData();
+  const stages = data.stages;
+  const guides = data.guides;
+  const bySlug = Object.fromEntries(guides.map(g => [g.slug, g]));
+  const visited = getVisited();
+  let last = null;
+  try { last = localStorage.getItem(LAST_KEY); } catch (e) {}
+  let dept = null;
+  try { dept = localStorage.getItem(DEPT_STORE_KEY); } catch (e) {}
 
-  if (orientationRoot) {
-    orientationRoot.innerHTML = orientationRibbonHTML(data.orientation);
-  }
+  const nextUnread = guides.find(g => !visited.has(g.slug)) || guides[0];
+  let current = nextUnread.stage;
+  let route = [];
 
-  if (stageRoot) {
-    stageRoot.innerHTML = data.stages.map(stage => {
-      const guides = data.guides.filter(g => g.stage === stage.stage);
-      return `
-        <section class="stage-section" id="tahap-${stage.stage}">
-          <div class="stage-header">
-            <h2>Tahap ${stage.stage}: ${stage.title}</h2>
-            <span class="stage-focus">${stage.focus}</span>
-          </div>
-          <div class="card-grid">
-            ${guides.map(g => cardHTML(g, stage.level)).join("")}
-          </div>
-        </section>
-      `;
-    }).join("");
-  }
+  const doneCount = guides.filter(g => visited.has(g.slug)).length;
+  const continueTarget = last && bySlug[last] ? bySlug[last] : null;
+
+  root.innerHTML = `
+    <section class="home-hero">
+      <div class="section-label" style="justify-content:center;"><span class="diamond"></span><span class="mono">Panduan Belajar</span></div>
+      <h1>Claude Teams for Massindo</h1>
+      <p class="subtitle">Belajar Claude lewat contoh tugas kerja nyata. Pilih tujuan, lalu ikuti rutenya.</p>
+      <div class="goal-picker">
+        <span class="goal-label">Saya ingin…</span>
+        <div class="goal-chips">
+          ${data.goals.map((g, i) => `<button type="button" class="goal-chip" data-i="${i}" aria-pressed="false">${g.label}</button>`).join("")}
+        </div>
+        <div class="goal-route" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="roadmap-section" id="tahap">
+      <div class="roadmap-top">
+        <div>
+          <h2>Peta belajar</h2>
+          <p class="roadmap-sub">Enam tahap, dari kenalan sampai otomatis. Klik satu tahap untuk melihat modulnya.</p>
+        </div>
+        <div class="progress-box">
+          <div class="progress-text"><strong>${doneCount}</strong> dari ${guides.length} modul sudah dibuka</div>
+          <div class="progress-bar"><i style="width:${Math.round(doneCount / guides.length * 100)}%"></i></div>
+          <a class="btn btn-primary progress-btn" href="guide.html?g=${(continueTarget || nextUnread).slug}">
+            ${continueTarget ? `Lanjutkan: ${continueTarget.title}` : "Buka modul pertama"} →
+          </a>
+        </div>
+      </div>
+
+      <div class="roadmap" role="tablist" aria-label="Tahap belajar">
+        ${stages.map(st => {
+          const mods = guides.filter(g => g.stage === st.stage);
+          const done = mods.length && mods.every(g => visited.has(g.slug));
+          return `
+            <button type="button" class="roadmap-stop${done ? " is-done" : ""}" role="tab" data-stage="${st.stage}">
+              <span class="roadmap-dot">${done ? TICK : (st.stage === 0 ? "★" : st.stage)}</span>
+              <span class="roadmap-name">${st.stage === 0 ? "Mulai" : `Tahap ${st.stage}`}</span>
+              <span class="roadmap-title">${st.title}</span>
+            </button>`;
+        }).join("")}
+      </div>
+      <div class="roadmap-panel" role="tabpanel" aria-live="polite"></div>
+
+      <div class="dept-pref">
+        <label for="dept-select">Departemen saya</label>
+        <select id="dept-select">
+          <option value="">Pilih departemen</option>
+          ${DEPARTMENT_NAMES.map(n => `<option${n === dept ? " selected" : ""}>${n.replace(/&/g, "&amp;")}</option>`).join("")}
+        </select>
+        <span class="dept-pref-note">Contoh di setiap modul langsung menampilkan departemen ini.</span>
+      </div>
+    </section>
+
+    <section class="faq-teaser">
+      <div class="faq-teaser-head">
+        <h2>Pertanyaan yang paling sering muncul</h2>
+        <a href="guide.html?g=pertanyaan-umum">Lihat semua pertanyaan →</a>
+      </div>
+      <div class="faq-list faq-teaser-list"></div>
+    </section>
+  `;
+
+  const panel = root.querySelector(".roadmap-panel");
+  const stops = [...root.querySelectorAll(".roadmap-stop")];
+  const routeBox = root.querySelector(".goal-route");
+  const goalChips = [...root.querySelectorAll(".goal-chip")];
+
+  const showStage = n => {
+    current = n;
+    const st = stages.find(s => s.stage === n);
+    const mods = guides.filter(g => g.stage === n);
+    stops.forEach(b => {
+      const s = Number(b.dataset.stage);
+      b.setAttribute("aria-selected", s === n ? "true" : "false");
+      b.classList.toggle("on-route", guides.some(g => g.stage === s && route.includes(g.slug)));
+    });
+    const tagClass = LEVEL_TAG_CLASS[st.level] || "tag-pemula";
+    panel.innerHTML = `
+      <div class="roadmap-panel-head">
+        <span class="tag ${tagClass}">${st.level}</span>
+        <h3>${st.stage === 0 ? "" : `Tahap ${st.stage}: `}${st.title}</h3>
+        <span class="roadmap-focus">${st.focus}</span>
+      </div>
+      <div class="module-chips">
+        ${mods.map(g => {
+          const r = route.indexOf(g.slug);
+          return `
+          <a class="module-chip${visited.has(g.slug) ? " is-done" : ""}${r > -1 ? " on-route" : ""}" href="guide.html?g=${g.slug}">
+            ${iconTileHTML(g.icon, g.color)}
+            <span class="module-chip-body">
+              <strong>${g.title}</strong>
+              <span>${g.result || g.description}</span>
+            </span>
+            ${r > -1 ? `<span class="module-chip-step">${r + 1}</span>` : visited.has(g.slug) ? `<span class="module-chip-tick" title="Sudah dibuka">${TICK}</span>` : ""}
+          </a>`;
+        }).join("")}
+      </div>
+    `;
+  };
+  stops.forEach(b => b.addEventListener("click", () => showStage(Number(b.dataset.stage))));
+
+  goalChips.forEach(c => c.addEventListener("click", () => {
+    const g = data.goals[Number(c.dataset.i)];
+    const same = c.getAttribute("aria-pressed") === "true";
+    goalChips.forEach(x => x.setAttribute("aria-pressed", "false"));
+    if (same) { route = []; routeBox.innerHTML = ""; showStage(current); return; }
+    c.setAttribute("aria-pressed", "true");
+    route = g.route.filter(s => bySlug[s]);
+    routeBox.innerHTML = `
+      <span class="goal-route-label">Rute yang disarankan</span>
+      <ol class="goal-route-list">
+        ${route.map(s => `<li><a href="guide.html?g=${s}">${bySlug[s].title}</a></li>`).join("")}
+      </ol>`;
+    showStage(bySlug[route[0]].stage);
+  }));
+
+  root.querySelector("#dept-select").addEventListener("change", e => {
+    try {
+      if (e.target.value) localStorage.setItem(DEPT_STORE_KEY, e.target.value);
+      else localStorage.removeItem(DEPT_STORE_KEY);
+    } catch (err) {}
+  });
+
+  showStage(current);
+
+  // FAQ teaser: the questions marked data-top in the FAQ page itself, so there's one source.
+  try {
+    const res = await fetch("guides/pertanyaan-umum.md", { cache: "no-store" });
+    if (res.ok) {
+      const { body } = parseFrontmatter(await res.text());
+      const tmp = document.createElement("div");
+      tmp.innerHTML = marked.parse(body);
+      const top = [...tmp.querySelectorAll("details[data-top]")];
+      const list = root.querySelector(".faq-teaser-list");
+      top.forEach(d => list.appendChild(d));
+      if (!top.length) root.querySelector(".faq-teaser").remove();
+    }
+  } catch (e) {}
 }
 
 // Accepts a bare YouTube ID, a youtu.be link, or a full watch?v= link.
@@ -329,12 +451,10 @@ function videoEmbedHTML(meta) {
   `;
 }
 
-// Reading order for the prev/next pager: orientation first, then every
-// guide grouped by stage, in the same order stage sections render on
+// Reading order for the prev/next pager: every guide grouped by stage, in the same order stage sections render on
 // the homepage.
 function flatGuideOrder(data) {
   const order = [];
-  if (data.orientation) order.push(data.orientation);
   data.stages.forEach(stage => {
     data.guides.filter(g => g.stage === stage.stage).forEach(g => order.push(g));
   });
@@ -417,23 +537,34 @@ function parseFrontmatter(raw) {
   return { meta, body: match[2] };
 }
 
+// "Inti modul" summary from frontmatter (inti-untuk / inti-hasil / inti-butuh),
+// placed right after the hook so readers who only skim still get the point.
+function insertIntiBox(root, meta) {
+  const rows = [["Untuk apa", meta["inti-untuk"]], ["Hasilnya", meta["inti-hasil"]], ["Yang dibutuhkan", meta["inti-butuh"]]].filter(r => r[1]);
+  if (!rows.length) return;
+  const box = document.createElement("div");
+  box.className = "inti-box";
+  box.innerHTML = `<span class="inti-label">Inti modul</span><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+  const body = root.querySelector(".guide-body");
+  const hook = body.querySelector(".guide-hook");
+  if (hook) hook.after(box); else body.prepend(box);
+}
+
 async function renderGuidePage() {
   const container = document.getElementById("guide-content");
   if (!container) return;
 
   const slug = getQueryParam("g");
   const data = await loadGuideData();
-  const isOrientation = data.orientation && data.orientation.slug === slug;
-  const guide = isOrientation ? data.orientation : data.guides.find(g => g.slug === slug);
+  const page = (data.pages || []).find(p => p.slug === slug);
+  const guide = page || data.guides.find(g => g.slug === slug);
 
   if (!guide) {
     container.innerHTML = `<p>Panduan tidak ditemukan. <a href="index.html">Kembali ke beranda</a>.</p>`;
     return;
   }
 
-  const stage = isOrientation
-    ? { level: "Orientasi" }
-    : data.stages.find(s => s.stage === guide.stage);
+  const stage = page ? { level: "Orientasi" } : data.stages.find(s => s.stage === guide.stage);
   document.title = `${guide.title} — Panduan Claude Massindo`;
 
   const res = await fetch(`guides/${guide.slug}.md`, { cache: "no-store" });
@@ -444,7 +575,9 @@ async function renderGuidePage() {
   const raw = await res.text();
   const { meta, body } = parseFrontmatter(raw);
   const html = marked.parse(body);
-  const tagLabel = isOrientation ? "Orientasi · Tahap 0" : `${stage.level} · Tahap ${guide.stage}`;
+  const tagLabel = page ? page.label
+    : guide.stage === 0 ? "Mulai di sini · Tahap 0"
+    : `${stage.level} · Tahap ${guide.stage}`;
 
   container.innerHTML = `
     <a class="back-link" href="index.html">← Kembali ke beranda</a>
@@ -456,9 +589,11 @@ async function renderGuidePage() {
       ${videoEmbedHTML(meta)}
       ${html}
     </div>
-    ${pagerHTML(data, guide.slug)}
+    ${page ? "" : pagerHTML(data, guide.slug)}
     ${clinicRibbonHTML()}
   `;
+  insertIntiBox(container, meta);
+  if (!page) markVisited(guide.slug);
   decorateUsecaseCards(container);
   decorateReadingList(container);
   buildDeptPickers(container);

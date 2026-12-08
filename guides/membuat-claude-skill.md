@@ -1,11 +1,14 @@
 ---
 title: Membuat Claude Skill
 stage: 5
-version: 0.5 (pengantar Skill = SOP / melatih anak buah dengan visual; screenshot di setiap langkah; cara memanggil Skill dengan "/")
+version: 0.6 (penjadwalan dipindah ke modul Membuat Scheduled Task; kartu keuntungan digabung ke peta SOP; tips nama Skill)
 tanggal: 2026-12-08
+inti-untuk: Tugas yang caranya selalu sama setiap kali
+inti-hasil: Cara kerja tersimpan, dipanggil dengan "/" atau satu kalimat pendek
+inti-butuh: Satu tugas yang sudah berhasil dikerjakan di chat
 ---
 
-<p class="guide-hook">Ada tugas yang caranya selalu sama setiap bulan, tapi tetap harus dijelaskan ulang setiap kali: urutan pengecekannya, format laporannya, istilah yang dipakai. Kalau orang yang biasa mengerjakannya sedang cuti, yang lain terpaksa menebak caranya. Skill menyimpan cara kerja itu sebagai instruksi standar yang bisa dipakai siapa saja, dan bahkan bisa dijadwalkan supaya berjalan sendiri.</p>
+<p class="guide-hook">Ada tugas yang caranya selalu sama setiap bulan, tapi tetap harus dijelaskan ulang setiap kali: urutan pengecekannya, format laporannya, istilah yang dipakai. Kalau orang yang biasa mengerjakannya sedang cuti, yang lain terpaksa menebak caranya. Skill menyimpan cara kerja itu sebagai instruksi standar yang bisa dipakai siapa saja.</p>
 
 ## Apa itu Claude Skill
 
@@ -41,26 +44,7 @@ Cara paling mudah memahaminya: membuat Skill sama seperti melatih anak buah baru
   </div>
 </div>
 
-Bedanya, Skill tidak lupa dan tidak perlu diajari ulang. Keuntungannya untuk tim:
-
-<div class="capability-grid capability-grid--2">
-  <div class="capability">
-    <div class="icon-tile icon-tile--blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></div>
-    <div><strong>Hasil lebih seragam</strong><span>Format, urutan, dan istilahnya sama setiap kali, siapa pun yang memakai.</span></div>
-  </div>
-  <div class="capability">
-    <div class="icon-tile icon-tile--yellow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
-    <div><strong>Hemat waktu</strong><span>Tidak perlu menjelaskan ulang. Cukup satu kalimat pendek, atau ketik "/" lalu pilih Skill-nya.</span></div>
-  </div>
-  <div class="capability">
-    <div class="icon-tile icon-tile--green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="2.8"/><circle cx="16" cy="9" r="2.8"/><path d="M3 19c.5-2.8 2.4-4.3 5-4.3s4.5 1.5 5 4.3M11 19c.5-2.8 2.4-4.3 5-4.3s4.5 1.5 5 4.3"/></svg></div>
-    <div><strong>Tidak bergantung pada satu orang</strong><span>Cara kerja tim tersimpan, jadi aman saat ada yang cuti atau pindah bagian.</span></div>
-  </div>
-  <div class="capability">
-    <div class="icon-tile icon-tile--pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l5-5 4 3 7-8"/><path d="M15 8h5v5"/></svg></div>
-    <div><strong>Makin sering dikoreksi, makin pas</strong><span>Setiap koreksi yang disimpan lewat Update membuat hasil berikutnya lebih tepat.</span></div>
-  </div>
-</div>
+Bedanya, Skill tidak lupa dan tidak perlu diajari ulang. Makin sering dikoreksi, makin pas hasilnya:
 
 <div class="skill-growth">
   <span class="skill-growth-label">Contoh: Skill ringkasan retur dari minggu ke minggu</span>
@@ -140,7 +124,7 @@ Cara paling mudah: kerjakan tugasnya dulu di chat biasa sampai hasilnya pas, lal
     <figure class="guide-figure step-figure"><img src="assets/img/skill/langkah-jadikan-skill.webp" alt="Pesan Jadikan cara kerja tadi sebuah Skill (1) dan pertanyaan pilihan ganda dari Claude (2), dilingkari merah." loading="lazy"></figure>
   </li>
   <li>
-    Claude menyusun Skill-nya dan menampilkan kartu <strong>Save plugin</strong> (Skill disimpan sebagai plugin). Isinya bisa dibaca dulu lewat <strong>Content</strong>, lalu klik <strong>Save</strong> (1).
+    Claude menyusun Skill-nya dan menampilkan kartu <strong>Save plugin</strong> (Skill disimpan sebagai plugin). Isinya bisa dibaca dulu lewat <strong>Content</strong>, lalu klik <strong>Save</strong> (1). Pastikan namanya jelas dan menggambarkan satu tugas, misalnya <em>ringkasan-retur-mingguan</em>, supaya mudah dicari saat mengetik "/".
     <figure class="guide-figure step-figure"><img src="assets/img/skill/langkah-simpan-skill.webp" alt="Kartu Save plugin untuk skill /ringkasan-retur-mingguan, dengan tombol Save dilingkari merah." loading="lazy"></figure>
   </li>
   <li>
@@ -148,7 +132,7 @@ Cara paling mudah: kerjakan tugasnya dulu di chat biasa sampai hasilnya pas, lal
     <figure class="guide-figure step-figure"><img src="assets/img/skill/langkah-uji-skill.webp" alt="Chat baru dengan file data retur minggu 2 dan prompt ringkasan retur mingguan, dilingkari merah." loading="lazy"></figure>
     <div class="slash-demo">
       <span class="slash-demo-label">Cara lebih cepat: panggil Skill dengan "/"</span>
-      <p>Tidak perlu menulis kalimat lengkap. Ketik <kbd>/</kbd> di kotak chat, pilih Skill-nya dari daftar yang muncul, lampirkan file, lalu kirim. Cara ini juga memastikan Claude memakai Skill yang tepat.</p>
+      <p>Ketik <kbd>/</kbd> di kotak chat, pilih Skill-nya, lampirkan file, lalu kirim. Cara ini memastikan Claude memakai Skill yang tepat.</p>
       <div class="slash-mock" aria-hidden="true">
         <div class="slash-menu">
           <div class="slash-item"><b>/ringkasan-retur-mingguan</b><span>Ringkas file retur mingguan per toko: total unit, alasan terbanyak, catatan temuan.</span></div>
@@ -174,36 +158,12 @@ Cara paling mudah: kerjakan tugasnya dulu di chat biasa sampai hasilnya pas, lal
   </li>
 </ol>
 
-**Cara lain:** Skill juga bisa di-upload sebagai file ZIP lewat menu **Plugins**: klik **Add**, lalu pilih opsi untuk upload skill. Cara ini biasanya dipakai kalau Skill-nya dibuat orang lain atau sudah disiapkan tim. Pembuatan dan pemakaian Skill butuh fitur *Create and edit files* yang aktif; di akun Team biasanya sudah aktif dari admin.
+**Cara lain:** Skill yang sudah disiapkan orang lain bisa di-upload sebagai file ZIP lewat **Plugins** → **Add**.
 
-## Langkah berikutnya: jadwalkan Skill
-
-Kalau Skill dipakai untuk tugas yang waktunya tetap, misalnya rekap setiap Senin pagi, Skill itu bisa dijadikan **Scheduled Task**: tugas yang berjalan otomatis sesuai jadwal, tanpa perlu diketik ulang.
-
-<div class="concept-grid">
-  <div class="concept-card concept-card--blue">
-    <span class="concept-num">MANUAL</span>
-    <strong>Harus diingat dan dijalankan sendiri</strong>
-    <span class="desc">Prompt yang sama diketik ulang tiap minggu, dan mudah terlewat saat sedang sibuk.</span>
-  </div>
-  <div class="concept-card concept-card--green">
-    <span class="concept-num">TERJADWAL</span>
-    <strong>Jalan sendiri sesuai jadwal</strong>
-    <span class="desc">Claude menjalankan instruksi yang sama otomatis, tinggal diperiksa hasilnya.</span>
-  </div>
+<div class="try-callout">
+  <span class="try-badge">LANJUT</span>
+  <p><strong>Skill yang sudah stabil bisa dijadwalkan.</strong> Misalnya ringkasan retur berjalan sendiri setiap Senin pagi. Caranya ada di modul <a href="guide.html?g=membuat-scheduled-task">Membuat Scheduled Task</a>.</p>
 </div>
-
-<div class="chat-mockup">
-  <span class="chat-label">Instruksi tugas terjadwal</span>
-  Setiap Senin jam 7 pagi, jalankan Skill "ringkasan retur mingguan" untuk data retur minggu lalu di folder Google Drive "Retur 2026". Tampilkan hasilnya sebagai tabel singkat.
-</div>
-
-1. Klik **Scheduled** (Terjadwal) di sidebar kiri aplikasi Claude.
-2. Klik **New task**, lalu **Create with Claude**.
-3. Jelaskan tugasnya dan jadwalnya, lalu jawab pertanyaan pilihan ganda dari Claude.
-4. Periksa nama, jadwal, dan instruksinya, lalu klik **Schedule**.
-
-Contoh di atas membaca Google Drive, jadi perlu konektor (lihat [Memakai Konektor](guide.html?g=memakai-konektor)). Jadwal bisa diatur per jam, harian, mingguan, hanya hari kerja, atau dijalankan manual. Tugas berjalan di cloud, jadi tetap jalan walau laptop tertutup. Pengecualiannya: kalau tugas memakai folder di laptop, laptop harus menyala dan aplikasi Claude Desktop terbuka. Cara lain: pilih **Set up manually** di langkah 2 untuk mengisi nama, instruksi, dan jadwal sendiri tanpa tanya-jawab. Di tampilan Claude terbaru, tugas dan jadwalnya juga cukup dijelaskan langsung di chat.
 
 ## Kesalahan Umum
 
@@ -214,11 +174,11 @@ Contoh di atas membaca Google Drive, jadi perlu konektor (lihat [Memakai Konekto
   </div>
   <div class="mistake-card">
     <span class="mistake-x">×</span>
-    <p>Langsung menjadwalkan Skill yang belum diuji, jadi kesalahannya baru ketahuan setelah berulang kali terkirim.</p>
+    <p>Satu Skill dipakai untuk beberapa tugas berbeda sekaligus. Lebih baik satu Skill untuk satu tugas, dengan nama yang jelas.</p>
   </div>
   <div class="mistake-card">
     <span class="mistake-x">×</span>
-    <p>Tidak pernah memeriksa hasil tugas terjadwal karena merasa sudah berjalan otomatis.</p>
+    <p>Langsung membagikan Skill ke tim sebelum diuji di beberapa data yang berbeda.</p>
   </div>
 </div>
 
@@ -226,7 +186,6 @@ Contoh di atas membaca Google Drive, jadi perlu konektor (lihat [Memakai Konekto
 
 - [Gunakan keterampilan di Claude](https://support.claude.com/id/articles/12512180-gunakan-keterampilan-di-claude) — *artikel Claude Help Center (Bahasa Indonesia)*
 - [Cara membuat keterampilan khusus](https://support.claude.com/id/articles/12512198-how-to-create-custom-skills) — *artikel Claude Help Center (Bahasa Indonesia)*
-- [Jadwalkan tugas berulang di Claude Cowork](https://support.claude.com/id/articles/13854387-jadwalkan-tugas-berulang-di-claude-cowork) — *artikel Claude Help Center (Bahasa Indonesia)*
 
 <div class="tryout">
   <span class="tryout-heading">Coba ini</span>

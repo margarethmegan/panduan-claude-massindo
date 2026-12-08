@@ -3,6 +3,9 @@ title: Memakai Konektor
 stage: 5
 version: 0.5 (logo di kartu konektor)
 tanggal: 2026-12-08
+inti-untuk: Bekerja langsung dengan Google Drive, Gmail, dan Sheets
+inti-hasil: Tanpa download dan upload bolak-balik
+inti-butuh: Konektor yang sudah ditambahkan admin, dan login akun kerja
 ---
 
 <p class="guide-hook">File kerja tim sudah tersimpan rapi di Google Drive atau Sheets, tapi untuk minta bantuan Claude, file itu harus di-download lalu di-upload lagi, dan hasilnya disalin balik secara manual. Langkah bolak-balik ini terasa sepele, sampai harus diulang setiap hari. Konektor menghubungkan Claude langsung ke tempat file itu berada.</p>
@@ -94,7 +97,7 @@ Perubahannya terlihat langsung di panel samping chat, dan tandanya langsung munc
 1. Di chat baru, klik tombol **+** di kotak chat, lalu arahkan ke **Connectors** (Konektor) untuk melihat dan menambah konektor.
 2. Cari konektor yang dibutuhkan, misalnya Google Drive, lalu klik **Connect** (Hubungkan).
 3. Login dengan akun Google kerja dan setujui izin yang diminta.
-4. Kembali ke chat. Lewat tombol **+** → **Connectors**, pastikan konektor tersebut aktif untuk chat ini. Konektor bisa dinyalakan dan dimatikan per chat.
+4. Kembali ke chat. Lewat tombol **+** → **Connectors**, pastikan konektor tersebut aktif untuk chat ini. Konektor bisa dinyalakan dan dimatikan per chat. Matikan konektor yang tidak dibutuhkan, karena konektor yang aktif ikut menghabiskan batas pemakaian.
 5. Tulis prompt yang menyebut nama file atau topiknya, misalnya: "Cari file terbaru tentang retur di Drive dan ringkas dalam 5 poin."
 6. Kalau Claude meminta persetujuan untuk mengubah, mengirim, atau membagikan sesuatu, baca dulu isinya sebelum menyetujui.
 
