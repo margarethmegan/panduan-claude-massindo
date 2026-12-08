@@ -395,6 +395,8 @@ a:hover { text-decoration: underline; }
   gap: 12px;
   margin: 20px 0;
 }
+.concept-grid--2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 640px) { .concept-grid--2 { grid-template-columns: 1fr; } }
 .concept-card {
   border-radius: 14px;
   padding: 18px;

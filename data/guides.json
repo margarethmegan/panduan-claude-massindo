@@ -1,5 +1,5 @@
 {
-  "siteVersion": "20261208f",
+  "siteVersion": "20261208g",
   "stages": [
     {
       "stage": 0,
@@ -58,6 +58,26 @@
       "icon": "laptop",
       "color": "green",
       "result": "Sudah login dan tahu tombol-tombol penting"
+    },
+    {
+      "slug": "download-claude-desktop",
+      "title": "Download Aplikasi Claude Desktop",
+      "stage": 0,
+      "description": "Cara download dan install aplikasi Claude di laptop Mac atau Windows, plus aplikasi HP.",
+      "status": "draft",
+      "icon": "laptop",
+      "color": "yellow",
+      "result": "Claude terpasang di laptop"
+    },
+    {
+      "slug": "kebiasaan-terbaik",
+      "title": "Kebiasaan Terbaik Memakai Claude",
+      "stage": 0,
+      "description": "Modul mana untuk tugas apa, dan kebiasaan sederhana seperti satu tugas satu chat, pekerjaan baru Project baru.",
+      "status": "draft",
+      "icon": "check",
+      "color": "pink",
+      "result": "Tahu harus mulai dari modul mana"
     },
     {
       "slug": "menulis-prompt-terstruktur",
@@ -121,13 +141,13 @@
     },
     {
       "slug": "memakai-web-search-dan-riset",
-      "title": "Memakai Web Search dan Riset",
+      "title": "Claude sebagai Asisten Riset",
       "stage": 3,
-      "description": "Cara mencari jawaban dari luar dan memeriksa sumbernya.",
+      "description": "Minta Claude mencari dan merangkum info dari internet, lalu atur sumbernya: situs tertentu, info terbaru, atau jurnal ilmiah.",
       "status": "draft",
       "icon": "globe",
       "color": "pink",
-      "result": "Info terbaru lengkap dengan sumber"
+      "result": "Riset dari sumber pilihan, lengkap dengan link"
     },
     {
       "slug": "membuat-artifact",

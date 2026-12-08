@@ -45,7 +45,7 @@ Semua chat tersinkron, jadi chat yang dimulai di laptop bisa dilanjutkan di HP.
   </div>
 </div>
 
-Aplikasi desktop belum ada di laptop? Download dari [claude.com/download](https://claude.com/download), pilih versi Mac atau Windows, jalankan installer-nya, lalu login dengan email kerja.
+Aplikasi desktop belum ada di laptop? Langkah download dan install-nya ada di [Download Aplikasi Claude Desktop](guide.html?g=download-claude-desktop).
 
 ## Mengenal kotak chat
 

@@ -244,7 +244,7 @@ function buildSlideshows(root) {
 
 // Must match "siteVersion" in data/guides.json and the ?v= on site.js/style.css
 // in every .html file. Bump all three together on every release.
-const ASSET_VERSION = "20261208f";
+const ASSET_VERSION = "20261208g";
 
 async function loadGuideData() {
   const res = await fetch("data/guides.json", { cache: "no-store" });
