@@ -1,7 +1,7 @@
 ---
 title: Mulai di Sini - Orientasi
 stage: 0
-version: 0.7 (urutan baru: coba sekarang setelah peran; perbaikan klaim; peran Claude 2x2 dengan ilustrasi, dipindah ke atas; "Kenapa Massindo" lebih visual; peta perjalanan per tahap; tugas pertama yang bisa langsung dicoba)
+version: 0.8 (ilustrasi peran diganti visual HTML minimalis; urutan baru: coba sekarang setelah peran; perbaikan klaim; peran Claude 2x2 dengan ilustrasi, dipindah ke atas; "Kenapa Massindo" lebih visual; peta perjalanan per tahap; tugas pertama yang bisa langsung dicoba)
 tanggal: 2026-12-08
 ---
 
@@ -29,7 +29,15 @@ Tidak perlu belajar hal teknis dulu. Keempat peran ini sudah bisa dipakai hari i
     </div>
     <p class="role-card-desc">Email, pengumuman, balasan komplain. Drafnya jadi dalam hitungan detik, tinggal dibaca dan diedit.</p>
     <p class="role-card-ask"><span>Contoh permintaan</span>"Buatkan balasan yang sopan untuk pelanggan yang kasurnya belum sampai."</p>
-    <img src="assets/img/orientasi/peran-penulis-draf.webp" alt="Ilustrasi: pelanggan mengeluh 'Kasur saya belum sampai.' Claude menulis draf balasan: 'Maaf ya, Bu. Boleh minta nomor pesanannya supaya kami bisa cek?' Karyawan tinggal membaca dan menyetujui." loading="lazy">
+    <div class="role-result" aria-label="Contoh hasil: draf balasan email">
+      <span class="role-result-label">Hasil dari Claude</span>
+      <div class="rr-doc">
+        <span class="rr-doc-head">Draf balasan</span>
+        <p>Maaf atas keterlambatannya, Bu. Boleh minta nomor pesanannya supaya kami bisa cek posisi pengirimannya?</p>
+        <span class="rr-line"></span><span class="rr-line rr-line--short"></span>
+      </div>
+      <span class="rr-foot">Tinggal dibaca, diedit, lalu dikirim</span>
+    </div>
   </div>
   <div class="role-card role-card--brainstorming">
     <div class="role-card-head">
@@ -38,7 +46,14 @@ Tidak perlu belajar hal teknis dulu. Keempat peran ini sudah bisa dipakai hari i
     </div>
     <p class="role-card-desc">Lemparkan ide mentah. Claude mengembangkannya, memberi sudut pandang lain, atau menawarkan beberapa pilihan.</p>
     <p class="role-card-ask"><span>Contoh permintaan</span>"Beri 3 ide supaya pelanggan lebih mudah memilih kasur di showroom."</p>
-    <img src="assets/img/orientasi/peran-teman-brainstorming.webp" alt="Ilustrasi: karyawan bertanya 'Ada ide supaya pelanggan lebih mudah memilih kasur?' Claude menjawab 'Aku punya tiga ide!': kuis tidur, kartu perbandingan, dan pojok coba kasur." loading="lazy">
+    <div class="role-result" aria-label="Contoh hasil: tiga ide">
+      <span class="role-result-label">Hasil dari Claude</span>
+      <ol class="rr-ideas">
+        <li><b>Kuis tidur singkat</b> posisi tidur dan keluhan, lalu rekomendasi</li>
+        <li><b>Kartu perbandingan</b> di setiap kasur: empuk, pegas, garansi</li>
+        <li><b>Pojok coba kasur</b> dengan bantal sesuai posisi tidur</li>
+      </ol>
+    </div>
   </div>
   <div class="role-card role-card--analis">
     <div class="role-card-head">
@@ -47,7 +62,15 @@ Tidak perlu belajar hal teknis dulu. Keempat peran ini sudah bisa dipakai hari i
     </div>
     <p class="role-card-desc">Membaca file Excel atau PDF yang panjang, lalu langsung menarik intinya: angka penting, pola, dan anomali.</p>
     <p class="role-card-ask"><span>Contoh permintaan</span>"Dari file pengiriman ini, area mana yang paling sering terlambat?"</p>
-    <img src="assets/img/orientasi/peran-analis-cepat.webp" alt="Ilustrasi: Claude membaca tabel Excel pengiriman per area dan menyimpulkan '6 dari 8 pengiriman terlambat ada di Area Barat.'" loading="lazy">
+    <div class="role-result" aria-label="Contoh hasil: Area Barat paling sering terlambat">
+      <span class="role-result-label">Hasil dari Claude</span>
+      <div class="rr-bars">
+        <div class="rr-bar rr-bar--top"><span>Barat</span><i style="width:100%"></i><b>6</b></div>
+        <div class="rr-bar"><span>Timur</span><i style="width:17%"></i><b>1</b></div>
+        <div class="rr-bar"><span>Utara</span><i style="width:17%"></i><b>1</b></div>
+      </div>
+      <span class="rr-foot">6 dari 8 pengiriman terlambat ada di Area Barat (data contoh)</span>
+    </div>
   </div>
   <div class="role-card role-card--riset">
     <div class="role-card-head">
@@ -56,7 +79,14 @@ Tidak perlu belajar hal teknis dulu. Keempat peran ini sudah bisa dipakai hari i
     </div>
     <p class="role-card-desc">Mencari info terbaru di internet dan merangkumnya, lengkap dengan sumber yang bisa dicek sendiri. Pastikan web search sudah dinyalakan.</p>
     <p class="role-card-ask"><span>Contoh permintaan</span>"Kapan pameran furnitur IFEX berikutnya? Sertakan sumbernya."</p>
-    <img src="assets/img/orientasi/peran-asisten-riset.webp" alt="Ilustrasi: karyawan bertanya 'Pameran furnitur berikutnya kapan?' Claude menemukan IFEX 2027, 24–27 Februari 2027 di ICE BSD City, dengan sumber ifexindonesia.com." loading="lazy">
+    <div class="role-result" aria-label="Contoh hasil: jawaban singkat dengan sumber">
+      <span class="role-result-label">Hasil dari Claude</span>
+      <div class="rr-doc">
+        <span class="rr-line"></span><span class="rr-line"></span><span class="rr-line rr-line--short"></span>
+        <div class="rr-sources"><span>[1] Situs resmi pameran</span><span>[2] Berita industri</span></div>
+      </div>
+      <span class="rr-foot">Setiap fakta ada sumbernya, bisa diklik dan dicek</span>
+    </div>
   </div>
 </div>
 

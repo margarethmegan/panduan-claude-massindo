@@ -1657,10 +1657,50 @@ footer {
   display: block; font-family: "JetBrains Mono", monospace; font-size: 0.66rem; font-weight: 400;
   letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.8; margin-bottom: 3px;
 }
-.role-card img {
-  display: block; margin: auto -20px 0; width: calc(100% + 40px); max-width: none; height: auto;
-  border-top: 1px solid var(--line);
+/* Minimal "what Claude sends back" panel at the bottom of each role card. */
+.role-result {
+  margin: auto -20px 0; padding: 14px 20px 18px; background: var(--bg);
+  border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px;
 }
+.role-result-label {
+  font-family: "JetBrains Mono", monospace; font-size: 0.66rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--role-ink); opacity: 0.8;
+}
+.rr-doc {
+  background: var(--white); border: 1px solid var(--line); border-left: 3px solid var(--role);
+  border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 7px;
+}
+.rr-doc-head { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+.guide-body .rr-doc p { margin: 0; font-size: 0.86rem; line-height: 1.5; color: var(--ink-soft); }
+.rr-line { display: block; height: 7px; border-radius: 4px; background: var(--bg-deep); width: 100%; }
+.rr-line--short { width: 58%; }
+.rr-foot { font-size: 0.8rem; color: var(--ink-soft); }
+.rr-sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.rr-sources span {
+  font-size: 0.72rem; padding: 3px 9px; border-radius: 999px;
+  background: var(--role-soft); color: var(--role-ink);
+}
+.guide-body ol.rr-ideas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; counter-reset: idea; }
+.guide-body ol.rr-ideas li {
+  counter-increment: idea; position: relative; margin: 0; padding: 8px 12px 8px 42px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 10px;
+  font-size: 0.84rem; line-height: 1.45; color: var(--ink-soft);
+}
+.guide-body ol.rr-ideas li::before {
+  content: counter(idea); position: absolute; left: 12px; top: 8px; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--role-soft); color: var(--role-ink);
+  font-size: 0.72rem; font-weight: 600; display: grid; place-items: center;
+}
+.rr-ideas b { display: block; color: var(--ink); font-weight: 600; }
+.rr-bars {
+  background: var(--white); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+}
+.rr-bar { display: grid; grid-template-columns: 46px 1fr 18px; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--ink-soft); }
+.rr-bar i { display: block; height: 10px; border-radius: 5px; background: var(--bg-deep); }
+.rr-bar b { font-weight: 600; text-align: right; color: var(--ink-soft); }
+.rr-bar--top i { background: var(--role); }
+.rr-bar--top span, .rr-bar--top b { color: var(--ink); font-weight: 600; }
 
 /* Workday before/after: two stacked bars. Pink = repetitive work,
    navy = thinking work, striped yellow = the part Claude now handles. */
