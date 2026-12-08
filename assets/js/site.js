@@ -244,7 +244,7 @@ function buildSlideshows(root) {
 
 // Must match "siteVersion" in data/guides.json and the ?v= on site.js/style.css
 // in every .html file. Bump all three together on every release.
-const ASSET_VERSION = "20261208h";
+const ASSET_VERSION = "20261208i";
 
 async function loadGuideData() {
   const res = await fetch("data/guides.json", { cache: "no-store" });
@@ -351,7 +351,7 @@ async function drawHomepage(root) {
       <div class="roadmap-top">
         <div>
           <h2>Peta belajar</h2>
-          <p class="roadmap-sub">Enam tahap, dari kenalan sampai otomatis. Klik satu tahap untuk langsung ke modulnya.</p>
+          <p class="roadmap-sub">Enam tahap, dari kenalan sampai membuat dashboard untuk tim. Klik satu tahap untuk langsung ke modulnya.</p>
         </div>
         <div class="progress-box">
           <div class="progress-text"><strong>${doneCount}</strong> dari ${guides.length} modul sudah dibuka</div>

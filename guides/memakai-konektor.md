@@ -1,6 +1,6 @@
 ---
 title: Memakai Konektor
-stage: 5
+stage: 4
 version: 0.5 (logo di kartu konektor)
 tanggal: 2026-12-08
 inti-untuk: Bekerja langsung dengan Google Drive, Gmail, dan Sheets

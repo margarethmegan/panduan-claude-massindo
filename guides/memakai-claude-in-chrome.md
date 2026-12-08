@@ -1,7 +1,7 @@
 ---
 title: Memakai Claude in Chrome
-stage: 5
-version: 0.5 (video pengantar resmi di awal modul)
+stage: 4
+version: 0.6 (screenshot Chrome Web Store + claude.com/chrome, ilustrasi pin, panel, dan mode)
 tanggal: 2026-12-08
 inti-untuk: Situs yang perlu login, diklik, atau diisi
 inti-hasil: Halaman web dibaca dan dibandingkan oleh Claude
@@ -107,14 +107,33 @@ Web search kadang tidak cukup, karena banyak halaman tidak bisa dibuka lewat pen
 
 ## Langkah-langkah
 
-1. Buka Chrome, cari **Claude** di Chrome Web Store, lalu klik **Add to Chrome** (Tambahkan ke Chrome).
-2. Login dengan akun Claude kerja, lalu setujui izin yang diminta ekstensi.
-3. Klik ikon puzzle di pojok kanan atas Chrome, lalu pin ikon **Claude** supaya selalu terlihat.
-4. Buka halaman yang ingin dikerjakan, lalu klik ikon Claude. Panel Claude muncul di sisi kanan browser.
-5. Pilih mode lewat menu di kotak chat. Ada tiga: **Manually approve** (Claude bertanya sebelum setiap tindakan), **Automatically approve** (Claude terus bekerja, dan tindakan berisiko diperiksa serta diblokir otomatis), dan **Skip all approvals** (Claude bekerja tanpa meminta persetujuan). Untuk awal, pilih **Manually approve**.
-6. Buka hanya tab yang dibutuhkan untuk tugas itu, lalu tulis permintaan seperti contoh di atas. Saat Claude meminta izin di sebuah situs, pilih izinkan sekali, selalu izinkan di situs itu, atau tolak.
+<ol class="step-list">
+  <li>
+    Buka Chrome, lalu buka <a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener">halaman ekstensi Claude di Chrome Web Store</a>. Pastikan penerbitnya <strong>claude.com</strong> dengan tanda centang biru (1), supaya tidak salah pasang ekstensi tiruan. Klik <strong>Add to Chrome</strong> (2).
+    <figure class="guide-figure step-figure"><img src="assets/img/chrome/langkah-web-store.webp" alt="Halaman ekstensi Claude di Chrome Web Store: penerbit claude.com dengan tanda centang (1) dan tombol Add to Chrome (2) dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>Login dengan akun Claude kerja, lalu setujui izin yang diminta ekstensi.</li>
+  <li>
+    Klik ikon puzzle di pojok kanan atas Chrome (1), lalu klik ikon pin di samping <strong>Claude</strong> (2) supaya ikonnya selalu terlihat.
+    <figure class="guide-figure step-figure"><img src="assets/img/chrome/ilustrasi-pin.webp" alt="Ilustrasi toolbar Chrome: ikon puzzle (1) dan baris Claude dengan ikon pin di menu Extensions (2) dilingkari merah." loading="lazy"><figcaption class="guide-figure-caption">Ilustrasi sederhana. Tampilan asli di Chrome bisa sedikit berbeda.</figcaption></figure>
+  </li>
+  <li>
+    Buka halaman yang ingin dikerjakan, lalu klik ikon Claude (1). Panel Claude muncul di sisi kanan browser (2).
+    <figure class="guide-figure step-figure"><img src="assets/img/chrome/ilustrasi-buka-panel.webp" alt="Ilustrasi Chrome: ikon Claude di toolbar (1) dan panel Claude di sisi kanan browser (2) dilingkari merah." loading="lazy"><figcaption class="guide-figure-caption">Ilustrasi sederhana. Tampilan asli di Chrome bisa sedikit berbeda.</figcaption></figure>
+  </li>
+  <li>
+    Pilih mode lewat menu di kotak chat (2). Ada tiga: <strong>Manually approve</strong> (Claude bertanya sebelum setiap tindakan), <strong>Automatically approve</strong> (Claude terus bekerja, dan tindakan berisiko diperiksa serta diblokir otomatis), dan <strong>Skip all approvals</strong> (Claude bekerja tanpa meminta persetujuan). Untuk awal, pilih <strong>Manually approve</strong> (1).
+    <figure class="guide-figure step-figure"><img src="assets/img/chrome/ilustrasi-pilih-mode.webp" alt="Ilustrasi panel Claude: pilihan Manually approve di menu mode (1) dan tombol menu mode di kotak chat (2) dilingkari merah." loading="lazy"><figcaption class="guide-figure-caption">Ilustrasi sederhana. Tampilan asli di Chrome bisa sedikit berbeda.</figcaption></figure>
+  </li>
+  <li>Buka hanya tab yang dibutuhkan untuk tugas itu, lalu tulis permintaan seperti contoh di atas. Saat Claude meminta izin di sebuah situs, pilih izinkan sekali, selalu izinkan di situs itu, atau tolak.</li>
+</ol>
 
 **Cara lain:**
+
+- **Dari claude.com/chrome:** buka [claude.com/chrome](https://claude.com/chrome), lalu klik **Add to Chrome**.
+
+<figure class="guide-figure step-figure"><img src="assets/img/chrome/cara-lain-claude-com.webp" alt="Halaman claude.com/chrome dengan tombol Add to Chrome dilingkari merah (1)." loading="lazy"></figure>
+
 - **Dari aplikasi Claude Desktop:** nyalakan Claude in Chrome di **Customize → Connectors**, lalu aktifkan di chat atau Cowork.
 - **Tanpa ekstensi:** simpan halaman sebagai PDF, lalu upload ke chat biasa.
 

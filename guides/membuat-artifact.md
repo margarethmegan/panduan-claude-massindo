@@ -1,6 +1,6 @@
 ---
 title: Membuat Artifact
-stage: 4
+stage: 5
 version: 0.5 (dashboard contoh bisa dicoba langsung; screenshot di setiap langkah)
 tanggal: 2026-12-08
 inti-untuk: Dashboard, kalkulator, checklist, atau tracker

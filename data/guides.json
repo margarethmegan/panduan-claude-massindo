@@ -1,5 +1,5 @@
 {
-  "siteVersion": "20261208h",
+  "siteVersion": "20261208i",
   "stages": [
     {
       "stage": 0,
@@ -21,21 +21,21 @@
     },
     {
       "stage": 3,
-      "title": "Project dan riset",
+      "title": "Project, Skill, dan riset",
       "level": "Intermediate",
-      "focus": "Berhenti menjelaskan ulang konteks yang sama"
+      "focus": "Berhenti menjelaskan ulang konteks dan cara kerja yang sama"
     },
     {
       "stage": 4,
-      "title": "Artifact dan hasil kerja",
-      "level": "Intermediate",
-      "focus": "Membuat sesuatu, bukan cuma jawaban"
+      "title": "Konektor dan browser",
+      "level": "Advanced",
+      "focus": "Claude membaca langsung dari Drive, Gmail, dan halaman web"
     },
     {
       "stage": 5,
-      "title": "Skill, konektor, dan tugas otomatis",
+      "title": "Artifact dan hasil kerja",
       "level": "Advanced",
-      "focus": "Membuat cara kerja yang bisa diulang dan berjalan sendiri"
+      "focus": "Membuat sesuatu yang bisa dipakai tim, bukan cuma jawaban"
     }
   ],
   "guides": [
@@ -150,19 +150,9 @@
       "result": "Riset dari sumber pilihan, lengkap dengan link"
     },
     {
-      "slug": "membuat-artifact",
-      "title": "Membuat Artifact",
-      "stage": 4,
-      "description": "Ubah data mentah jadi dashboard, kalkulator, atau tracker yang bisa dipakai dan dibagikan.",
-      "status": "draft",
-      "icon": "window",
-      "color": "yellow",
-      "result": "Dashboard yang bisa dibagikan ke tim"
-    },
-    {
       "slug": "membuat-claude-skill",
       "title": "Membuat Claude Skill",
-      "stage": 5,
+      "stage": 3,
       "description": "Simpan cara kerja yang selalu sama sebagai Skill, supaya hasilnya seragam siapa pun yang menjalankan.",
       "status": "draft",
       "icon": "puzzle",
@@ -170,19 +160,9 @@
       "result": "Cara kerja tim tersimpan dan seragam"
     },
     {
-      "slug": "memakai-konektor",
-      "title": "Memakai Konektor",
-      "stage": 5,
-      "description": "Hubungkan Claude ke Google Drive, Gmail, atau Sheets supaya bisa membaca file langsung dari sumbernya.",
-      "status": "draft",
-      "icon": "plug",
-      "color": "blue",
-      "result": "Baca langsung dari Drive dan Gmail"
-    },
-    {
       "slug": "membuat-scheduled-task",
       "title": "Membuat Scheduled Task",
-      "stage": 5,
+      "stage": 3,
       "description": "Jadwalkan Skill atau instruksi supaya berjalan sendiri setiap jam, setiap hari, atau setiap minggu.",
       "status": "draft",
       "icon": "clock",
@@ -190,14 +170,34 @@
       "result": "Laporan rutin jalan sendiri sesuai jadwal"
     },
     {
+      "slug": "memakai-konektor",
+      "title": "Memakai Konektor",
+      "stage": 4,
+      "description": "Hubungkan Claude ke Google Drive, Gmail, atau Sheets supaya bisa membaca file langsung dari sumbernya.",
+      "status": "draft",
+      "icon": "plug",
+      "color": "blue",
+      "result": "Baca langsung dari Drive dan Gmail"
+    },
+    {
       "slug": "memakai-claude-in-chrome",
       "title": "Memakai Claude in Chrome",
-      "stage": 5,
+      "stage": 4,
       "description": "Pakai Claude langsung di browser Chrome untuk membuka, membaca, dan mengisi halaman web.",
       "status": "draft",
       "icon": "browser",
       "color": "blue",
       "result": "Halaman web dibaca dan dibandingkan Claude"
+    },
+    {
+      "slug": "membuat-artifact",
+      "title": "Membuat Artifact",
+      "stage": 5,
+      "description": "Ubah data mentah jadi dashboard, kalkulator, atau tracker yang bisa dipakai dan dibagikan.",
+      "status": "draft",
+      "icon": "window",
+      "color": "yellow",
+      "result": "Dashboard yang bisa dibagikan ke tim"
     }
   ],
   "pages": [

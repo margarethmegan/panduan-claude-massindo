@@ -1,6 +1,6 @@
 ---
 title: Membuat Claude Skill
-stage: 5
+stage: 3
 version: 0.6 (penjadwalan dipindah ke modul Membuat Scheduled Task; kartu keuntungan digabung ke peta SOP; tips nama Skill)
 tanggal: 2026-12-08
 inti-untuk: Tugas yang caranya selalu sama setiap kali
@@ -73,7 +73,7 @@ Bedanya, Skill tidak lupa dan tidak perlu diajari ulang. Makin sering dikoreksi,
   <span class="theory-icon">i</span>
   <div>
     <span class="theory-label">Beda Skill dan Project</span>
-    <p>Project (Tahap 3) menyimpan konteks umum untuk satu area kerja: gaya bahasa, file acuan, dan seterusnya. Skill lebih sempit: satu resep langkah demi langkah untuk satu tugas spesifik, supaya hasilnya sama siapa pun yang memakainya. Skill juga bisa dipakai di chat mana saja, tidak terikat satu Project.</p>
+    <p>Project menyimpan konteks umum untuk satu area kerja: gaya bahasa, file acuan, dan seterusnya. Skill lebih sempit: satu resep langkah demi langkah untuk satu tugas spesifik, supaya hasilnya sama siapa pun yang memakainya. Skill juga bisa dipakai di chat mana saja, tidak terikat satu Project.</p>
   </div>
 </div>
 

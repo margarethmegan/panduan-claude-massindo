@@ -1,7 +1,7 @@
 ---
 title: Membuat Scheduled Task
-stage: 5
-version: 0.4 (contoh memakai folder di laptop, bukan Google Drive; sumber data bisa dari mana saja)
+stage: 3
+version: 0.5 (langkah mengikuti alur di chat dengan screenshot; contoh memakai folder di laptop)
 tanggal: 2026-12-08
 inti-untuk: Tugas yang dikerjakan di waktu yang tetap
 inti-hasil: Laporan rutin sudah siap tanpa perlu diminta ulang
@@ -68,14 +68,19 @@ Instruksinya memakai Skill dari modul [Membuat Claude Skill](guide.html?g=membua
 ## Langkah-langkah
 
 <ol class="step-list">
-  <li>Uji dulu instruksinya di chat biasa sampai hasilnya pas. Kalau tugasnya selalu sama, jadikan Skill.</li>
-  <li>Klik <strong>Scheduled</strong> di sidebar kiri aplikasi Claude, lalu klik <strong>New task</strong> dan pilih <strong>Create with Claude</strong>.</li>
-  <li>Jelaskan tugas dan jadwalnya, seperti contoh di atas, lalu jawab pertanyaan pilihan ganda dari Claude.</li>
-  <li>Periksa nama, jadwal, instruksi, dan folder yang dipakai (misalnya "Retur 2026"), lalu klik <strong>Schedule</strong>.</li>
+  <li>
+    Uji dulu tugasnya di chat biasa. Pilih folder kerja di bawah kotak chat, misalnya <strong>Retur 2026</strong> (1). Tulis instruksinya, atau panggil Skill dengan mengetik "/" (2). Model <strong>Sonnet 5.5</strong> dengan effort <strong>Medium</strong> sudah cukup untuk tugas seperti ini (3). Kirim, lalu cek hasilnya sampai pas.
+    <figure class="guide-figure step-figure"><img src="assets/img/scheduled/langkah-chat-folder.webp" alt="Kotak chat Claude: folder Retur 2026 dipilih (1), prompt yang memanggil Skill ringkasan-retur-mingguan (2), dan pilihan model Sonnet 5.5 Medium (3) dilingkari merah." loading="lazy"></figure>
+  </li>
+  <li>Kalau hasilnya sudah pas, minta Claude menjadwalkannya. Tulis jadwal di depan instruksi yang sama, seperti contoh di atas: "Setiap Senin jam 8.30 pagi, jalankan Skill …".</li>
+  <li>
+    Claude menampilkan kotak <strong>Claude wants to create a scheduled task</strong>. Periksa jadwalnya dan di mana tugas akan berjalan (1). Tugas yang memakai folder di laptop berjalan di <strong>Your computer</strong>. Kalau sudah benar, klik <strong>Schedule</strong> (2).
+    <figure class="guide-figure step-figure"><img src="assets/img/scheduled/langkah-konfirmasi-jadwal.webp" alt="Kotak konfirmasi Claude wants to create a scheduled task: baris Schedule dan Runs on dilingkari merah (1), tombol Schedule dilingkari merah (2). Sebagian instruksi diburamkan." loading="lazy"></figure>
+  </li>
   <li>Setelah tugas berjalan pertama kali, buka hasilnya dan cek beberapa angkanya dengan data asli.</li>
 </ol>
 
-**Cara lain:** pilih **Set up manually** di langkah 2 untuk mengisi nama, instruksi, dan jadwal sendiri tanpa tanya-jawab. Tugas juga bisa diatur untuk dijalankan manual saja, tanpa jadwal.
+**Cara lain:** klik **Scheduled** di sidebar kiri aplikasi Claude, lalu **New task**. Pilih **Create with Claude** untuk menjelaskan tugasnya lewat tanya-jawab, atau **Set up manually** untuk mengisi nama, instruksi, folder, dan jadwal sendiri. Semua tugas terjadwal juga bisa dilihat dan diubah dari menu **Scheduled** ini.
 
 ## Kesalahan Umum
 

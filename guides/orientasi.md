@@ -227,27 +227,27 @@ Panduan ini dibagi menjadi lima tahap. Setiap tahap membuka satu kemampuan baru:
     <span class="journey-num">3</span>
     <div class="journey-body">
       <span class="journey-level">Tahap 3 · Intermediate</span>
-      <strong>Project dan riset</strong>
-      <p>Claude mengingat SOP dan format tim, dan mencari info terbaru lengkap dengan sumbernya.</p>
+      <strong>Project, Skill, dan riset</strong>
+      <p>Claude mengingat SOP dan format tim, menjalankan laporan rutin sendiri setiap Senin pagi, dan mencari info terbaru lengkap dengan sumbernya.</p>
       <span class="journey-link">Membuat Project →</span>
     </div>
   </a>
-  <a class="journey-stop" href="guide.html?g=membuat-artifact">
+  <a class="journey-stop" href="guide.html?g=memakai-konektor">
     <span class="journey-num">4</span>
     <div class="journey-body">
-      <span class="journey-level">Tahap 4 · Intermediate</span>
-      <strong>Artifact</strong>
-      <p>Dashboard interaktif dari data mentah, siap dibagikan ke tim.</p>
-      <span class="journey-link">Membuat Artifact →</span>
+      <span class="journey-level">Tahap 4 · Advanced</span>
+      <strong>Konektor dan browser</strong>
+      <p>Claude membaca file langsung dari Drive dan Gmail, dan membuka halaman web di Chrome.</p>
+      <span class="journey-link">Memakai Konektor →</span>
     </div>
   </a>
-  <a class="journey-stop" href="guide.html?g=membuat-claude-skill">
+  <a class="journey-stop" href="guide.html?g=membuat-artifact">
     <span class="journey-num">5</span>
     <div class="journey-body">
       <span class="journey-level">Tahap 5 · Advanced</span>
-      <strong>Skill, konektor, dan tugas otomatis</strong>
-      <p>Laporan rutin yang berjalan sendiri setiap Senin pagi, tinggal diperiksa.</p>
-      <span class="journey-link">Membuat Claude Skill →</span>
+      <strong>Artifact</strong>
+      <p>Dashboard interaktif dari data mentah, siap dibagikan ke tim.</p>
+      <span class="journey-link">Membuat Artifact →</span>
     </div>
   </a>
 </div>
