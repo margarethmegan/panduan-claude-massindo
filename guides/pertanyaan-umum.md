@@ -20,13 +20,6 @@ tanggal: 2026-12-08
     <summary>Bisakah rekan kerja atau atasan melihat chat saya?</summary>
     <div class="faq-answer">
       <p>Chat bersifat pribadi. Rekan hanya bisa melihat chat yang sengaja dibagikan (tombol <strong>Share</strong>), dan yang terlihat hanya isi chat sampai saat dibagikan. Chat di dalam Project bersama juga tetap pribadi.</p>
-      <p>Satu catatan: pemilik utama akun organisasi (Primary Owner) bisa mengekspor seluruh data organisasi untuk keperluan administrasi, termasuk isi chat.</p>
-    </div>
-  </details>
-  <details class="faq-item">
-    <summary>Data apa yang boleh dimasukkan ke Claude?</summary>
-    <div class="faq-answer">
-      <p>Selama belajar, pakai data contoh seperti di panduan ini. Untuk data kerja yang sebenarnya, tanyakan dulu ke atasan atau tim Business Process.</p>
     </div>
   </details>
   <details class="faq-item">
